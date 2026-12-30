@@ -8,41 +8,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BIDV Run QT" />
-  <link rel="icon" type="image/png" href="./logo-bidv-qt.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./logo-bidv-qt.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <!-- styles.css và icons.js được tạo từ index.html bằng: npm install && npm run build -->
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./icons.js"></script>
+  <script async src="./chart.umd.js" onload="window.dispatchEvent(new Event('chart-ready'))"></script>
+  <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            bidv: {
-              50: '#eaf9f7',
-              100: '#cef2ed',
-              200: '#9fe4dc',
-              500: '#009b8e',
-              600: '#007d73',
-              700: '#006159',
-              800: '#004b45',
-              900: '#003531',
-            },
-            gold: {
-              300: '#ffe066',
-              400: '#ffc800',
-              500: '#f5a800',
-              600: '#d48b00',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -78,6 +54,7 @@
       background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
       border-color: #fdba74;
     }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #eef4f3; border-radius: 999px; }
@@ -105,7 +82,7 @@
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed left-3 right-3 bottom-24 sm:left-auto sm:right-5 md:bottom-5 sm:max-w-sm z-[100] flex flex-col items-end gap-2 pointer-events-none"></div>
 
   <!-- Top Header / Sleek Compact Sporty Hero -->
   <header class="hero-gradient text-white shadow-lg relative overflow-hidden">
@@ -120,10 +97,10 @@
 
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3.5 pb-3.5 sm:pt-5 sm:pb-5 relative z-10 space-y-3">
       <!-- Row 1: Brand Logo + Clean Year-Round Title + Quick Actions -->
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center justify-between gap-3 md:flex-wrap lg:flex-nowrap">
         <div class="flex items-center gap-3 min-w-0">
           <div class="shrink-0 rounded-xl overflow-hidden shadow-md ring-2 ring-gold-400/60 bg-[#004b45]">
-            <img src="./logo-bidv-qt.png" alt="Logo BIDV Run Quảng Trị" class="h-11 w-11 sm:h-14 sm:w-14 object-cover" />
+            <img src="./icon-192.png" alt="Logo BIDV Run Quảng Trị" class="h-11 w-11 sm:h-14 sm:w-14 object-cover" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -135,7 +112,7 @@
                 <span id="source-text">Sheet trực tiếp</span>
               </span>
             </div>
-            <h1 id="header-title" class="text-base sm:text-2xl font-black tracking-tight uppercase leading-tight truncate mt-0.5">
+            <h1 id="header-title" class="text-base sm:text-2xl font-black tracking-tight uppercase leading-tight sm:truncate mt-0.5">
               Tổng hợp thử thách chạy bộ
             </h1>
             <p id="header-subtitle" class="text-emerald-100/90 text-[11px] sm:text-xs font-medium truncate">
@@ -180,8 +157,8 @@
             <i data-lucide="scroll-text" class="w-4 h-4"></i>
           </button>
 
-          <button id="btn-sync-modal" type="button" title="Đồng bộ JSON / GitHub" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
-            <i data-lucide="github" class="w-4 h-4"></i>
+          <button id="btn-sync-modal" type="button" title="Sao lưu dữ liệu" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
           </button>
 
           <button id="btn-sync-sheet" type="button" title="Tải dữ liệu mới nhất từ Google Sheets" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
@@ -225,7 +202,7 @@
         </button>
 
         <button id="btn-sync-modal-mobile" type="button" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/12 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
-          <i data-lucide="github" class="w-3 h-3"></i> JSON
+          <i data-lucide="download" class="w-3 h-3"></i> Sao lưu
         </button>
       </div>
 
@@ -278,8 +255,8 @@
           <i data-lucide="clock" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-sm font-bold text-amber-950">Có <span id="pending-alert-count">0</span> hoạt động chạy đang chờ Admin kiểm tra &amp; duyệt</p>
-          <p class="text-xs text-amber-800/90">Số km chỉ được cộng vào bảng xếp hạng chính thức sau khi Admin bấm duyệt hợp lệ.</p>
+          <p class="text-sm font-bold text-amber-950">Có <span id="pending-alert-count">0</span> mục đang chờ duyệt<span id="pending-alert-detail"></span></p>
+          <p class="text-xs text-amber-800/90">Số km cần Admin duyệt, tiền nộp phạt cần Thủ quỹ duyệt mới được cộng chính thức.</p>
         </div>
       </div>
       <button type="button" id="btn-pending-alert-open" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold uppercase tracking-wide shadow-sm transition">
@@ -298,7 +275,7 @@
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-total-target">0</span> km</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-bidv-50 text-bidv-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-bidv-50 text-bidv-600 items-center justify-center shrink-0">
             <i data-lucide="route" class="w-5 h-5"></i>
           </div>
         </div>
@@ -322,13 +299,13 @@
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-active-count">0</span> tham gia</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 items-center justify-center shrink-0">
             <i data-lucide="trophy" class="w-5 h-5"></i>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span>Quân số: <strong id="kpi-total-members" class="text-slate-800">0/20</strong> thành viên</span>
-          <span id="kpi-absent-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">0 nghỉ</span>
+          <span id="kpi-absent-count" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">0 nghỉ</span>
         </div>
       </div>
 
@@ -337,16 +314,16 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tổng tiền phạt</p>
             <div class="mt-1.5">
-              <span id="kpi-total-fine" class="text-lg sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-fine" class="whitespace-nowrap text-base min-[400px]:text-lg sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 items-center justify-center shrink-0">
             <i data-lucide="wallet" class="w-5 h-5"></i>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span id="kpi-fined-people">0 người phát sinh phạt</span>
-          <span id="kpi-fine-rule-tag" class="text-rose-600 font-bold">Theo luật tháng</span>
+          <span id="kpi-fine-rule-tag" class="shrink-0 whitespace-nowrap text-rose-600 font-bold">Theo luật tháng</span>
         </div>
       </div>
 
@@ -355,10 +332,10 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Còn lại chưa nộp</p>
             <div class="mt-1.5">
-              <span id="kpi-total-remain" class="text-lg sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-remain" class="whitespace-nowrap text-base min-[400px]:text-lg sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 items-center justify-center shrink-0">
             <i data-lucide="qr-code" class="w-5 h-5"></i>
           </div>
         </div>
@@ -415,9 +392,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <div class="relative flex-1 sm:flex-none">
+            <div class="relative basis-full sm:basis-auto">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="search-input" type="search" name="runner_search_filter" autocomplete="off" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500" />
+              <input id="search-input" type="text" name="q_runner_lookup" readonly autocomplete="new-password" data-lpignore="true" data-form-type="other" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-text" />
+              <button type="button" id="btn-clear-search" title="Xóa tìm kiếm" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black flex items-center justify-center">✕</button>
             </div>
 
             <select id="sort-select" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-pointer font-medium">
@@ -456,9 +434,8 @@
         <div id="edit-mode-banner" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
           <div class="flex items-center gap-2">
             <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
-            <span><strong>Đang bật chế độ Admin sửa trực tiếp.</strong> Thay đổi tự lưu tạm trên trình duyệt. Khi chốt số liệu, bấm <strong>JSON → Tải data.json</strong> để cập nhật lên GitHub Pages.</span>
+            <span><strong>Đang bật chế độ Admin sửa trực tiếp.</strong> Mục tiêu, KM và tiền đã nộp được ghi thẳng lên Google Sheets sau khi nhập PIN.</span>
           </div>
-          <button type="button" id="btn-export-quick" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Xuất data.json</button>
         </div>
       </div>
 
@@ -468,7 +445,7 @@
 
       <!-- Desktop Responsive Table (shown on tablet & desktop) -->
       <div class="hidden md:block overflow-x-auto custom-scrollbar">
-        <table class="w-full text-left border-collapse min-w-[820px]">
+        <table class="w-full text-left border-collapse min-w-[1080px]">
           <thead>
             <tr class="bg-bidv-800 text-white text-[11px] font-extrabold uppercase tracking-wider">
               <th class="py-3.5 px-3 text-center w-12">TT</th>
@@ -915,7 +892,7 @@
       <div id="review-list-container" class="p-6 space-y-3 overflow-y-auto flex-1"></div>
 
       <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Mẹo: Khi dùng trên GitHub Pages, sau khi duyệt hãy bấm <strong>JSON → Tải data.json</strong> để cập nhật bản chung.</span>
+        <span>Kết quả duyệt được ghi thẳng lên Google Sheets, cả nhóm bấm Làm mới là thấy.</span>
         <button type="button" class="close-modal px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold" data-target="modal-review">Đóng</button>
       </div>
     </div>
@@ -1023,11 +1000,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="runner-done-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">KM đã hoàn thành</label>
-            <input id="runner-done-input" type="number" min="0" step="0.1" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+            <input id="runner-done-input" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
           </div>
           <div>
             <label for="runner-paid-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đã nộp phạt (VNĐ)</label>
-            <input id="runner-paid-input" type="number" min="0" step="10000" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+            <input id="runner-paid-input" type="number" min="0" step="1000" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
           </div>
         </div>
         <div>
@@ -1047,7 +1024,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-bidv-50">
         <div>
-          <h3 class="font-bold text-lg text-bidv-900">Quy định, Mức phạt &amp; PIN Admin</h3>
+          <h3 class="font-bold text-lg text-bidv-900">Quy định &amp; Mức phạt</h3>
           <p class="text-xs text-slate-500">Mỗi tháng có thể cấu hình mức phạt riêng biệt</p>
         </div>
         <button type="button" class="close-modal p-1.5 rounded-xl hover:bg-bidv-100 text-slate-600" data-target="modal-rules">
@@ -1106,16 +1083,7 @@
             </label>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đổi PIN Admin (để trống nếu giữ nguyên)</label>
-            <input id="rule-admin-pin" type="password" placeholder="Nhập PIN mới" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đổi PIN Thủ quỹ (để trống nếu giữ nguyên)</label>
-            <input id="rule-treasurer-pin" type="password" placeholder="Nhập PIN mới" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
-          </div>
-        </div>
+        <p class="pt-3 border-t border-slate-100 text-xs text-slate-500">Đổi PIN Admin / Thủ quỹ: sửa <strong>ADMIN_PIN</strong> và <strong>TREASURER_PIN</strong> ở đầu file Code.gs trong Google Sheet, rồi Deploy lại.</p>
         <div class="flex items-center justify-end gap-2 pt-3">
           <button type="button" class="close-modal px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold" data-target="modal-rules">Đóng</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold shadow-sm">Cập nhật luật</button>
@@ -1176,10 +1144,10 @@
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-900 text-white">
         <div class="flex items-center gap-2.5">
-          <i data-lucide="github" class="w-5 h-5 text-gold-400"></i>
+          <i data-lucide="download" class="w-5 h-5 text-gold-400"></i>
           <div>
-            <h3 class="font-bold text-base">Đồng bộ dữ liệu JSON với GitHub Pages</h3>
-            <p class="text-[11px] text-slate-300">Bao gồm cả bảng điểm và danh sách hoạt động chờ duyệt / lịch sử duyệt</p>
+            <h3 class="font-bold text-base">Sao lưu dữ liệu</h3>
+            <p class="text-[11px] text-slate-300">Tải bản sao dữ liệu hiện tại từ Google Sheets về máy</p>
           </div>
         </div>
         <button type="button" class="close-modal p-1.5 rounded-xl hover:bg-white/15" data-target="modal-sync">
@@ -1188,31 +1156,23 @@
       </div>
 
       <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button type="button" id="btn-download-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold shadow-sm transition">
-            <i data-lucide="download" class="w-4 h-4"></i> Tải data.json
+            <i data-lucide="download" class="w-4 h-4"></i> Tải bản sao lưu
           </button>
           <button type="button" id="btn-copy-json" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition">
             <i data-lucide="copy" class="w-4 h-4"></i> Copy JSON
           </button>
-          <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-bidv-500/50 bg-bidv-50 hover:bg-bidv-100 text-bidv-800 text-sm font-bold cursor-pointer transition">
-            <i data-lucide="upload" class="w-4 h-4"></i> Nhập file .json
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Xem trước / Dán nội dung JSON trực tiếp</label>
-          <textarea id="json-textarea" rows="11" spellcheck="false" class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-bidv-500/30"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Nội dung bản sao lưu</label>
+          <textarea id="json-textarea" rows="11" readonly spellcheck="false" class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-bidv-500/30"></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="btn-reset-default" class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline">
-            Khôi phục dữ liệu gốc ban đầu
-          </button>
           <div class="flex gap-2">
             <button type="button" class="close-modal px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold" data-target="modal-sync">Đóng</button>
-            <button type="button" id="btn-apply-json" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Áp dụng JSON</button>
           </div>
         </div>
       </div>
@@ -1508,6 +1468,17 @@
   </div>
 
   <!-- MODAL: Confirm Delete -->
+  <div id="modal-pin" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+    <form id="form-pin" class="bg-white rounded-3xl max-w-xs w-full shadow-2xl p-6 space-y-4">
+      <h3 id="pin-prompt-title" class="font-bold text-lg text-slate-800">Nhập mã PIN</h3>
+      <input id="pin-prompt-input" type="password" required autocomplete="off" aria-labelledby="pin-prompt-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+      <div class="flex justify-end gap-2">
+        <button type="button" id="pin-prompt-cancel" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+        <button type="submit" id="pin-prompt-submit" class="px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 space-y-4 text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
@@ -1549,7 +1520,7 @@
       if (tx) tx.textContent = item.text;
     }
 
-    const STORAGE_KEY = 'bidv_run_tracker_v2';
+    const STORAGE_KEY = 'bidv_run_tracker_v3';
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbychUjdXmEdMkfUwQE0kvJmEcUDXsfMIRfzEEvBVKbkDGgyy0RnRDwfq26NNf5wYw4/exec';
     let currentAdminPin = '';
     let isTreasurerUnlocked = false;
@@ -1560,8 +1531,6 @@
     const DEFAULT_DATA = {
       groupName: 'BIDV Run Challenge',
       groupSizeTarget: 20,
-      adminPin: '240627',
-      treasurerPin: '525252',
       fundOpeningBalance: 0,
       paymentRequests: [],
       fundTransactions: [],
@@ -1695,6 +1664,15 @@
     let progressChart = null;
     let statusChart = null;
 
+    // Ngày theo giờ Việt Nam (toISOString() trả giờ UTC nên trước 7h sáng bị lùi 1 ngày)
+    function todayVN() { return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); }
+    // Đọc số từ Sheet: "500,000" -> 500000, "12,5" -> 12.5
+    function toNum(val) {
+      let str = String(val ?? '').trim();
+      if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(str)) str = str.replace(/,/g, '');
+      return Number(str.replace(',', '.')) || 0;
+    }
+    function newId(prefix) { return prefix + '_' + Date.now() + Math.random().toString(36).slice(2, 6); }
     function cloneObj(obj) { return JSON.parse(JSON.stringify(obj)); }
     function formatVND(num) { return Math.round(Number(num) || 0).toLocaleString('vi-VN') + ' đ'; }
     function formatNumber(num, maxFrac = 1) {
@@ -1916,6 +1894,35 @@
       return raw;
     }
 
+    function newMonthTemplate(mk) {
+      const [y, m] = mk.split('-').map(Number);
+      const last = new Date(y, m, 0).getDate();
+      const mm = String(m).padStart(2, '0');
+      return {
+        label: `Tháng ${m}/${y}`,
+        title: `Thử thách chạy bộ - Tháng ${m}/${y}`,
+        subtitle: 'Cập nhật số liệu chạy bộ và quỹ phạt theo tháng',
+        period: `01/${mm}/${y} - ${last}/${mm}/${y}`,
+        targets: [50, 100, 150, 200],
+        activityRules: { minKmPerActivity: 1, paceRange: '4:00 - 15:00', outdoorWithMap: true },
+        fineRules: { under50: 500000, between50And100: 250000, notParticipating: 200000 },
+        runners: [], submissions: [], personalChallenges: []
+      };
+    }
+
+    function monthConfigOf(m) {
+      return { label: m.label, title: m.title, subtitle: m.subtitle, period: m.period, paceRange: m.activityRules?.paceRange, fineRules: m.fineRules };
+    }
+
+    // Mở web là thấy tháng hiện tại (hoặc tháng gần nhất đã có), trừ khi người xem đã tự chọn tháng
+    let userPickedMonth = false;
+    function pickDefaultMonth() {
+      const keys = Object.keys(appData.months).sort();
+      if (userPickedMonth && appData.months[appData.activeMonth]) return;
+      const cur = todayVN().slice(0, 7);
+      appData.activeMonth = keys.filter(k => k <= cur).pop() || keys[0];
+    }
+
     function applySheetPayload(payload) {
       if (!payload || !payload.ok) return false;
       const members = Array.isArray(payload.members) ? payload.members : (Array.isArray(payload.runners) ? payload.runners : []);
@@ -1924,28 +1931,24 @@
 
       if (members.length === 0 && runs.length === 0 && challenges.length === 0) return false;
 
-      // Ensure month objects exist for any month present in the Sheet
-      const seenMonths = new Set();
-      members.forEach(m => { const mk = normalizeMonthStr(m.Month); if (mk) seenMonths.add(mk); });
-      runs.forEach(r => { const mk = normalizeMonthStr(r.Month); if (mk) seenMonths.add(mk); });
-      challenges.forEach(c => { const mk = normalizeMonthStr(c.Month); if (mk) seenMonths.add(mk); });
-
-      seenMonths.forEach(mk => {
-        if (!appData.months[mk]) {
-          appData.months[mk] = {
-            label: mk,
-            title: 'Thử thách chạy bộ - ' + mk,
-            subtitle: 'Đồng bộ trực tiếp từ Google Sheets',
-            period: mk,
-            targets: [50, 100, 150, 200],
-            activityRules: { minKmPerActivity: 1, paceRange: '4:00 - 15:00', outdoorWithMap: true },
-            fineRules: { under50: 500000, between50And100: 250000, notParticipating: 200000 },
-            runners: [],
-            submissions: [],
-            personalChallenges: []
-          };
-        }
-      });
+      // Dựng lại các tháng từ Sheet để mọi máy thấy giống nhau (cấu hình lấy từ tab CauHinh)
+      const memberMonths = new Set(members.map(m => normalizeMonthStr(m.Month)).filter(mk => /^\d{4}-\d{2}$/.test(mk)));
+      if (memberMonths.size > 0) {
+        const cfgs = payload.monthsConfig || {};
+        const fresh = {};
+        [...memberMonths].sort().forEach(mk => {
+          const base = cloneObj(DEFAULT_DATA.months[mk] || newMonthTemplate(mk));
+          const cfg = cfgs[mk];
+          if (cfg) {
+            ['label', 'title', 'subtitle', 'period'].forEach(k => { if (cfg[k]) base[k] = String(cfg[k]); });
+            if (cfg.paceRange) base.activityRules.paceRange = String(cfg.paceRange);
+            if (cfg.fineRules) base.fineRules = { ...base.fineRules, ...cfg.fineRules };
+          }
+          fresh[mk] = base;
+        });
+        appData.months = fresh;
+      }
+      if (payload.bank && payload.bank.accountNumber) appData.bank = payload.bank;
 
       // Group members by month (preserve sheet data as source of truth when present)
       if (members.length > 0) {
@@ -1958,14 +1961,14 @@
             id: String(row.RunnerId || row.Id || ('r_' + Math.random().toString(36).slice(2, 7))),
             name: String(row.Name || '').trim(),
             participating: parseBool(row.Participating),
-            target: Number(row.Target) || 0,
-            done: Number(row.Done) || 0,
-            paid: Number(row.Paid) || 0,
+            target: toNum(row.Target),
+            done: toNum(row.Done),
+            paid: toNum(row.Paid),
             paidAt: row.PaidAt ? normalizeDateStr(row.PaidAt) : ''
           });
         });
         Object.keys(byMonth).forEach(mk => {
-          appData.months[mk].runners = byMonth[mk];
+          if (appData.months[mk]) appData.months[mk].runners = byMonth[mk];
         });
       }
 
@@ -1983,7 +1986,7 @@
           runnerId: String(row.RunnerId || ''),
           runnerName: String(row.RunnerName || ''),
           date: normalizeDateStr(row.Date),
-          km: Number(row.Km) || 0,
+          km: toNum(row.Km),
           pace: String(row.Pace || ''),
           proof: String(row.Proof || ''),
           outdoorMap: parseBool(row.OutdoorMap),
@@ -2002,64 +2005,157 @@
           runnerId: String(row.RunnerId || ''),
           runnerName: String(row.RunnerName || ''),
           title: String(row.Title || ''),
-          targetKm: Number(row.TargetKm) || 50,
+          targetKm: toNum(row.TargetKm) || 50,
           trackMode: String(row.TrackMode || 'sync'),
-          doneKm: Number(row.DoneKm) || 0,
+          doneKm: toNum(row.DoneKm),
           deadline: normalizeDateStr(row.Deadline),
           note: String(row.Note || ''),
           createdAt: row.CreatedAt ? String(row.CreatedAt) : ''
         });
       });
 
+      // Sync payment confirmations, fund transactions, and opening balance from Sheet
+      if (Array.isArray(payload.paymentRequests)) {
+        appData.paymentRequests = payload.paymentRequests.map(row => ({
+          id: String(row.Id || ''),
+          month: normalizeMonthStr(row.Month) || appData.activeMonth,
+          monthLabel: String(row.MonthLabel || ''),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          amount: toNum(row.Amount),
+          date: normalizeDateStr(row.Date),
+          status: String(row.Status || 'pending').trim().toLowerCase(),
+          createdAt: row.CreatedAt ? String(row.CreatedAt) : '',
+          reviewedAt: row.ReviewedAt ? String(row.ReviewedAt) : null
+        })).filter(p => p.id);
+      }
+
+      if (Array.isArray(payload.fundTransactions)) {
+        appData.fundTransactions = payload.fundTransactions.map(row => ({
+          id: String(row.Id || ''),
+          date: normalizeDateStr(row.Date),
+          type: String(row.Type || 'income').trim(),
+          amount: toNum(row.Amount),
+          desc: String(row.Desc || ''),
+          month: normalizeMonthStr(row.Month),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          linkedToRunner: parseBool(row.LinkedToRunner)
+        })).filter(t => t.id);
+      }
+
+      if (payload.fundOpeningBalance !== undefined && payload.fundOpeningBalance !== null && payload.fundOpeningBalance !== '') {
+        const ob = Number(String(payload.fundOpeningBalance).replace(/,/g, ''));
+        if (!isNaN(ob)) appData.fundOpeningBalance = ob;
+      }
+
+      appData.sheetVersion = payload.version || '';
+      pickDefaultMonth();
       sheetConnected = true;
       try { localStorage.setItem(STORAGE_KEY, serializeWithoutPins(appData)); } catch (e) {}
       return true;
     }
 
-    async function syncFromGoogleSheets(showToastOnDone = false) {
-      if (!SHEET_API_URL) return false;
-      const icon = document.getElementById('sync-icon');
-      const iconM = document.getElementById('sync-icon-mobile');
-      if (icon) icon.classList.add('animate-spin');
-      if (iconM) iconM.classList.add('animate-spin');
-      setSyncBadge('Đang đồng bộ Sheet...', false, false);
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function fetchSheet(url, options) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 25000);
       try {
-        const resp = await fetch(SHEET_API_URL, { method: 'GET', cache: 'no-store' });
+        const resp = await fetch(url, { ...options, signal: ctl.signal });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const data = await resp.json();
-        const ok = applySheetPayload(data);
-        if (ok) {
-          setSyncBadge('Google Sheets trực tiếp', true, false);
-          renderAll();
-          if (document.getElementById('modal-review').classList.contains('flex')) {
-            renderReviewModal();
+        return await resp.json();
+      } finally { clearTimeout(timer); }
+    }
+
+    let syncSeq = 0;
+    let syncBusy = 0;
+    let lastSyncAt = 0;
+    const clockVN = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+
+    // quiet = làm mới ngầm định kỳ, không nháy biểu tượng
+    async function syncFromGoogleSheets(showToastOnDone = false, quiet = false) {
+      if (!SHEET_API_URL) return false;
+      const seq = ++syncSeq;
+      const icons = ['sync-icon', 'sync-icon-mobile'].map(id => document.getElementById(id)).filter(Boolean);
+      if (!quiet) {
+        icons.forEach(i => i.classList.add('animate-spin'));
+        setSyncBadge('Đang đồng bộ Sheet...', false, false);
+      }
+      syncBusy++;
+      try {
+        const known = appData.sheetVersion ? '?v=' + encodeURIComponent(appData.sheetVersion) : '';
+        let data = null;
+        for (let i = 0; data === null; i++) {
+          try {
+            data = await fetchSheet(SHEET_API_URL + known, { method: 'GET', cache: 'no-store' });
+          } catch (err) {
+            if (i >= 2) throw err;
+            await wait(1000 * (i + 1) + Math.random() * 1500);
           }
-          if (showToastOnDone) showToast('Đã tải dữ liệu mới nhất từ Google Sheets!');
-          return true;
         }
-        throw new Error('Sheet chưa có dữ liệu');
+        // Có lượt đồng bộ mới hơn đang chạy thì bỏ kết quả cũ này
+        if (seq !== syncSeq) return true;
+        if (data.unchanged) sheetConnected = true;
+        else {
+          // Đang nhập liệu thì không vẽ lại giữa chừng, lượt sau sẽ cập nhật
+          if (quiet && isUserBusy()) return true;
+          if (!applySheetPayload(data)) throw new Error('Sheet chưa có dữ liệu');
+          renderAll();
+          if (document.getElementById('modal-review').classList.contains('flex')) renderReviewModal();
+        }
+        lastSyncAt = Date.now();
+        setSyncBadge('Cập nhật lúc ' + clockVN(), true, false);
+        if (showToastOnDone) showToast('Đã tải dữ liệu mới nhất từ Google Sheets!');
+        return true;
       } catch (err) {
-        setSyncBadge('Dùng bản lưu cục bộ', false, true);
-        if (showToastOnDone) showToast('Chưa kết nối được Google Sheets, đang dùng dữ liệu cục bộ.', 'info');
+        if (seq !== syncSeq) return false;
+        setSyncBadge('Mất kết nối, đang xem bản lưu', false, true);
+        if (showToastOnDone) showToast('Chưa kết nối được Google Sheets, đang xem bản lưu trên máy.', 'info');
         return false;
       } finally {
-        if (icon) icon.classList.remove('animate-spin');
-        if (iconM) iconM.classList.remove('animate-spin');
+        syncBusy--;
+        if (syncBusy === 0) icons.forEach(i => i.classList.remove('animate-spin'));
       }
+    }
+
+    function isUserBusy() {
+      return editMode || !!document.querySelector('.modal-backdrop.flex');
+    }
+
+    // Tự làm mới khoảng mỗi phút khi trang đang mở; lệch ngẫu nhiên để các máy không gọi cùng lúc
+    function startAutoSync() {
+      const refresh = () => {
+        if (document.hidden || syncBusy > 0 || isUserBusy()) return;
+        syncFromGoogleSheets(false, true);
+      };
+      const loop = () => setTimeout(() => { refresh(); loop(); }, 60000 + Math.random() * 20000);
+      loop();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastSyncAt > 30000) refresh();
+      });
+      window.addEventListener('online', refresh);
     }
 
     async function postToGoogleSheets(payload) {
       if (!SHEET_API_URL) return { ok: false, error: 'Chưa cấu hình URL Google Sheets' };
-      try {
-        const resp = await fetch(SHEET_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await resp.json();
-        return data;
-      } catch (err) {
-        return { ok: false, error: String(err) };
+      // Mỗi thao tác có mã riêng nên gửi lại khi mạng chập chờn không bị ghi hai lần
+      const tries = payload.action === 'add_challenge_km' ? 1 : 2;
+      for (let i = 1; ; i++) {
+        try {
+          const data = await fetchSheet(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (data && data.busy && i < tries) { await wait(1500 + Math.random() * 1500); continue; }
+          if (data && !data.ok && /^Action không hợp lệ/.test(String(data.error || ''))) {
+            return { ok: false, error: 'Code.gs trên Google Sheet là bản cũ, cần dán bản mới và Deploy lại (New version)' };
+          }
+          return data;
+        } catch (err) {
+          if (i >= tries) return { ok: false, error: 'Không kết nối được Google Sheets' };
+          await wait(1500 + Math.random() * 1000);
+        }
       }
     }
 
@@ -2071,8 +2167,6 @@
           const parsed = JSON.parse(saved);
           if (parsed && parsed.months && Object.keys(parsed.months).length > 0) {
             appData = parsed;
-            appData.adminPin = DEFAULT_DATA.adminPin;
-            appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             loadedFromLocal = true;
@@ -2088,17 +2182,16 @@
             const remoteData = await resp.json();
             if (remoteData && remoteData.months && Object.keys(remoteData.months).length > 0) {
               appData = remoteData;
-              appData.adminPin = DEFAULT_DATA.adminPin;
-              appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             }
           }
         } catch (e) {}
       }
+      pickDefaultMonth();
       renderAll();
-      // Always attempt live sync with Google Sheets
-      syncFromGoogleSheets(false);
+      await syncFromGoogleSheets(false);
+      startAutoSync();
     }
 
     function openModal(id) {
@@ -2159,6 +2252,7 @@
         mBadge.classList.toggle('hidden', pendingCount === 0);
       }
       document.getElementById('pending-alert-count').textContent = pendingCount;
+      document.getElementById('pending-alert-detail').textContent = ` (${pendingRunsCount} bài chạy, ${pendingPayCount} khoản nộp tiền)`;
       alertBar.classList.toggle('hidden', pendingCount === 0);
     }
 
@@ -2176,7 +2270,7 @@
       const finedPeople = computed.filter(r => r.fine > 0).length;
       const paidPct = totalFine > 0 ? Math.min(100, (totalPaid / totalFine) * 100) : 100;
 
-      document.getElementById('kpi-total-done').textContent = formatNumber(totalDone, 1);
+      document.getElementById('kpi-total-done').textContent = formatNumber(totalDone, 2);
       document.getElementById('kpi-total-target').textContent = formatNumber(totalTarget, 0);
       document.getElementById('kpi-group-pct').textContent = formatPct(groupPct);
       document.getElementById('kpi-group-bar').style.width = `${Math.min(100, groupPct)}%`;
@@ -2199,7 +2293,7 @@
 
       const totalGroupStars = computed.reduce((s, r) => s + (r.totalStars || 0), 0);
       const starsPill = document.getElementById('total-stars-pill');
-      if (starsPill) starsPill.textContent = totalGroupStars;
+      if (starsPill) starsPill.textContent = `${totalGroupStars} ⭐`;
       document.getElementById('member-count-pill').textContent = `${computed.length}/${sizeGoal}`;
       const missing = Math.max(0, sizeGoal - computed.length);
       document.getElementById('slot-hint-text').textContent = missing > 0
@@ -2246,7 +2340,7 @@
                 <i data-lucide="${s.icon}" class="w-2.5 h-2.5"></i> ${s.rankLabel}
               </span>
               <p class="text-sm sm:text-base font-black text-slate-900 truncate mt-1">${escapeHtml(r.name)}</p>
-              <p class="text-[11px] font-semibold text-slate-600">${formatNumber(r.done, 1)} / ${formatNumber(r.target, 0)} km${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
+              <p class="text-[11px] font-semibold text-slate-600">${formatNumber(r.done, 2)} / ${formatNumber(r.target, 0)} km${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-xl font-black text-bidv-800 tabular-nums leading-none">${formatPct(r.pct)}</p>
@@ -2387,11 +2481,11 @@
             : (r.participating ? `<span class="tabular-nums font-semibold text-slate-700">${formatNumber(r.target, 0)}</span>` : `<span class="text-xs italic text-slate-400">ko tham gia</span>`);
 
           const doneCell = editMode
-            ? `<input data-action="change-done" data-id="${escapeHtml(r.id)}" type="number" min="0" step="0.1" value="${r.done}" ${!r.participating ? 'disabled' : ''} class="w-24 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums disabled:bg-slate-100" />`
-            : (r.participating ? `<span class="tabular-nums font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-800'}">${formatNumber(r.done, 1)}</span>` : `<span class="text-slate-300">—</span>`);
+            ? `<input data-action="change-done" data-id="${escapeHtml(r.id)}" type="number" min="0" step="0.01" value="${r.done}" ${!r.participating ? 'disabled' : ''} class="w-24 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums disabled:bg-slate-100" />`
+            : (r.participating ? `<span class="tabular-nums font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-800'}">${formatNumber(r.done, 2)}</span>` : `<span class="text-slate-300">—</span>`);
 
           const paidCell = editMode
-            ? `<input data-action="change-paid" data-id="${escapeHtml(r.id)}" type="number" min="0" step="10000" value="${r.paid}" class="w-28 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums" />`
+            ? `<input data-action="change-paid" data-id="${escapeHtml(r.id)}" type="number" min="0" step="1000" value="${r.paid}" class="w-28 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums" />`
             : `<span class="tabular-nums text-emerald-700 font-semibold">${r.paid > 0 ? formatVND(r.paid) : (r.fine > 0 ? '0 đ' : '—')}</span>`;
 
           const pctCell = !r.participating
@@ -2422,7 +2516,7 @@
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold ${badgeClass} tabular-nums">${rankBadge}</span>
               </td>
               <td class="py-3 px-4 font-bold text-slate-800">
-                <div class="flex items-center gap-1.5 flex-wrap">${trophyIcon}<span>${escapeHtml(r.name)}</span>${pendingChip}</div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">${trophyIcon}<span>${escapeHtml(r.name)}</span>${pendingChip}</div>
               </td>
               <td class="py-3 px-3 text-right">${targetCell}</td>
               <td class="py-3 px-3 text-right">${doneCell}</td>
@@ -2437,8 +2531,8 @@
               </td>
               <td class="py-3 px-3 text-right tabular-nums ${r.fine > 0 ? 'font-bold text-slate-800' : 'text-slate-400'}">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</td>
               <td class="py-3 px-3 text-right">${paidCell}</td>
-              <td class="py-3 px-3 text-right">${remainHtml}</td>
-              <td class="py-3 px-4 text-center">
+              <td class="py-3 px-3.5 text-right whitespace-nowrap">${remainHtml}</td>
+              <td class="py-3 px-3.5 pl-4 text-center whitespace-nowrap">
                 <div class="inline-flex items-center gap-1">
                   ${r.remain > 0 ? `
                     <button type="button" data-action="qr" data-id="${escapeHtml(r.id)}" title="Tạo mã VietQR" class="px-2 py-1 rounded-lg bg-bidv-50 hover:bg-bidv-600 text-bidv-700 hover:text-white border border-bidv-200 text-xs font-extrabold inline-flex items-center gap-1 transition">
@@ -2470,7 +2564,7 @@
           <td class="py-3.5 px-3 text-center"></td>
           <td class="py-3.5 px-4 uppercase tracking-wide text-xs font-black text-bidv-900">Cộng cả nhóm (${computed.length})</td>
           <td class="py-3.5 px-3 text-right tabular-nums">${formatNumber(totalTarget, 0)}</td>
-          <td class="py-3.5 px-3 text-right tabular-nums text-bidv-800">${formatNumber(totalDone, 1)}</td>
+          <td class="py-3.5 px-3 text-right tabular-nums text-bidv-800">${formatNumber(totalDone, 2)}</td>
           <td class="py-3.5 px-4 tabular-nums text-bidv-800">${formatPct(totalPct)}</td>
           <td class="py-3.5 px-3 text-center tabular-nums text-amber-700 font-black">${computed.reduce((s, r) => s + (r.totalStars || 0), 0)} ⭐</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-slate-900">${formatVND(totalFine)}</td>
@@ -2512,7 +2606,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${r.participating
-                      ? `<span class="text-[11px] tabular-nums font-semibold text-slate-600"><strong class="text-slate-900">${formatNumber(r.done, 1)}</strong>/${formatNumber(r.target, 0)}</span>`
+                      ? `<span class="text-[11px] tabular-nums font-semibold text-slate-600"><strong class="text-slate-900">${formatNumber(r.done, 2)}</strong>/${formatNumber(r.target, 0)}</span>`
                       : `<span class="text-[10px] italic text-slate-400">ko TG</span>`}
                     <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums min-w-[44px] text-center ${pctPillCls}">${r.participating ? formatPct(r.pct) : '—'}</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-bidv-600' : ''}"></i>
@@ -2524,7 +2618,7 @@
                     ${r.participating ? `
                       <div>
                         <div class="flex items-baseline justify-between text-[11px] mb-1">
-                          <span class="text-slate-500 font-semibold">Đã chạy <strong class="text-slate-800 tabular-nums">${formatNumber(r.done, 1)}</strong> / ${formatNumber(r.target, 0)} km</span>
+                          <span class="text-slate-500 font-semibold">Đã chạy <strong class="text-slate-800 tabular-nums">${formatNumber(r.done, 2)}</strong> / ${formatNumber(r.target, 0)} km</span>
                           <span class="font-black tabular-nums ${r.category === 'done' ? 'text-bidv-700' : r.category === 'mid' ? 'text-amber-700' : 'text-rose-600'}">${formatPct(r.pct)}</span>
                         </div>
                         <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
@@ -2572,7 +2666,7 @@
         mSummary.innerHTML = `
           <div class="flex items-center justify-between font-black text-bidv-900 mb-1">
             <span>Cộng nhóm (${computed.length})</span>
-            <span class="tabular-nums">${formatNumber(totalDone, 1)} / ${formatNumber(totalTarget, 0)} km · ${totalStarsGroup}⭐</span>
+            <span class="tabular-nums">${formatNumber(totalDone, 2)} / ${formatNumber(totalTarget, 0)} km · ${totalStarsGroup}⭐</span>
           </div>
           <div class="flex items-center justify-between text-[11px] font-bold">
             <span class="text-slate-600">Phạt: <strong class="text-slate-900 tabular-nums">${formatVND(totalFine)}</strong></span>
@@ -2701,7 +2795,7 @@
         grid.innerHTML = `
           <div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-bidv-300/80 bg-bidv-50/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3.5 text-center sm:text-left">
-              <div class="w-11 h-11 rounded-2xl bg-bidv-100 text-bidv-700 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+              <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-bidv-100 text-bidv-700 items-center justify-center shrink-0 mx-auto sm:mx-0">
                 <i data-lucide="target" class="w-5 h-5"></i>
               </div>
               <div>
@@ -2934,11 +3028,11 @@
       if (recentEl) {
         const recent = [...appData.fundTransactions].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 2);
         recentEl.innerHTML = recent.length === 0
-          ? `<p class="text-[11px] text-slate-400 italic text-center">Chưa có khoản thu/chi ngoài tiền phạt. Bấm "+ Thu / Chi" để ghi nhận.</p>`
+          ? `<p class="text-[11px] text-slate-400 italic text-center">Chưa có khoản thu/chi nào. Bấm "+ Thu / Chi" để ghi nhận.</p>`
           : recent.map(t => `
               <div class="flex items-center justify-between gap-2">
-                <span class="truncate text-slate-600">${t.type === 'income' ? '➕' : '➖'} ${escapeHtml(t.desc)}</span>
-                <strong class="shrink-0 tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+                <span class="truncate text-slate-600">${t.type !== 'expense' ? '➕' : '➖'} ${escapeHtml(t.desc)}</span>
+                <strong class="shrink-0 tabular-nums ${t.type !== 'expense' ? 'text-sky-700' : 'text-rose-600'}">${t.type !== 'expense' ? '+' : '-'}${formatVND(t.amount)}</strong>
               </div>`).join('');
       }
 
@@ -3153,10 +3247,10 @@
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
           <div class="min-w-0">
             <p class="font-bold text-slate-800 truncate">${escapeHtml(t.desc)}</p>
-            <p class="text-[10px] text-slate-400">${escapeHtml(t.date || '')} · ${t.type === 'income' ? 'Thu khác' : 'Chi quỹ'}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(t.date || '')} · ${t.type === 'fine_income' ? 'Nộp phạt' : t.type === 'income' ? 'Thu khác' : 'Chi quỹ'}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <strong class="tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+            <strong class="tabular-nums ${t.type !== 'expense' ? 'text-sky-700' : 'text-rose-600'}">${t.type !== 'expense' ? '+' : '-'}${formatVND(t.amount)}</strong>
             <button type="button" data-fund-del="${escapeHtml(t.id)}" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
@@ -3196,7 +3290,7 @@
       const sel = document.getElementById('sub-runner-select');
       const participants = month.runners.filter(r => r.participating !== false);
       sel.innerHTML = participants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (mục tiêu ${r.target} km)</option>`).join('');
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayVN();
       document.getElementById('sub-date').value = today;
       document.getElementById('sub-km').value = '';
       document.getElementById('sub-pace').value = '';
@@ -3333,10 +3427,78 @@
       document.getElementById('runner-done-input').disabled = !participating;
     }
 
+    // Hỏi mã PIN ngay tại chỗ khi thao tác cần quyền Admin / Thủ quỹ
+    let pinPromptDone = null;
+    function ensureRole(role) {
+      if (role === 'treasurer' ? isTreasurerUnlocked : isAdminUnlocked) return Promise.resolve(true);
+      document.getElementById('pin-prompt-title').textContent = role === 'treasurer' ? 'Nhập mã PIN Thủ quỹ' : 'Nhập mã PIN Admin';
+      const inp = document.getElementById('pin-prompt-input');
+      inp.value = '';
+      openModal('modal-pin');
+      inp.focus();
+      return new Promise(resolve => {
+        pinPromptDone = async (pin) => {
+          if (pin === null) { pinPromptDone = null; closeModal('modal-pin'); resolve(false); return; }
+          const btn = document.getElementById('pin-prompt-submit');
+          btn.disabled = true;
+          const check = await verifyRolePin(role, pin);
+          btn.disabled = false;
+          if (!check.ok) { showToast(check.error, 'error'); return; }
+          if (role === 'treasurer') { isTreasurerUnlocked = true; currentTreasurerPin = pin; syncFundLockUI(); }
+          else { isAdminUnlocked = true; currentAdminPin = pin; }
+          pinPromptDone = null;
+          closeModal('modal-pin');
+          resolve(true);
+        };
+      });
+    }
+    document.getElementById('form-pin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinPromptDone) pinPromptDone(document.getElementById('pin-prompt-input').value.trim());
+    });
+    document.getElementById('pin-prompt-cancel').addEventListener('click', () => { if (pinPromptDone) pinPromptDone(null); });
+
+    // Ghi thay đổi của 1 thành viên vào tab ThanhVien. Tiền nộp cần PIN Thủ quỹ, các ô khác cần PIN Admin.
+    async function saveMember(monthKey, runner, changes) {
+      const keys = Object.keys(changes);
+      if (keys.length === 0) return true;
+      const isMoney = k => k === 'paid' || k === 'paidAt';
+      const allowed = (!keys.some(isMoney) || await ensureRole('treasurer'))
+        && (keys.every(isMoney) || await ensureRole('admin'));
+      if (!allowed) { renderAll(); return false; }
+      showToast('Đang lưu lên Google Sheets...', 'info');
+      const res = await postToGoogleSheets({
+        action: 'save_member', month: monthKey, runnerId: runner.id, isNew: !!runner.isNew, changes,
+        adminPin: currentAdminPin, treasurerPin: currentTreasurerPin
+      });
+      if (!res || !res.ok) {
+        showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+        renderAll();
+        return false;
+      }
+      showToast('Đã lưu thông tin thành viên lên Google Sheets!');
+      await syncFromGoogleSheets(false);
+      return true;
+    }
+
+    // Thao tác cần PIN Admin: hỏi PIN, ghi lên Sheet rồi tải lại
+    async function adminAction(payload, doneMsg) {
+      if (!await ensureRole('admin')) return false;
+      showToast('Đang lưu lên Google Sheets...', 'info');
+      const res = await postToGoogleSheets({ ...payload, pin: currentAdminPin });
+      if (!res || !res.ok) {
+        showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+        return false;
+      }
+      showToast(doneMsg);
+      await syncFromGoogleSheets(false);
+      return true;
+    }
+
     // Event bindings
     document.getElementById('month-select').addEventListener('change', (e) => {
       appData.activeMonth = e.target.value;
-      saveLocal();
+      userPickedMonth = true;
       renderAll();
     });
 
@@ -3366,9 +3528,8 @@
         showToast('Vui lòng chọn runner và tick xác nhận cam kết!', 'error');
         return;
       }
-      month.submissions = month.submissions || [];
       const newSub = {
-        id: 'sub_' + Date.now(),
+        id: newId('sub'),
         month: appData.activeMonth,
         runnerId,
         runnerName: runner.name,
@@ -3382,17 +3543,17 @@
         reviewedAt: null,
         reviewNote: ''
       };
-      month.submissions.push(newSub);
-      saveLocal();
-      closeModal('modal-submit-run');
-      renderAll();
-
+      const subBtn = e.target.querySelector('button[type="submit"]');
+      subBtn.disabled = true;
+      showToast('Đang gửi lên Google Sheets...', 'info');
       postToGoogleSheets({ action: 'submit_run', ...newSub }).then(res => {
+        subBtn.disabled = false;
         if (res && res.ok) {
+          closeModal('modal-submit-run');
           showToast(`Đã gửi ${formatNumber(km, 2)} km của ${runner.name} lên Google Sheets chờ Admin duyệt!`);
           syncFromGoogleSheets(false);
         } else {
-          showToast(`Đã lưu tạm ${formatNumber(km, 2)} km của ${runner.name} trên máy (chưa đồng bộ Sheet).`, 'info');
+          showToast(`Chưa gửi được, bài vẫn còn trong khung nhập: ${res?.error || 'Lỗi kết nối'}`, 'error');
         }
       });
     });
@@ -3404,17 +3565,9 @@
 
     async function verifyRolePin(role, pin) {
       if (!pin) return { ok: false, error: 'Vui lòng nhập mã PIN!' };
-      if (SHEET_API_URL) {
-        const res = await postToGoogleSheets({ action: 'verify_pin', role, pin });
-        if (res && res.ok) return { ok: true, source: 'sheet' };
-        const errMsg = String(res?.error || '');
-        if (res && res.ok === false && /pin|sai|không đúng|unauthorized/i.test(errMsg)) {
-          return { ok: false, error: 'Mã PIN không đúng!' };
-        }
-      }
-      const fallback = role === 'treasurer' ? String(DEFAULT_DATA.treasurerPin) : String(DEFAULT_DATA.adminPin);
-      if (pin === fallback) return { ok: true, source: 'local' };
-      return { ok: false, error: 'Mã PIN không đúng!' };
+      const res = await postToGoogleSheets({ action: 'verify_pin', role, pin });
+      if (res && res.ok) return { ok: true, source: 'sheet' };
+      return { ok: false, error: res?.error || 'Không kết nối được Google Sheets' };
     }
 
     document.getElementById('btn-unlock-admin').addEventListener('click', async () => {
@@ -3466,7 +3619,9 @@
 
       const decision = action === 'approve' ? 'approve' : 'reject';
       const finalNote = action === 'approve' ? note : (note || 'Chưa đạt điều lệ hoạt động');
-      if (SHEET_API_URL && sheetConnected) {
+      if (SHEET_API_URL) {
+        const card = btn.parentElement;
+        card.querySelectorAll('button').forEach(b => { b.disabled = true; });
         showToast('Đang ghi nhận lên Google Sheets...', 'info');
         postToGoogleSheets({
           action: 'review_run',
@@ -3476,25 +3631,12 @@
           pin: currentAdminPin
         }).then(res => {
           if (res && res.ok) {
-            if (action === 'approve') {
-              const runner = month.runners.find(r => r.id === sub.runnerId);
-              if (runner) {
-                runner.done = Math.round(((Number(runner.done) || 0) + Number(sub.km)) * 100) / 100;
-              }
-              sub.status = 'approved';
-            } else {
-              sub.status = 'rejected';
-            }
-            sub.reviewedAt = new Date().toISOString();
-            sub.reviewNote = finalNote;
-            saveLocal();
-            renderAll();
-            renderReviewModal();
             showToast(decision === 'approve'
               ? `Đã duyệt trên Google Sheets! +${formatNumber(sub.km, 2)} km cho ${sub.runnerName}.`
               : `Đã từ chối bài của ${sub.runnerName} trên Google Sheets.`);
             syncFromGoogleSheets(false);
           } else {
+            card.querySelectorAll('button').forEach(b => { b.disabled = false; });
             const errMsg = res?.error || 'Không kết nối được Google Sheets';
             showToast(`Chưa cập nhật được Google Sheets: ${errMsg}`, 'error');
           }
@@ -3520,12 +3662,32 @@
       }
     });
 
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    const rerunTableSearch = () => {
       const m = getCurrentMonth();
-      const cs = getCumulativeStarsMap(appData.activeMonth); renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
+      const cs = getCumulativeStarsMap(appData.activeMonth);
+      renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
       if (window.lucide) lucide.createIcons();
-    });
+    };
+    if (searchInputEl) {
+      searchInputEl.value = '';
+      searchInputEl.addEventListener('pointerdown', () => searchInputEl.removeAttribute('readonly'));
+      searchInputEl.addEventListener('focus', () => searchInputEl.removeAttribute('readonly'));
+      searchInputEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        rerunTableSearch();
+      });
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        if (searchInputEl) { searchInputEl.value = ''; searchInputEl.focus(); }
+        clearSearchBtn.classList.add('hidden');
+        rerunTableSearch();
+      });
+    }
 
     document.getElementById('sort-select').addEventListener('change', (e) => {
       sortMode = e.target.value;
@@ -3581,6 +3743,7 @@
       if (!action || !id) return;
       const r = getCurrentMonth().runners.find(x => x.id === id);
       if (!r) return;
+      const changes = {};
       if (action === 'change-target') {
         if (!canEditChallengeTarget(appData.activeMonth)) {
           showToast('Đã khóa chỉnh sửa thử thách sau ngày 8 hàng tháng!', 'error');
@@ -3588,23 +3751,23 @@
           return;
         }
         const val = Number(e.target.value);
-        if (val === 0) { r.participating = false; r.target = 0; r.done = 0; }
-        else { r.participating = true; r.target = val; }
-      } else if (action === 'change-done') r.done = Math.max(0, Number(e.target.value) || 0);
-      else if (action === 'change-paid') { const np = Math.max(0, Number(e.target.value) || 0); if (np > 0 && !r.paidAt) r.paidAt = new Date().toISOString().slice(0, 10); r.paid = np; }
-      saveLocal();
-      renderAll();
+        if (val === 0) Object.assign(changes, { participating: false, target: 0, done: 0 });
+        else Object.assign(changes, { participating: true, target: val });
+      } else if (action === 'change-done') changes.done = Math.max(0, Number(e.target.value) || 0);
+      else if (action === 'change-paid') {
+        changes.paid = Math.max(0, Number(e.target.value) || 0);
+        changes.paidAt = changes.paid > 0 ? (r.paidAt || todayVN()) : '';
+      }
+      saveMember(appData.activeMonth, r, changes);
     });
 
     document.getElementById('btn-confirm-delete').addEventListener('click', () => {
       if (!pendingDeleteId) return;
-      const month = getCurrentMonth();
-      month.runners = month.runners.filter(r => r.id !== pendingDeleteId);
-      pendingDeleteId = null;
-      saveLocal();
+      const id = pendingDeleteId;
+      const mk = appData.activeMonth;
       closeModal('modal-confirm');
-      renderAll();
-      showToast('Đã xóa thành viên!');
+      pendingDeleteId = null;
+      adminAction({ action: 'delete_member', month: mk, runnerId: id }, 'Đã xóa thành viên!');
     });
 
     document.getElementById('btn-add-runner').addEventListener('click', () => openRunnerModal(null));
@@ -3620,19 +3783,23 @@
       const done = participating ? Math.max(0, Number(document.getElementById('runner-done-input').value) || 0) : 0;
       const paid = Math.max(0, Number(document.getElementById('runner-paid-input').value) || 0);
       let paidAt = document.getElementById('runner-paid-date-input').value;
-      if (paid > 0 && !paidAt) paidAt = new Date().toISOString().slice(0, 10);
+      if (paid > 0 && !paidAt) paidAt = todayVN();
       if (!name) return;
-      if (id) {
-        const r = month.runners.find(x => x.id === id);
-        if (r) { r.name = name; r.participating = participating; r.target = target; r.done = done; r.paid = paid; r.paidAt = paidAt; }
-        showToast('Đã cập nhật thông tin runner!');
-      } else {
-        month.runners.push({ id: 'r_' + Date.now(), name, participating, target, done, paid, paidAt });
-        showToast('Đã thêm thành viên mới!');
-      }
-      saveLocal();
-      closeModal('modal-runner');
-      renderAll();
+      const old = id ? month.runners.find(x => x.id === id) : null;
+      if (id && !old) return;
+      const next = { name, participating, target, done, paid, paidAt };
+      const before = old
+        ? { name: old.name, participating: old.participating !== false, target: Number(old.target) || 0, done: Number(old.done) || 0, paid: Number(old.paid) || 0, paidAt: old.paidAt || '' }
+        : { paid: 0, paidAt: '' };
+      // Chỉ gửi ô thực sự thay đổi, để không ghi đè KM vừa được duyệt từ máy khác
+      const changes = {};
+      Object.keys(next).forEach(k => { if (next[k] !== before[k]) changes[k] = next[k]; });
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      saveMember(appData.activeMonth, old || { id: newId('r'), isNew: true }, changes).then(ok => {
+        btn.disabled = false;
+        if (ok) closeModal('modal-runner');
+      });
     });
 
     const openRulesModalFn = () => {
@@ -3645,7 +3812,6 @@
       document.getElementById('rule-fine-absent').value = month.fineRules?.notParticipating ?? 0;
       document.getElementById('rule-bank-acc').value = appData.bank?.accountNumber || '';
       document.getElementById('rule-bank-owner').value = appData.bank?.accountName || '';
-      document.getElementById('rule-admin-pin').value = '';
       openModal('modal-rules');
     };
     const btnEditFinesStrip = document.getElementById('btn-edit-fines-strip');
@@ -3662,42 +3828,34 @@
       document.getElementById('rule-fine-absent').value = month.fineRules?.notParticipating ?? 0;
       document.getElementById('rule-bank-acc').value = appData.bank?.accountNumber || '';
       document.getElementById('rule-bank-owner').value = appData.bank?.accountName || '';
-      document.getElementById('rule-admin-pin').value = '';
       openModal('modal-rules');
     });
 
-    document.getElementById('form-rules').addEventListener('submit', (e) => {
+    document.getElementById('form-rules').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const month = getCurrentMonth();
-      month.title = document.getElementById('rule-title').value.trim();
-      month.period = document.getElementById('rule-period').value.trim();
-      month.activityRules = month.activityRules || {};
-      month.activityRules.paceRange = document.getElementById('rule-pace').value.trim();
-      const newFineRules = {
-        under50: Math.max(0, Number(document.getElementById('rule-fine-low').value) || 0),
-        between50And100: Math.max(0, Number(document.getElementById('rule-fine-mid').value) || 0),
-        notParticipating: Math.max(0, Number(document.getElementById('rule-fine-absent').value) || 0)
-      };
-      month.fineRules = { ...newFineRules };
-      const applyScope = document.querySelector('input[name="fine-apply-scope"]:checked')?.value || 'current';
-      if (applyScope === 'from_current') {
-        Object.keys(appData.months).sort().forEach(mk => {
-          if (mk >= appData.activeMonth) {
-            appData.months[mk].fineRules = { ...newFineRules };
-          }
-        });
+      const val = id => document.getElementById(id).value.trim();
+      const money = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+      const mk = appData.activeMonth;
+      const fineRules = { under50: money('rule-fine-low'), between50And100: money('rule-fine-mid'), notParticipating: money('rule-fine-absent') };
+      const months = {};
+      months[mk] = { ...monthConfigOf(getCurrentMonth()), title: val('rule-title'), period: val('rule-period'), paceRange: val('rule-pace'), fineRules };
+      if (document.querySelector('input[name="fine-apply-scope"]:checked')?.value === 'from_current') {
+        Object.keys(appData.months).filter(k => k > mk).forEach(k => { months[k] = { ...monthConfigOf(appData.months[k]), fineRules }; });
       }
-      appData.bank = appData.bank || { bankId: '970418', bankName: 'BIDV' };
-      appData.bank.accountNumber = document.getElementById('rule-bank-acc').value.trim();
-      appData.bank.accountName = document.getElementById('rule-bank-owner').value.trim();
-      const newPin = document.getElementById('rule-admin-pin').value.trim();
-      if (newPin) appData.adminPin = newPin;
-      const newTPin = document.getElementById('rule-treasurer-pin').value.trim();
-      if (newTPin) appData.treasurerPin = newTPin;
-      saveLocal();
+      // Tài khoản nhận tiền chỉ gửi khi thực sự đổi, và cần thêm PIN Thủ quỹ
+      const old = appData.bank || DEFAULT_DATA.bank;
+      const bank = { ...old, accountNumber: val('rule-bank-acc'), accountName: val('rule-bank-owner') };
+      const bankChanged = bank.accountNumber !== old.accountNumber || bank.accountName !== old.accountName;
+      if (!await ensureRole('admin') || (bankChanged && !await ensureRole('treasurer'))) return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      showToast('Đang lưu lên Google Sheets...', 'info');
+      const res = await postToGoogleSheets({ action: 'save_config', months, bank: bankChanged ? bank : null, adminPin: currentAdminPin, treasurerPin: currentTreasurerPin });
+      btn.disabled = false;
+      if (!res || !res.ok) { showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error'); return; }
       closeModal('modal-rules');
-      renderAll();
-      showToast('Đã cập nhật quy định & PIN Admin!');
+      showToast('Đã cập nhật quy định cho cả nhóm!');
+      syncFromGoogleSheets(false);
     });
 
     document.getElementById('btn-add-month').addEventListener('click', () => {
@@ -3716,28 +3874,22 @@
       e.preventDefault();
       const key = document.getElementById('new-month-key').value.trim();
       if (appData.months[key]) { showToast('Tháng này đã tồn tại!', 'error'); return; }
-      const prev = getCurrentMonth();
-      appData.months[key] = {
+      const money = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+      const config = {
+        ...monthConfigOf(newMonthTemplate(key)),
         label: document.getElementById('new-month-label').value.trim(),
         title: document.getElementById('new-month-title').value.trim(),
-        subtitle: 'Cập nhật số liệu chạy bộ và quỹ phạt theo tháng',
-        period: document.getElementById('new-month-label').value.trim(),
-        targets: [...(prev.targets || [50, 100, 150, 200])],
-        activityRules: cloneObj(prev.activityRules || { minKmPerActivity: 1, paceRange: '4:00 - 15:00', outdoorWithMap: true }),
-        fineRules: {
-          under50: Math.max(0, Number(document.getElementById('new-fine-low').value) || 0),
-          between50And100: Math.max(0, Number(document.getElementById('new-fine-mid').value) || 0),
-          notParticipating: Math.max(0, Number(document.getElementById('new-fine-absent').value) || 0)
-        },
-        runners: prev.runners.map(r => ({ ...r, done: 0, paid: 0 })),
-        submissions: [],
-          personalChallenges: []
+        paceRange: getCurrentMonth().activityRules?.paceRange,
+        fineRules: { under50: money('new-fine-low'), between50And100: money('new-fine-mid'), notParticipating: money('new-fine-absent') }
       };
-      appData.activeMonth = key;
-      saveLocal();
-      closeModal('modal-new-month');
-      renderAll();
-      showToast('Đã tạo tháng mới thành công!');
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      adminAction({ action: 'add_month', month: key, fromMonth: appData.activeMonth, config }, 'Đã tạo tháng mới cho cả nhóm!').then(ok => {
+        btn.disabled = false;
+        if (!ok) return;
+        closeModal('modal-new-month');
+        if (appData.months[key]) { appData.activeMonth = key; userPickedMonth = true; renderAll(); }
+      });
     });
 
     // QR
@@ -3817,23 +3969,40 @@
       if (!raw) return;
       const computed = computeRunner(raw, m);
       if (computed.remain <= 0) return;
-      appData.paymentRequests = appData.paymentRequests || [];
-      appData.paymentRequests.push({
-        id: 'pay_' + Date.now(),
+      const newPayReq = {
+        id: newId('pay'),
         month: targetMk,
         monthLabel: m.label,
         runnerId: raw.id,
         runnerName: raw.name,
         amount: computed.remain,
-        date: new Date().toISOString().slice(0, 10),
+        date: todayVN(),
         status: 'pending',
         createdAt: new Date().toISOString(),
         reviewedAt: null
-      });
-      saveLocal();
-      closeModal('modal-qr');
-      renderAll();
-      showToast(`Đã gửi xác nhận nộp ${formatVND(computed.remain)} của ${raw.name}! Chờ Thủ quỹ kiểm tra.`);
+      };
+      if (SHEET_API_URL) {
+        const payBtn = document.getElementById('qr-mark-paid');
+        payBtn.disabled = true;
+        showToast('Đang gửi xác nhận nộp tiền lên Google Sheets...', 'info');
+        postToGoogleSheets({ action: 'submit_payment', ...newPayReq }).then(res => {
+          payBtn.disabled = false;
+          if (res && res.ok) {
+            closeModal('modal-qr');
+            showToast(`Đã gửi xác nhận nộp ${formatVND(computed.remain)} của ${raw.name} lên Google Sheets! Chờ Thủ quỹ duyệt.`);
+            syncFromGoogleSheets(false);
+          } else {
+            showToast(`Chưa gửi được lên Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+          }
+        });
+      } else {
+        appData.paymentRequests = appData.paymentRequests || [];
+        appData.paymentRequests.push(newPayReq);
+        saveLocal();
+        closeModal('modal-qr');
+        renderAll();
+        showToast(`Đã lưu tạm xác nhận nộp ${formatVND(computed.remain)} của ${raw.name} (đang ngoại tuyến).`, 'info');
+      }
     });
 
     // Sync Modal
@@ -3841,52 +4010,11 @@
       document.getElementById('json-textarea').value = JSON.stringify(appData, null, 2);
       openModal('modal-sync');
     });
-    document.getElementById('btn-export-quick').addEventListener('click', () => {
-      downloadFile('data.json', JSON.stringify(appData, null, 2), 'application/json;charset=utf-8;');
-      showToast('Đã tải data.json sẵn sàng commit lên GitHub!');
-    });
     document.getElementById('btn-download-json').addEventListener('click', () => {
-      downloadFile('data.json', JSON.stringify(appData, null, 2), 'application/json;charset=utf-8;');
-      showToast('Đã tải file data.json!');
+      downloadFile(`sao-luu-chay-bo-${todayVN()}.json`, JSON.stringify(appData, null, 2), 'application/json;charset=utf-8;');
+      showToast('Đã tải bản sao lưu!');
     });
     document.getElementById('btn-copy-json').addEventListener('click', () => copyText(JSON.stringify(appData, null, 2), 'Đã copy JSON!'));
-    document.getElementById('input-import-json').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(String(ev.target?.result || ''));
-          if (!parsed.months) throw new Error('Invalid');
-          appData = parsed;
-          document.getElementById('json-textarea').value = JSON.stringify(appData, null, 2);
-          saveLocal();
-          renderAll();
-          showToast('Đã nhập dữ liệu từ file JSON!');
-        } catch (err) { showToast('File JSON không hợp lệ!', 'error'); }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-    document.getElementById('btn-apply-json').addEventListener('click', () => {
-      try {
-        const parsed = JSON.parse(document.getElementById('json-textarea').value);
-        if (!parsed.months || typeof parsed.months !== 'object') throw new Error('Invalid');
-        appData = parsed;
-        saveLocal();
-        closeModal('modal-sync');
-        renderAll();
-        showToast('Đã áp dụng JSON mới!');
-      } catch (err) { showToast('Cú pháp JSON không hợp lệ!', 'error'); }
-    });
-    document.getElementById('btn-reset-default').addEventListener('click', () => {
-      appData = cloneObj(DEFAULT_DATA);
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      document.getElementById('source-badge').classList.add('hidden');
-      document.getElementById('json-textarea').value = JSON.stringify(appData, null, 2);
-      renderAll();
-      showToast('Đã khôi phục dữ liệu gốc ban đầu!', 'info');
-    });
 
 
     // Personal Challenges Events
@@ -3906,7 +4034,6 @@
     document.getElementById('form-personal-challenge').addEventListener('submit', (e) => {
       e.preventDefault();
       const month = getCurrentMonth();
-      month.personalChallenges = month.personalChallenges || [];
       const id = document.getElementById('pc-id-input').value;
       const runnerId = document.getElementById('pc-runner-select').value;
       const runner = month.runners.find(r => r.id === runnerId);
@@ -3918,39 +4045,24 @@
       const note = document.getElementById('pc-note-input').value.trim();
 
       if (!title || !runner) return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      const fields = { month: appData.activeMonth, runnerId, runnerName: runner.name, title, targetKm, trackMode, doneKm, deadline, note };
+      btn.disabled = true;
       if (id) {
-        const pc = month.personalChallenges.find(x => x.id === id);
-        if (pc) {
-          Object.assign(pc, { runnerId, runnerName: runner.name, title, targetKm, trackMode, doneKm, deadline, note });
-        }
-        showToast('Đã cập nhật thử thách cá nhân!');
+        adminAction({ action: 'update_challenge', id, ...fields }, 'Đã cập nhật thử thách cá nhân!').then(ok => {
+          btn.disabled = false;
+          if (ok) closeModal('modal-personal-challenge');
+        });
       } else {
-        const newPc = {
-          id: 'pc_' + Date.now(),
-          month: appData.activeMonth,
-          runnerId,
-          runnerName: runner.name,
-          title,
-          targetKm,
-          trackMode,
-          doneKm,
-          deadline,
-          note,
-          createdAt: new Date().toISOString()
-        };
-        month.personalChallenges.push(newPc);
-        postToGoogleSheets({ action: 'add_challenge', ...newPc }).then(res => {
+        postToGoogleSheets({ action: 'add_challenge', id: newId('pc'), ...fields }).then(res => {
+          btn.disabled = false;
           if (res && res.ok) {
+            closeModal('modal-personal-challenge');
             showToast(`Đã lưu thử thách "${title}" lên Google Sheets!`);
             syncFromGoogleSheets(false);
-          } else {
-            showToast(`Đã tạo thử thách "${title}" (lưu cục bộ trên máy).`, 'info');
-          }
+          } else showToast(`Chưa lưu được thử thách: ${res?.error || 'Lỗi kết nối'}`, 'error');
         });
       }
-      saveLocal();
-      closeModal('modal-personal-challenge');
-      renderAll();
     });
 
     document.getElementById('personal-challenges-grid').addEventListener('click', (e) => {
@@ -3969,16 +4081,15 @@
           showToast('Đã khóa xóa/sửa thử thách sau ngày 8 hàng tháng.', 'error');
           return;
         }
-        month.personalChallenges = month.personalChallenges.filter(x => x.id !== id);
-        saveLocal();
-        renderAll();
-        showToast('Đã xóa thử thách cá nhân.', 'info');
+        adminAction({ action: 'delete_challenge', id }, 'Đã xóa thử thách cá nhân.');
       } else if (action === 'add-km') {
         const delta = Number(btn.dataset.delta) || 0;
-        pc.doneKm = Math.round(((Number(pc.doneKm) || 0) + delta) * 10) / 10;
-        saveLocal();
-        renderAll();
-        showToast(`Đã cộng +${delta} km cho "${pc.title}"!`);
+        btn.disabled = true;
+        postToGoogleSheets({ action: 'add_challenge_km', id, delta }).then(res => {
+          btn.disabled = false;
+          if (res && res.ok) { showToast(`Đã cộng +${delta} km cho "${pc.title}"!`); syncFromGoogleSheets(false); }
+          else showToast(`Chưa cộng được KM: ${res?.error || 'Lỗi kết nối'}`, 'error');
+        });
       }
     });
 
@@ -3988,7 +4099,11 @@
       btn.addEventListener('click', () => closeModal(btn.dataset.target));
     });
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target !== backdrop) return;
+        if (backdrop.id === 'modal-pin') { if (pinPromptDone) pinPromptDone(null); }
+        else closeModal(backdrop.id);
+      });
     });
 
 
@@ -4003,7 +4118,7 @@
             const rid = row.getAttribute('data-toggle-runner');
             if (expandedRunnerIds.has(rid)) expandedRunnerIds.delete(rid);
             else expandedRunnerIds.add(rid);
-            renderAll();
+            rerunTableSearch();
           }
           return;
         }
@@ -4079,7 +4194,7 @@
       btnRulesToggle.addEventListener('click', () => {
         const strip = document.getElementById('rules-strip');
         const chev = document.getElementById('rules-toggle-chevron');
-        const isHidden = strip.classList.contains('hidden');
+        const isHidden = getComputedStyle(strip).display === 'none';
         if (isHidden) {
           strip.classList.remove('hidden');
           strip.classList.add('flex');
@@ -4148,9 +4263,10 @@
     const btnManageFund = document.getElementById('btn-manage-fund');
     if (btnManageFund) {
       btnManageFund.addEventListener('click', () => {
-        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('fund-tx-date').value = todayVN();
         document.getElementById('fund-opening-input').value = Number(appData.fundOpeningBalance) || 0;
         populateFundSelectors();
+        syncFundTypeFields();
         syncFundLockUI();
         renderFundModalHistory();
         openModal('modal-fund');
@@ -4169,26 +4285,64 @@
         const desc = document.getElementById('fund-tx-desc').value.trim();
         if (!amount || !desc) return;
         let linkedToRunner = false;
+        let txMonth = '';
+        let txRunnerId = '';
+        let txRunnerName = '';
         if (type === 'fine_income') {
-          const mk = document.getElementById('fund-tx-month').value;
-          const rId = document.getElementById('fund-tx-runner').value;
-          const m = appData.months[mk];
-          if (m && rId) {
-            const r = m.runners.find(x => x.id === rId);
+          txMonth = document.getElementById('fund-tx-month').value;
+          txRunnerId = document.getElementById('fund-tx-runner').value;
+          const m = appData.months[txMonth];
+          if (m && txRunnerId) {
+            const r = m.runners.find(x => x.id === txRunnerId);
             if (r) {
-              r.paid = (Number(r.paid) || 0) + amount;
-              r.paidAt = date || new Date().toISOString().slice(0, 10);
+              txRunnerName = r.name;
               linkedToRunner = true;
             }
           }
         }
-        appData.fundTransactions.push({ id: 'ft_' + Date.now(), type, date, amount, desc, linkedToRunner });
-        saveLocal();
-        formFundTx.reset();
-        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
-        renderFundModalHistory();
-        renderAll();
-        showToast(type === 'income' ? `Đã cộng thu ${formatVND(amount)} vào quỹ!` : `Đã ghi chi ${formatVND(amount)} từ quỹ!`);
+        const newTx = {
+          id: newId('ft'),
+          type,
+          date: date || todayVN(),
+          amount,
+          desc,
+          month: txMonth,
+          runnerId: txRunnerId,
+          runnerName: txRunnerName,
+          linkedToRunner,
+          createdAt: new Date().toISOString()
+        };
+
+        if (SHEET_API_URL) {
+          const txBtn = document.getElementById('btn-submit-fund-tx');
+          txBtn.disabled = true;
+          showToast('Đang lưu khoản thu/chi lên Google Sheets...', 'info');
+          postToGoogleSheets({ action: 'add_fund_tx', ...newTx, pin: currentTreasurerPin }).then(res => {
+            txBtn.disabled = !isTreasurerUnlocked;
+            if (res && res.ok) {
+              formFundTx.reset();
+              syncFundTypeFields();
+              document.getElementById('fund-tx-date').value = todayVN();
+              showToast('Đã lưu thu/chi lên Google Sheets!');
+              syncFromGoogleSheets(false).then(() => renderFundModalHistory());
+            } else {
+              showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          if (linkedToRunner) {
+            const r = appData.months[txMonth]?.runners.find(x => x.id === txRunnerId);
+            if (r) { r.paid = (Number(r.paid) || 0) + amount; r.paidAt = newTx.date; }
+          }
+          appData.fundTransactions.push(newTx);
+          saveLocal();
+          formFundTx.reset();
+          syncFundTypeFields();
+          document.getElementById('fund-tx-date').value = todayVN();
+          renderFundModalHistory();
+          renderAll();
+          showToast('Đã lưu cục bộ (đang ngoại tuyến).', 'info');
+        }
       });
     }
 
@@ -4199,11 +4353,22 @@
         if (!btn) return;
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
         const id = btn.dataset.fundDel;
-        appData.fundTransactions = (appData.fundTransactions || []).filter(t => t.id !== id);
-        saveLocal();
-        renderFundModalHistory();
-        renderAll();
-        showToast('Đã xóa khoản thu/chi.', 'info');
+        if (SHEET_API_URL) {
+          postToGoogleSheets({ action: 'delete_fund_tx', id, pin: currentTreasurerPin }).then(res => {
+            if (res && res.ok) {
+              showToast('Đã xóa khoản thu/chi trên Google Sheets.', 'info');
+              syncFromGoogleSheets(false).then(() => renderFundModalHistory());
+            } else {
+              showToast(`Chưa xóa được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          appData.fundTransactions = (appData.fundTransactions || []).filter(t => t.id !== id);
+          saveLocal();
+          renderFundModalHistory();
+          renderAll();
+          showToast('Đã xóa cục bộ.', 'info');
+        }
       });
     }
 
@@ -4278,35 +4443,53 @@
       const req = (appData.paymentRequests || []).find(x => x.id === id);
       if (!req || req.status !== 'pending') return;
 
-      if (action === 'approve') {
-        const m = appData.months[req.month];
-        if (m) {
-          const r = m.runners.find(x => x.id === req.runnerId);
-          if (r) {
-            r.paid = (Number(r.paid) || 0) + (Number(req.amount) || 0);
-            r.paidAt = req.date || new Date().toISOString().slice(0, 10);
+      const decision = action === 'approve' ? 'approve' : 'reject';
+      if (SHEET_API_URL) {
+        const payCard = btn.parentElement;
+        payCard.querySelectorAll('button').forEach(b => { b.disabled = true; });
+        showToast('Đang cập nhật xác nhận tiền lên Google Sheets...', 'info');
+        postToGoogleSheets({ action: 'review_payment', id, decision, pin: currentTreasurerPin }).then(res => {
+          if (res && res.ok) {
+            showToast(decision === 'approve'
+              ? `Đã duyệt thu ${formatVND(req.amount)} của ${req.runnerName} trên Google Sheets!`
+              : `Đã từ chối xác nhận nộp tiền của ${req.runnerName} trên Google Sheets.`, decision === 'approve' ? 'success' : 'info');
+            syncFromGoogleSheets(false);
+          } else {
+            payCard.querySelectorAll('button').forEach(b => { b.disabled = false; });
+            showToast(`Chưa cập nhật được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
           }
-        }
-        appData.fundTransactions = appData.fundTransactions || [];
-        appData.fundTransactions.push({
-          id: 'ft_' + Date.now(),
-          type: 'fine_income',
-          date: req.date || new Date().toISOString().slice(0, 10),
-          amount: Number(req.amount) || 0,
-          desc: `Nộp phạt thử thách ${req.monthLabel || req.month} - ${req.runnerName}`,
-          linkedToRunner: true
         });
-        req.status = 'approved';
-        req.reviewedAt = new Date().toISOString();
-        showToast(`Đã xác nhận thu ${formatVND(req.amount)} của ${req.runnerName}!`);
       } else {
-        req.status = 'rejected';
-        req.reviewedAt = new Date().toISOString();
-        showToast(`Đã từ chối xác nhận nộp tiền của ${req.runnerName}.`, 'info');
+        if (action === 'approve') {
+          const m = appData.months[req.month];
+          if (m) {
+            const r = m.runners.find(x => x.id === req.runnerId);
+            if (r) {
+              r.paid = (Number(r.paid) || 0) + (Number(req.amount) || 0);
+              r.paidAt = req.date || todayVN();
+            }
+          }
+          appData.fundTransactions = appData.fundTransactions || [];
+          appData.fundTransactions.push({
+            id: newId('ft'),
+            type: 'fine_income',
+            date: req.date || todayVN(),
+            amount: Number(req.amount) || 0,
+            desc: `Nộp phạt thử thách ${req.monthLabel || req.month} - ${req.runnerName}`,
+            linkedToRunner: true
+          });
+          req.status = 'approved';
+          req.reviewedAt = new Date().toISOString();
+          showToast(`Đã xác nhận thu ${formatVND(req.amount)} của ${req.runnerName} (ngoại tuyến)!`);
+        } else {
+          req.status = 'rejected';
+          req.reviewedAt = new Date().toISOString();
+          showToast(`Đã từ chối xác nhận nộp tiền của ${req.runnerName}.`, 'info');
+        }
+        saveLocal();
+        renderAll();
+        renderReviewModal();
       }
-      saveLocal();
-      renderAll();
-      renderReviewModal();
     });
 
     // Populate fund fine_income dropdowns
@@ -4327,27 +4510,47 @@
 
     const fundTxTypeSel = document.getElementById('fund-tx-type');
     if (fundTxTypeSel) {
-      fundTxTypeSel.addEventListener('change', () => {
+      fundTxTypeSel.addEventListener('change', syncFundTypeFields);
+    }
+    // form.reset() không phát sự kiện change, nên phải gọi lại sau mỗi lần reset
+    function syncFundTypeFields() {
         const isFine = fundTxTypeSel.value === 'fine_income';
         document.getElementById('fund-fine-extra-fields').classList.toggle('hidden', !isFine);
         if (isFine) {
           const mLabel = appData.months[document.getElementById('fund-tx-month').value]?.label || '';
           document.getElementById('fund-tx-desc').value = `Nộp phạt thử thách ${mLabel}`;
         }
-      });
     }
 
     const btnSaveOpening = document.getElementById('btn-save-opening');
     if (btnSaveOpening) {
       btnSaveOpening.addEventListener('click', () => {
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
-        appData.fundOpeningBalance = Number(document.getElementById('fund-opening-input').value) || 0;
-        saveLocal();
-        renderAll();
-        showToast(`Đã lưu tồn quỹ kỳ trước: ${formatVND(appData.fundOpeningBalance)}`);
+        const newOpening = Number(document.getElementById('fund-opening-input').value) || 0;
+        if (SHEET_API_URL) {
+          postToGoogleSheets({ action: 'set_opening_balance', amount: newOpening, pin: currentTreasurerPin }).then(res => {
+            if (res && res.ok) {
+              appData.fundOpeningBalance = newOpening;
+              saveLocal();
+              renderAll();
+              showToast(`Đã lưu tồn quỹ kỳ trước lên Google Sheets: ${formatVND(newOpening)}`);
+            } else {
+              showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          appData.fundOpeningBalance = newOpening;
+          saveLocal();
+          renderAll();
+          showToast(`Đã lưu cục bộ tồn quỹ kỳ trước: ${formatVND(newOpening)}`);
+        }
       });
     }
 
+    window.addEventListener('chart-ready', () => {
+      const m = getCurrentMonth();
+      if (m) renderCharts(m.runners.map(r => computeRunner(r, m)));
+    });
     window.addEventListener('DOMContentLoaded', initData);
   </script>
 </body>

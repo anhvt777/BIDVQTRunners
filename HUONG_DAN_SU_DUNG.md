@@ -10,7 +10,7 @@ Dành cho nhóm chạy 20 thành viên (dùng tốt nhất ngay trên điện th
    - Nếu có tiền phạt cuối tháng, bấm nút **Quét VietQR** ngay dưới tên mình — mã QR BIDV (`8859835793` – Lê Thị Phương Nhung) sẽ tự điền sẵn số tiền và nội dung chuyển khoản.
 
 ## 2. Dành cho Admin duyệt bài
-1. Bấm mục **Duyệt bài** (có chấm đỏ báo số bài đang chờ) → nhập mã PIN mặc định **`2027`** (có thể đổi trong nút **Quy định**).
+1. Bấm mục **Duyệt bài** (có chấm đỏ báo số bài đang chờ) → nhập mã PIN Admin được cấp.
 2. Kiểm tra điều lệ: hệ thống tự cảnh báo nếu buổi chạy **dưới 1 km** hoặc **pace ngoài khoảng 4:00 – 15:00**.
 3. Bấm **Duyệt & +KM** (tự cộng thẳng lên Google Sheets) hoặc **Từ chối** kèm lý do.
 4. Khi cần đổi mức phạt giữa các giai đoạn, bấm **Sửa mức phạt** → chọn áp dụng cho **chỉ tháng đang xem** hoặc **từ tháng này trở đi**.
