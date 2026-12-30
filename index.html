@@ -8,9 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BIDV Run QT" />
-  <link rel="icon" type="image/png" href="./favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo-bidv-qt.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./logo-bidv-qt.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -376,158 +375,28 @@
     </section>
 
     <!-- Sporty Top 3 Podium Strip -->
-    <section id="podium-section" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gold-400 text-bidv-900 font-black shadow-sm">
-            <i data-lucide="flame" class="w-4 h-4"></i>
+    <!-- Top 5 Completed Honorees -->
+    <section id="podium-section" class="hidden bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-gradient-to-br from-gold-400 to-amber-500 text-bidv-900 font-black shadow-sm shrink-0">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
           </span>
           <div>
-            <h2 class="text-base font-black uppercase tracking-tight text-slate-800">Bảng vàng bứt tốc</h2>
-            <p class="text-xs text-slate-500">Top 3 thành viên dẫn đầu quãng đường trong tháng</p>
+            <h2 class="text-sm sm:text-base font-black uppercase tracking-tight text-slate-800">Vinh danh Top 5 hoàn thành</h2>
+            <p class="text-[11px] text-slate-500">Xếp hạng theo % hoàn thành mục tiêu</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200/80 tabular-nums">
-            <i data-lucide="star" class="w-3.5 h-3.5 text-gold-500 fill-gold-400"></i> Tổng sao tích lũy: <span id="total-stars-pill">0</span> ⭐
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="total-stars-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-100 border border-gold-300 text-bidv-900 text-[11px] font-black">
+            0 ⭐
           </span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bidv-50 text-bidv-700 text-xs font-bold border border-bidv-200/60">
-            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Dẫn đầu đường chạy
+          <span id="podium-count-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-black">
+            0 hoàn thành
           </span>
         </div>
       </div>
-      <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- Group Fund Balance & Funny Penalty Awards -->
-    <section id="fund-section" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- Fund Balance Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-black uppercase tracking-wider text-bidv-700 flex items-center gap-1">
-                <span>💰 Quỹ nhóm chạy bộ</span>
-              </p>
-              <p class="text-xs text-slate-500 mt-0.5">Tổng hợp thu phạt &amp; chi tiêu từ T12/2026</p>
-            </div>
-            <button type="button" id="btn-manage-fund" class="px-2.5 py-1.5 rounded-xl bg-bidv-50 hover:bg-bidv-600 text-bidv-700 hover:text-white border border-bidv-200 text-xs font-bold transition whitespace-nowrap">
-              + Thu / Chi
-            </button>
-          </div>
-
-          <div class="mt-3 rounded-2xl hero-gradient text-white p-4 relative overflow-hidden">
-            <div class="absolute inset-0 sport-stripe pointer-events-none"></div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-300 relative z-10">Số dư quỹ hiện tại</p>
-            <p id="fund-balance-total" class="text-2xl sm:text-3xl font-black text-white tabular-nums mt-0.5 relative z-10">0 đ</p>
-            <p id="fund-potential-note" class="text-[11px] text-emerald-100/90 mt-1 relative z-10">Tồn trước: 0 đ · Chờ thu thêm: 0 đ</p>
-          </div>
-
-          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
-              <p class="text-[10px] font-bold text-emerald-700 uppercase">Phạt đã thu</p>
-              <p id="fund-fine-collected" class="text-xs font-black text-emerald-800 tabular-nums mt-0.5">0 đ</p>
-            </div>
-            <div class="rounded-xl bg-sky-50 border border-sky-100 p-2">
-              <p class="text-[10px] font-bold text-sky-700 uppercase">Thu khác</p>
-              <p id="fund-extra-income" class="text-xs font-black text-sky-800 tabular-nums mt-0.5">0 đ</p>
-            </div>
-            <div class="rounded-xl bg-rose-50 border border-rose-100 p-2">
-              <p class="text-[10px] font-bold text-rose-700 uppercase">Đã chi</p>
-              <p id="fund-expense-total" class="text-xs font-black text-rose-800 tabular-nums mt-0.5">0 đ</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="fund-recent-list" class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs"></div>
-      </div>
-
-      <!-- Fastest Payer of the Month -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">⚡</span>
-            <div>
-              <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Nộp phạt nhanh nhất tháng</h3>
-              <p class="text-[11px] text-slate-500">Gương mẫu "chốt đơn" chuyển khoản sớm nhất</p>
-            </div>
-          </div>
-          <div id="fastest-payer-card" class="mt-3.5"></div>
-        </div>
-        <p class="mt-3 text-[11px] italic text-slate-500 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
-          "Chưa kịp nhắc đã tinh tinh — xứng danh tấm gương sáng của quỹ liên hoan!" 😂
-        </p>
-      </div>
-
-      <!-- Top Cumulative Fine Sponsor (from Dec 2026) -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">🏆</span>
-            <div>
-              <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Vua Tài Trợ Quỹ (Lũy kế)</h3>
-              <p class="text-[11px] text-slate-500">Đóng phạt nhiều nhất tích lũy từ Tháng 12/2026</p>
-            </div>
-          </div>
-          <div id="top-sponsors-list" class="mt-3 space-y-2"></div>
-        </div>
-        <p class="mt-3 text-[11px] italic text-slate-500 bg-rose-50/60 rounded-xl px-3 py-2 border border-rose-100">
-          "Không vô địch km thì cũng vô địch tài trợ nước mía &amp; liên hoan cả nhóm!" 🍻
-        </p>
-      </div>
-    </section>
-
-    <!-- Personal Challenges Section -->
-    <section id="personal-challenges-section" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-bidv-600 text-white font-black shadow-sm">
-            <i data-lucide="flag" class="w-4 h-4"></i>
-          </span>
-          <div>
-            <h2 class="text-base font-black uppercase tracking-tight text-slate-800 flex items-center gap-2">
-              Thử thách cá nhân trong tháng
-              <span id="personal-challenge-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-bidv-50 text-bidv-700 border border-bidv-200/60">0</span>
-            </h2>
-            <p class="text-xs text-slate-500">Thành viên tự tạo mục tiêu &amp; tự đặt số KM muốn chinh phục trong tháng</p>
-          </div>
-        </div>
-        <button id="btn-add-personal-challenge" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Tự tạo thử thách</span>
-        </button>
-      </div>
-      <div id="personal-challenges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- Charts Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base font-black uppercase tracking-tight text-slate-800">Biểu đồ bứt phá KM</h2>
-            <p class="text-xs text-slate-500">So sánh quãng đường hoàn thành và mục tiêu của từng runner</p>
-          </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
-            <button type="button" data-chart-sort="km" class="chart-sort-btn px-3 py-1 rounded-lg bg-white text-bidv-800 shadow-sm">Theo KM</button>
-            <button type="button" data-chart-sort="pct" class="chart-sort-btn px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900">Theo %</button>
-          </div>
-        </div>
-        <div class="relative h-72 w-full">
-          <canvas id="progress-chart"></canvas>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
-        <div class="mb-3">
-          <h2 class="text-base font-black uppercase tracking-tight text-slate-800">Phân loại kết quả</h2>
-          <p class="text-xs text-slate-500">Tỷ lệ thành viên theo các mốc phạt</p>
-        </div>
-        <div class="relative h-56 w-full flex-1 flex items-center justify-center">
-          <canvas id="status-chart"></canvas>
-        </div>
-        <div id="status-legend" class="mt-3 grid grid-cols-2 gap-2 text-xs"></div>
-      </div>
+      <div id="podium-grid" class="grid grid-cols-1 gap-2.5"></div>
     </section>
 
     <!-- Main Table Card -->
@@ -627,6 +496,209 @@
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Xuất file Excel (CSV)
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Group Fund Balance & Funny Penalty Awards (Collapsible) -->
+    <section id="fund-section" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div id="fund-toggle-bar" class="w-full px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50/80 transition select-none">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-bidv-50 border border-bidv-200/70 flex items-center justify-center text-base shrink-0">💰</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span class="text-xs sm:text-sm font-black uppercase tracking-tight text-slate-800">Quỹ nhóm</span>
+              <span id="fund-summary-balance" class="text-sm sm:text-base font-black text-bidv-700 tabular-nums">0 đ</span>
+            </div>
+            <p id="fund-summary-meta" class="text-[11px] text-slate-500 truncate">Đã thu: 0 đ · Đã chi: 0 đ · Chờ thu: 0 đ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-manage-fund" class="px-2.5 py-1.5 rounded-xl bg-bidv-50 hover:bg-bidv-600 text-bidv-700 hover:text-white border border-bidv-200 text-[11px] font-bold transition whitespace-nowrap">
+            + Thu / Chi
+          </button>
+          <button type="button" id="btn-toggle-fund" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition whitespace-nowrap">
+            <span id="fund-toggle-label">Chi tiết</span>
+            <i id="fund-toggle-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="fund-collapsible-body" class="hidden border-t border-slate-100 p-3.5 sm:p-5 bg-slate-50/50">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+          <!-- Fund Balance Card -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-black uppercase tracking-wider text-bidv-700">Tổng hợp thu phạt &amp; chi tiêu từ T12/2026</p>
+              <div class="mt-2.5 rounded-2xl hero-gradient text-white p-4 relative overflow-hidden">
+                <div class="absolute inset-0 sport-stripe pointer-events-none"></div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gold-300 relative z-10">Số dư quỹ hiện tại</p>
+                <p id="fund-balance-total" class="text-2xl sm:text-3xl font-black text-white tabular-nums mt-0.5 relative z-10">0 đ</p>
+                <p id="fund-potential-note" class="text-[11px] text-emerald-100/90 mt-1 relative z-10">Tồn trước: 0 đ · <a href="#unpaid-debt-section" class="underline decoration-gold-300/80 underline-offset-2 font-bold text-gold-200 hover:text-white transition">Chờ thu thêm: 0 đ</a></p>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
+                  <p class="text-[10px] font-bold text-emerald-700 uppercase">Phạt đã thu</p>
+                  <p id="fund-fine-collected" class="text-xs font-black text-emerald-800 tabular-nums mt-0.5">0 đ</p>
+                </div>
+                <div class="rounded-xl bg-sky-50 border border-sky-100 p-2">
+                  <p class="text-[10px] font-bold text-sky-700 uppercase">Thu khác</p>
+                  <p id="fund-extra-income" class="text-xs font-black text-sky-800 tabular-nums mt-0.5">0 đ</p>
+                </div>
+                <div class="rounded-xl bg-rose-50 border border-rose-100 p-2">
+                  <p class="text-[10px] font-bold text-rose-700 uppercase">Đã chi</p>
+                  <p id="fund-expense-total" class="text-xs font-black text-rose-800 tabular-nums mt-0.5">0 đ</p>
+                </div>
+              </div>
+            </div>
+            <div id="fund-recent-list" class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Fastest Payer of the Month -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">⚡</span>
+                <div>
+                  <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Nộp phạt nhanh nhất tháng</h3>
+                  <p class="text-[11px] text-slate-500">Gương mẫu "chốt đơn" chuyển khoản sớm nhất</p>
+                </div>
+              </div>
+              <div id="fastest-payer-card" class="mt-3.5"></div>
+            </div>
+            <p class="mt-3 text-[11px] italic text-slate-500 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+              "Chưa kịp nhắc đã tinh tinh — xứng danh tấm gương sáng của quỹ liên hoan!" 😂
+            </p>
+          </div>
+
+          <!-- Top Cumulative Fine Sponsor (from Dec 2026) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">🏆</span>
+                <div>
+                  <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Vua Tài Trợ Quỹ (Lũy kế)</h3>
+                  <p class="text-[11px] text-slate-500">Đóng phạt nhiều nhất tích lũy từ Tháng 12/2026</p>
+                </div>
+              </div>
+              <div id="top-sponsors-list" class="mt-3 space-y-2"></div>
+            </div>
+            <p class="mt-3 text-[11px] italic text-slate-500 bg-rose-50/60 rounded-xl px-3 py-2 border border-rose-100">
+              "Không vô địch km thì cũng vô địch tài trợ nước mía &amp; liên hoan cả nhóm!" 🍻
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cumulative Unpaid Fines Wall (Collapsible Funny Debt Reminder) -->
+    <section id="unpaid-debt-section" class="bg-white rounded-2xl shadow-sm border border-rose-200/80 overflow-hidden relative">
+      <div class="h-1 bg-gradient-to-r from-amber-400 via-rose-500 to-amber-400"></div>
+      <div id="debt-toggle-bar" class="w-full px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 cursor-pointer hover:bg-rose-50/40 transition select-none">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-base shrink-0">📣</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-black uppercase tracking-tight text-slate-900">Nợ quỹ nhóm</span>
+              <span id="unpaid-debt-count-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white whitespace-nowrap">0 người</span>
+              <span id="unpaid-debt-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300 tabular-nums whitespace-nowrap">0 đ</span>
+            </div>
+            <p id="unpaid-debt-period-badge" class="text-[11px] text-slate-500 truncate">Cộng dồn từ T12/2026 đến hiện tại · Bấm để xem Sổ Nam Tào</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-copy-debt-zalo" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold shadow-sm transition whitespace-nowrap">
+            <span>📋</span>
+            <span class="hidden sm:inline">Copy nhắc nợ Zalo</span>
+            <span class="sm:hidden">Zalo</span>
+          </button>
+          <button type="button" id="btn-toggle-debt" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition whitespace-nowrap">
+            <span id="debt-toggle-label">Danh sách</span>
+            <i id="debt-toggle-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="debt-collapsible-body" class="hidden border-t border-rose-100 p-3.5 sm:p-5 bg-rose-50/20">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p id="unpaid-debt-subtitle" class="text-xs italic text-slate-600">
+            "Nhắc nhẹ mà thấm: đóng sớm thì nhẹ lòng, đóng muộn thì lên bảng ngắm hoài!"
+          </p>
+          <button type="button" id="btn-shuffle-roast" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold transition whitespace-nowrap">
+            <span>🔀</span>
+            <span>Đổi câu nhắc</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-rose-100">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+            <button type="button" data-debt-filter="all" class="debt-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-rose-600 text-white transition">Tất cả</button>
+            <button type="button" data-debt-filter="multi" class="debt-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Nợ ≥ 2 kỳ</button>
+            <button type="button" data-debt-filter="pending" class="debt-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Đang chờ duyệt</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <label for="debt-sort-select" class="text-slate-500 font-semibold whitespace-nowrap">Sắp xếp:</label>
+            <select id="debt-sort-select" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300">
+              <option value="amount_desc">Nợ nhiều → ít</option>
+              <option value="months_desc">Nhiều kỳ nhất</option>
+              <option value="name_asc">Tên A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="unpaid-debt-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Personal Challenges Section -->
+    <section id="personal-challenges-section" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-bidv-600 text-white font-black shadow-sm">
+            <i data-lucide="flag" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h2 class="text-base font-black uppercase tracking-tight text-slate-800 flex items-center gap-2">
+              Thử thách cá nhân trong tháng
+              <span id="personal-challenge-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-bidv-50 text-bidv-700 border border-bidv-200/60">0</span>
+            </h2>
+            <p class="text-xs text-slate-500">Thành viên tự tạo mục tiêu &amp; tự đặt số KM muốn chinh phục trong tháng</p>
+          </div>
+        </div>
+        <button id="btn-add-personal-challenge" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Tự tạo thử thách</span>
+        </button>
+      </div>
+      <div id="personal-challenges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-black uppercase tracking-tight text-slate-800">Biểu đồ bứt phá KM</h2>
+            <p class="text-xs text-slate-500">So sánh quãng đường hoàn thành và mục tiêu của từng runner</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+            <button type="button" data-chart-sort="km" class="chart-sort-btn px-3 py-1 rounded-lg bg-white text-bidv-800 shadow-sm">Theo KM</button>
+            <button type="button" data-chart-sort="pct" class="chart-sort-btn px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900">Theo %</button>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="progress-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
+        <div class="mb-3">
+          <h2 class="text-base font-black uppercase tracking-tight text-slate-800">Phân loại kết quả</h2>
+          <p class="text-xs text-slate-500">Tỷ lệ thành viên theo các mốc phạt</p>
+        </div>
+        <div class="relative h-56 w-full flex-1 flex items-center justify-center">
+          <canvas id="status-chart"></canvas>
+        </div>
+        <div id="status-legend" class="mt-3 grid grid-cols-2 gap-2 text-xs"></div>
       </div>
     </section>
 
@@ -1590,6 +1662,36 @@
     let chartSortMode = 'km';
     let pendingDeleteId = null;
     let activeQrRunnerId = null;
+    let activeQrMonthKey = null;
+    let debtFilter = 'all';
+    let debtSort = 'amount_desc';
+    let roastSeed = 0;
+    let fundExpanded = false;
+    let debtExpanded = false;
+    let expandedRunnerIds = new Set();
+    let lastUnpaidSummary = [];
+
+    const DEBT_ROAST_LINES = [
+      'Đôi giày chạy thì nằm im, còn tài khoản Thủ quỹ nóng lòng chờ tiếng tinh tinh! 🔔',
+      'Chân chưa mỏi nhưng ví sắp mỏi — đóng sớm cho nhẹ lòng cả nhóm nhé! 💸',
+      'Lãi suất tình cảm tăng đều mỗi ngày, quét QR ngay để giữ vững hình tượng! 😎',
+      'Thủ quỹ pha sẵn ấm trà rồi, chỉ chờ ting-ting là chốt kèo liên hoan! 🍵',
+      'Đường chạy có thể vắng bóng, chứ sổ nợ nhóm tuyệt đối không quên tên ai! 📒',
+      'Mỗi ngày chậm một chút là thêm một câu cà khịa trong group Zalo đó nha! 😂',
+      'Chạy để zui, nộp phạt để zui hơn — cả nhóm đang chờ tài trợ nước mía! 🥤',
+      'Tiền không tự sinh ra, không tự mất đi, nó chỉ chuyển từ ví bạn sang quỹ trà đá! 🧊',
+      'Số km chưa thấy tăng, chứ độ uy tín trong sổ nợ thì đang đứng top! 🏆',
+      'Nhắc nhẹ thôi chứ không có ý gì đâu... quỹ nhóm sắp hết đá rồi bạn ơi! 🤭',
+      'Người chạy nhanh thì lên bục, người đóng phạt nhanh thì lên bảng vàng — chọn 1 nhé! ⚡',
+      'Sức khỏe là vàng, nhưng tiền phạt đúng hạn là cả bàn nhậu! 🍻'
+    ];
+
+    const DEBT_SUBTITLES = [
+      'Nhắc nhẹ mà thấm: đóng sớm thì nhẹ lòng, đóng muộn thì lên bảng ngắm hoài!',
+      'Thân thiện, văn minh, không đòi nợ gắt — chỉ treo tên công khai giữa thanh thiên bạch nhật thôi!',
+      'Từng đồng đóng phạt là một viên gạch xây nên buổi liên hoan cuối quý hoành tráng!',
+      'Đừng để ví tiền nặng nề vì quên nộp phạt — chuyển khoản cái vèo cho nhẹ nhõm nhé!'
+    ];
     let progressChart = null;
     let statusChart = null;
 
@@ -2080,40 +2182,49 @@
     }
 
     function renderPodium(computed) {
+      const section = document.getElementById('podium-section');
       const grid = document.getElementById('podium-grid');
-      const top = computed
-        .filter(r => r.participating && r.done > 0)
-        .sort((a, b) => b.done - a.done || b.pct - a.pct)
-        .slice(0, 3);
+      const countBadge = document.getElementById('podium-count-badge');
+      const completedAll = computed
+        .filter(r => r.participating && r.target > 0 && r.pct >= 100)
+        .sort((a, b) => b.pct - a.pct || b.done - a.done);
+      const top = completedAll.slice(0, 5);
 
       if (top.length === 0) {
-        grid.innerHTML = `
-          <div class="md:col-span-3 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center text-sm text-slate-500">
-            Tháng này chưa có thành viên ghi nhận quãng đường. Hãy bấm <strong>Gửi kết quả</strong> để mở màn bảng vàng!
-          </div>`;
+        if (section) section.classList.add('hidden');
         return;
       }
+      if (section) section.classList.remove('hidden');
+      if (countBadge) countBadge.textContent = completedAll.length > 5 ? `Top 5 / ${completedAll.length} đạt` : `${completedAll.length} hoàn thành`;
+
+      if (top.length === 1) grid.className = 'grid grid-cols-1 gap-2.5';
+      else if (top.length === 2) grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+      else if (top.length === 3) grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+      else if (top.length === 4) grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5';
+      else grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5';
 
       const styles = [
-        { cls: 'podium-gold', badge: 'bg-gold-400 text-bidv-900', rankLabel: 'HẠNG 1 · VÔ ĐỊCH', icon: 'crown' },
-        { cls: 'podium-silver', badge: 'bg-slate-600 text-white', rankLabel: 'HẠNG 2 · Á QUÂN', icon: 'medal' },
-        { cls: 'podium-bronze', badge: 'bg-orange-500 text-white', rankLabel: 'HẠNG 3 · BỨT TỐC', icon: 'award' }
+        { cls: 'podium-gold', badge: 'bg-gold-400 text-bidv-900', rankLabel: 'TOP 1 · QUÁN QUÂN', icon: 'crown' },
+        { cls: 'podium-silver', badge: 'bg-slate-600 text-white', rankLabel: 'TOP 2 · Á QUÂN', icon: 'medal' },
+        { cls: 'podium-bronze', badge: 'bg-orange-500 text-white', rankLabel: 'TOP 3 · BỨT TỐC', icon: 'award' },
+        { cls: 'bg-emerald-50/80 border-emerald-200', badge: 'bg-emerald-600 text-white', rankLabel: 'TOP 4 · VỀ ĐÍCH', icon: 'star' },
+        { cls: 'bg-teal-50/70 border-teal-200', badge: 'bg-bidv-600 text-white', rankLabel: 'TOP 5 · VỀ ĐÍCH', icon: 'star' }
       ];
 
       grid.innerHTML = top.map((r, i) => {
-        const s = styles[i];
+        const s = styles[i] || styles[4];
         return `
-          <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 ${s.cls} shadow-sm">
+          <div class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 ${s.cls} shadow-sm">
             <div class="min-w-0">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${s.badge}">
-                <i data-lucide="${s.icon}" class="w-3 h-3"></i> ${s.rankLabel}
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${s.badge}">
+                <i data-lucide="${s.icon}" class="w-2.5 h-2.5"></i> ${s.rankLabel}
               </span>
-              <p class="text-lg font-black text-slate-900 truncate mt-1.5">${escapeHtml(r.name)}</p>
-              <p class="text-xs font-semibold text-slate-600 mt-0.5">MT ${formatNumber(r.target, 0)} km · <span class="text-bidv-700 font-extrabold">${formatPct(r.pct)}</span>${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
+              <p class="text-sm sm:text-base font-black text-slate-900 truncate mt-1">${escapeHtml(r.name)}</p>
+              <p class="text-[11px] font-semibold text-slate-600">${formatNumber(r.done, 1)} / ${formatNumber(r.target, 0)} km${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
             </div>
             <div class="text-right shrink-0">
-              <p class="text-2xl sm:text-3xl font-black text-bidv-900 tabular-nums leading-none">${formatNumber(r.done, 1)}</p>
-              <p class="text-[11px] font-bold uppercase text-slate-500 mt-1">KM ĐÃ CHẠY</p>
+              <p class="text-xl font-black text-bidv-800 tabular-nums leading-none">${formatPct(r.pct)}</p>
+              <p class="text-[9px] font-bold uppercase text-slate-500 mt-1">HOÀN THÀNH</p>
             </div>
           </div>
         `;
@@ -2343,7 +2454,7 @@
         </tr>
       `;
 
-      // Render Mobile Cards View
+      // Render Mobile Compact 1-Line Accordion Rows
       const mList = document.getElementById('runner-mobile-list');
       const mSummary = document.getElementById('runner-mobile-summary');
       const totalStarsGroup = computed.reduce((s, r) => s + (r.totalStars || 0), 0);
@@ -2353,69 +2464,79 @@
         } else {
           mList.innerHTML = list.map((r, i) => {
             const rankBadge = sortMode === 'order' ? r.origIndex : i + 1;
-            const rankCls = r.category === 'done' ? 'bg-bidv-600 text-white' : r.category === 'mid' ? 'bg-amber-500 text-white' : r.category === 'low' ? 'bg-rose-500 text-white' : 'bg-slate-300 text-slate-700';
+            const isOpen = expandedRunnerIds.has(r.id);
+            const rankCls = r.category === 'done' ? 'bg-bidv-600 text-white' : r.category === 'mid' ? 'bg-amber-500 text-white' : r.category === 'low' ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-600';
             const barCls = r.category === 'done' ? 'bg-gradient-to-r from-bidv-600 to-emerald-400' : r.category === 'mid' ? 'bg-gradient-to-r from-amber-500 to-gold-400' : 'bg-rose-500';
+            const pctPillCls = !r.participating
+              ? 'bg-slate-100 text-slate-500'
+              : r.category === 'done'
+                ? 'bg-emerald-100 text-emerald-800'
+                : r.category === 'mid'
+                  ? 'bg-amber-100 text-amber-800'
+                  : 'bg-rose-100 text-rose-700';
+
             return `
-              <div class="p-3.5 bg-white ${!r.participating ? 'opacity-80' : ''}">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-full text-xs font-black flex items-center justify-center shrink-0 tabular-nums ${rankCls}">${rankBadge}</span>
-                    <div class="min-w-0">
-                      <p class="font-black text-slate-900 text-sm truncate flex items-center gap-1.5">
-                        <span>${escapeHtml(r.name)}</span>
-                        ${pendingByRunner[r.id] ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold">+${pendingByRunner[r.id]} chờ</span>` : ''}
-                      </p>
-                      <p class="text-[11px] font-semibold text-slate-500">
-                        ${r.participating ? `Mục tiêu <strong class="text-slate-700">${formatNumber(r.target, 0)} km</strong>` : 'Không tham gia tháng này'}
-                      </p>
-                    </div>
+              <div class="bg-white ${!r.participating ? 'bg-slate-50/60' : ''}">
+                <div data-toggle-runner="${escapeHtml(r.id)}" class="px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer active:bg-slate-50 transition select-none">
+                  <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span class="w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 tabular-nums ${rankCls}">${rankBadge}</span>
+                    <span class="font-bold text-slate-900 text-[13px] truncate">${escapeHtml(r.name)}</span>
+                    ${(r.totalStars || 0) > 0 ? `<span class="text-[10px] font-black text-amber-700 shrink-0">${r.totalStars}⭐</span>` : ''}
+                    ${pendingByRunner[r.id] ? `<span class="px-1 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold shrink-0">+${pendingByRunner[r.id]}</span>` : ''}
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    ${(r.totalStars || 0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-black tabular-nums">${r.totalStars}⭐</span>` : ''}
-                    ${r.participating && r.category === 'done' ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black">ĐẠT</span>` : ''}
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${r.participating
+                      ? `<span class="text-[11px] tabular-nums font-semibold text-slate-600"><strong class="text-slate-900">${formatNumber(r.done, 1)}</strong>/${formatNumber(r.target, 0)}</span>`
+                      : `<span class="text-[10px] italic text-slate-400">ko TG</span>`}
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums min-w-[44px] text-center ${pctPillCls}">${r.participating ? formatPct(r.pct) : '—'}</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-bidv-600' : ''}"></i>
                   </div>
                 </div>
 
-                ${r.participating ? `
-                  <div class="mt-2.5">
-                    <div class="flex items-baseline justify-between text-xs mb-1">
-                      <span class="tabular-nums"><strong class="text-base font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-900'}">${formatNumber(r.done, 1)}</strong> <span class="text-slate-400 font-semibold">/ ${formatNumber(r.target, 0)} km</span></span>
-                      <span class="font-black tabular-nums ${r.category === 'done' ? 'text-bidv-700' : r.category === 'mid' ? 'text-amber-700' : 'text-rose-600'}">${formatPct(r.pct)}</span>
+                ${isOpen ? `
+                  <div class="px-3 pb-3 pt-1.5 bg-slate-50/80 border-t border-slate-100 space-y-2.5">
+                    ${r.participating ? `
+                      <div>
+                        <div class="flex items-baseline justify-between text-[11px] mb-1">
+                          <span class="text-slate-500 font-semibold">Đã chạy <strong class="text-slate-800 tabular-nums">${formatNumber(r.done, 1)}</strong> / ${formatNumber(r.target, 0)} km</span>
+                          <span class="font-black tabular-nums ${r.category === 'done' ? 'text-bidv-700' : r.category === 'mid' ? 'text-amber-700' : 'text-rose-600'}">${formatPct(r.pct)}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                          <div class="h-full ${barCls} rounded-full" style="width:${Math.min(100, r.pct)}%"></div>
+                        </div>
+                      </div>
+                    ` : `<p class="text-[11px] text-slate-500 italic">Không tham gia thử thách kỳ này.</p>`}
+
+                    <div class="grid grid-cols-3 gap-1.5 bg-white rounded-xl p-2 text-center border border-slate-200/70">
+                      <div>
+                        <p class="text-[9px] text-slate-400 font-bold uppercase">Phạt</p>
+                        <p class="text-xs font-bold text-slate-800 tabular-nums">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</p>
+                      </div>
+                      <div>
+                        <p class="text-[9px] text-slate-400 font-bold uppercase">Đã nộp</p>
+                        <p class="text-xs font-bold text-emerald-700 tabular-nums">${r.paid > 0 ? formatVND(r.paid) : '0 đ'}</p>
+                      </div>
+                      <div>
+                        <p class="text-[9px] text-slate-400 font-bold uppercase">Còn lại</p>
+                        <p class="text-xs font-black tabular-nums ${r.remain > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.remain > 0 ? formatVND(r.remain) : (r.fine > 0 ? 'Xong' : '0 đ')}</p>
+                      </div>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full ${barCls} rounded-full" style="width:${Math.min(100, r.pct)}%"></div>
+
+                    <div class="flex items-center gap-2">
+                      ${r.remain > 0 ? `
+                        <button type="button" data-action="qr" data-id="${escapeHtml(r.id)}" class="flex-1 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
+                          <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Quét VietQR
+                        </button>
+                      ` : ''}
+                      <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}" class="${r.remain > 0 ? 'px-3.5' : 'flex-1'} py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Sửa
+                      </button>
+                      <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
                     </div>
                   </div>
                 ` : ''}
-
-                <div class="mt-2.5 grid grid-cols-3 gap-1.5 bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
-                  <div>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Phạt</p>
-                    <p class="text-xs font-bold text-slate-800 tabular-nums">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</p>
-                  </div>
-                  <div>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Đã nộp</p>
-                    <p class="text-xs font-bold text-emerald-700 tabular-nums">${r.paid > 0 ? formatVND(r.paid) : '0 đ'}</p>
-                  </div>
-                  <div>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Còn lại</p>
-                    <p class="text-xs font-black tabular-nums ${r.remain > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.remain > 0 ? formatVND(r.remain) : (r.fine > 0 ? 'Xong' : '0 đ')}</p>
-                  </div>
-                </div>
-
-                <div class="mt-2.5 flex items-center gap-2">
-                  ${r.remain > 0 ? `
-                    <button type="button" data-action="qr" data-id="${escapeHtml(r.id)}" class="flex-1 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
-                      <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Quét VietQR
-                    </button>
-                  ` : ''}
-                  <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}" class="${r.remain > 0 ? 'px-3.5' : 'flex-1'} py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Sửa
-                  </button>
-                  <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
               </div>
             `;
           }).join('');
@@ -2682,26 +2803,74 @@
     function renderFundAndFunnyStats(month) {
       if (!Array.isArray(appData.fundTransactions)) appData.fundTransactions = [];
 
-      // Sum collected fines and unpaid fines across all months from 2026-12 onward
+      // Sum collected fines across all months from 2026-12 onward,
+      // and unpaid fines ONLY up to the current calendar month (so future template months don't overcount)
+      const nowForDebt = new Date();
+      const curMonthKey = `${nowForDebt.getFullYear()}-${String(nowForDebt.getMonth() + 1).padStart(2, '0')}`;
       let totalFineCollected = 0;
       let totalFineRemaining = 0;
       const sponsorMap = {}; // key -> { name, paidTotal, monthsCount }
+      const unpaidMap = {}; // key -> { key, runnerId, name, totalRemain, months: [{ mk, label, remain, fine, paid, pct, participating }], oldestMk, oldestRunnerId }
       const openingBalance = Number(appData.fundOpeningBalance) || 0;
+
+      // Track pending payment requests keyed by month|runnerId
+      const pendingPaySet = new Set();
+      const pendingPayByRunner = {};
+      (appData.paymentRequests || []).forEach(pr => {
+        if (pr && pr.status === 'pending') {
+          pendingPaySet.add(`${pr.month}|${pr.runnerId}`);
+          const rk = pr.runnerId || removeVietnameseTones(pr.runnerName || '').toLowerCase().trim();
+          pendingPayByRunner[rk] = (pendingPayByRunner[rk] || 0) + (Number(pr.amount) || 0);
+        }
+      });
 
       Object.keys(appData.months).sort().forEach(mk => {
         if (mk < '2026-12') return;
         const m = appData.months[mk];
         if (!m || !Array.isArray(m.runners)) return;
+        const countUnpaid = mk <= curMonthKey;
         m.runners.forEach(r => {
           const c = computeRunner(r, m);
           totalFineCollected += c.paid;
-          totalFineRemaining += c.remain;
           const k = r.id || removeVietnameseTones(r.name || '').toLowerCase().trim();
           if (!sponsorMap[k]) {
             sponsorMap[k] = { name: r.name, paidTotal: 0, monthsCount: 0 };
           }
           sponsorMap[k].paidTotal += c.paid;
           if (c.paid > 0) sponsorMap[k].monthsCount += 1;
+
+          if (countUnpaid && c.remain > 0) {
+            totalFineRemaining += c.remain;
+            if (!unpaidMap[k]) {
+              unpaidMap[k] = {
+                key: k,
+                runnerId: r.id,
+                name: r.name,
+                totalRemain: 0,
+                months: [],
+                oldestMk: mk,
+                oldestRunnerId: r.id,
+                hasPending: false,
+                pendingAmount: 0
+              };
+            }
+            unpaidMap[k].totalRemain += c.remain;
+            unpaidMap[k].months.push({
+              mk,
+              label: m.label || mk,
+              remain: c.remain,
+              fine: c.fine,
+              paid: c.paid,
+              pct: c.pct,
+              participating: c.participating,
+              runnerId: r.id,
+              isPending: pendingPaySet.has(`${mk}|${r.id}`)
+            });
+            if (pendingPaySet.has(`${mk}|${r.id}`)) {
+              unpaidMap[k].hasPending = true;
+            }
+            unpaidMap[k].pendingAmount = pendingPayByRunner[k] || 0;
+          }
         });
       });
 
@@ -2721,8 +2890,12 @@
 
       const elBal = document.getElementById('fund-balance-total');
       if (elBal) elBal.textContent = formatVND(balance);
+      const elSumBal = document.getElementById('fund-summary-balance');
+      if (elSumBal) elSumBal.textContent = formatVND(balance);
+      const elSumMeta = document.getElementById('fund-summary-meta');
+      if (elSumMeta) elSumMeta.textContent = `Đã thu: ${formatVND(totalFineCollected)} · Đã chi: ${formatVND(totalExpense)} · Chờ thu: ${formatVND(totalFineRemaining)}`;
       const elPot = document.getElementById('fund-potential-note');
-      if (elPot) elPot.textContent = `Tồn trước: ${formatVND(openingBalance)} · Chờ thu thêm: ${formatVND(totalFineRemaining)}`;
+      if (elPot) elPot.innerHTML = `Tồn trước: ${formatVND(openingBalance)} · <a href="#unpaid-debt-section" class="underline decoration-gold-300/80 underline-offset-2 font-bold text-gold-200 hover:text-white transition">Chờ thu thêm: ${formatVND(totalFineRemaining)}</a>`;
       const elCol = document.getElementById('fund-fine-collected');
       if (elCol) elCol.textContent = formatVND(totalFineCollected);
       const elInc = document.getElementById('fund-extra-income');
@@ -2811,6 +2984,135 @@
             </div>`).join('');
         }
       }
+
+      renderUnpaidDebtSection(Object.values(unpaidMap), curMonthKey);
+    }
+
+    function formatShortMonth(mk) {
+      if (!mk || !mk.includes('-')) return mk || '';
+      const [y, m] = mk.split('-');
+      return `T${Number(m)}/${y}`;
+    }
+
+    function getDebtTierBadge(rankIdx, monthsCount) {
+      if (rankIdx === 0 && monthsCount >= 2) return { text: '👑 Trùm Sổ Nợ', cls: 'bg-rose-600 text-white' };
+      if (rankIdx === 0) return { text: '👑 Top 1 Chưa Tinh Tinh', cls: 'bg-rose-600 text-white' };
+      if (rankIdx === 1) return { text: '🥈 Đại Sứ Hẹn Ngày Mai', cls: 'bg-amber-500 text-white' };
+      if (rankIdx === 2) return { text: '🥉 Học Viên Khất Lần', cls: 'bg-orange-500 text-white' };
+      if (monthsCount >= 2) return { text: `🔥 Nợ ${monthsCount} kỳ liên tiếp`, cls: 'bg-rose-100 text-rose-700 border border-rose-200' };
+      return { text: '😅 Mới lọt sổ', cls: 'bg-slate-100 text-slate-600 border border-slate-200' };
+    }
+
+    function renderUnpaidDebtSection(allUnpaid, curMonthKey) {
+      lastUnpaidSummary = [...allUnpaid].sort((a, b) => b.totalRemain - a.totalRemain || b.months.length - a.months.length || a.name.localeCompare(b.name, 'vi'));
+
+      const periodBadge = document.getElementById('unpaid-debt-period-badge');
+      if (periodBadge) periodBadge.textContent = `Cộng dồn T12/2026 – ${formatShortMonth(curMonthKey)}`;
+
+      const totalUnpaidSum = lastUnpaidSummary.reduce((s, u) => s + u.totalRemain, 0);
+      const countBadge = document.getElementById('unpaid-debt-count-badge');
+      if (countBadge) countBadge.textContent = `${lastUnpaidSummary.length} người`;
+      const totalBadge = document.getElementById('unpaid-debt-total-badge');
+      if (totalBadge) totalBadge.textContent = formatVND(totalUnpaidSum);
+
+      const subtitleEl = document.getElementById('unpaid-debt-subtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = `"${DEBT_SUBTITLES[roastSeed % DEBT_SUBTITLES.length]}"`;
+      }
+
+      // Sync active filter button styles
+      document.querySelectorAll('.debt-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-debt-filter') === debtFilter;
+        btn.className = active
+          ? 'debt-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-rose-600 text-white transition'
+          : 'debt-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      const listEl = document.getElementById('unpaid-debt-list');
+      if (!listEl) return;
+
+      if (lastUnpaidSummary.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/70 p-6 text-center">
+            <p class="text-lg font-black text-emerald-800">🎉 Tuyệt vời! Sổ Nam Tào trống trơn!</p>
+            <p class="text-xs text-emerald-700 mt-1">Tất cả thành viên đã hoàn thành nghĩa vụ quỹ nhóm. Chuẩn bị lên kèo liên hoan thôi cả nhà ơi! 🍻</p>
+          </div>`;
+        return;
+      }
+
+      // Apply filter
+      let filtered = [...lastUnpaidSummary];
+      if (debtFilter === 'multi') filtered = filtered.filter(u => u.months.length >= 2);
+      if (debtFilter === 'pending') filtered = filtered.filter(u => u.hasPending);
+
+      // Apply sort
+      if (debtSort === 'amount_desc') {
+        filtered.sort((a, b) => b.totalRemain - a.totalRemain || b.months.length - a.months.length || a.name.localeCompare(b.name, 'vi'));
+      } else if (debtSort === 'months_desc') {
+        filtered.sort((a, b) => b.months.length - a.months.length || b.totalRemain - a.totalRemain || a.name.localeCompare(b.name, 'vi'));
+      } else if (debtSort === 'name_asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5 text-center text-xs text-slate-500">
+            Không có thành viên nào khớp bộ lọc hiện tại. Bấm <strong>Tất cả</strong> để xem trọn danh sách nhé!
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((u, idx) => {
+        const globalRank = lastUnpaidSummary.findIndex(x => x.key === u.key);
+        const badge = getDebtTierBadge(globalRank >= 0 ? globalRank : idx, u.months.length);
+        const roast = DEBT_ROAST_LINES[(globalRank + roastSeed + (u.name || '').length) % DEBT_ROAST_LINES.length];
+        const isTop3 = globalRank >= 0 && globalRank < 3;
+        const cardBorder = u.hasPending
+          ? 'border-amber-300 bg-amber-50/40'
+          : isTop3
+            ? 'border-rose-200 bg-gradient-to-br from-rose-50/80 via-white to-amber-50/40'
+            : 'border-slate-200 bg-white';
+        const monthChips = u.months.map(m => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${m.isPending ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-rose-50 text-rose-700 border border-rose-200/80'}">
+            ${escapeHtml(formatShortMonth(m.mk))}: <strong class="tabular-nums">${formatVND(m.remain)}</strong>${m.isPending ? ' ⏳' : ''}
+          </span>`).join('');
+
+        return `
+          <div class="rounded-2xl border ${cardBorder} p-3.5 flex flex-col justify-between gap-2.5 shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${badge.cls}">
+                      ${badge.text}
+                    </span>
+                    ${u.hasPending ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">⏳ Chờ Thủ quỹ duyệt</span>' : ''}
+                  </div>
+                  <p class="text-sm sm:text-base font-black text-slate-900 truncate mt-1.5">${escapeHtml(u.name)}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-base font-black text-rose-600 tabular-nums">${formatVND(u.totalRemain)}</p>
+                  <p class="text-[10px] font-bold text-slate-400">${u.months.length} kỳ chưa nộp</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 mt-2">${monthChips}</div>
+
+              <p class="mt-2.5 text-[11px] italic text-slate-600 bg-white/80 border border-slate-100 rounded-xl px-2.5 py-1.5 leading-relaxed">
+                "${escapeHtml(roast)}"
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+              <span class="text-[10px] font-semibold text-slate-500 truncate">
+                ${u.months.length > 1 ? `Mở QR kỳ cũ nhất (${formatShortMonth(u.oldestMk)})` : `Kỳ phạt ${formatShortMonth(u.oldestMk)}`}
+              </span>
+              <button type="button" data-debt-qr-runner="${escapeHtml(u.oldestRunnerId)}" data-debt-qr-month="${escapeHtml(u.oldestMk)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-[11px] font-extrabold shadow-sm transition whitespace-nowrap">
+                <span>Quét QR nộp</span>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function renderFundModalHistory() {
@@ -2901,21 +3203,23 @@
       }
     }
 
-    function openQrModal(runnerId = null) {
-      const month = getCurrentMonth();
+    function openQrModal(runnerId = null, overrideMonthKey = null) {
+      const targetMk = (overrideMonthKey && appData.months[overrideMonthKey]) ? overrideMonthKey : appData.activeMonth;
+      const month = appData.months[targetMk] || getCurrentMonth();
       const bank = appData.bank || { bankId: '970418', bankName: 'BIDV', accountNumber: '8859835793', accountName: 'Lê Thị Phương Nhung' };
       activeQrRunnerId = runnerId;
+      activeQrMonthKey = targetMk;
       let amount = 0;
       let memo = `NOP PHAT CHAY BO ${month.label.replace(/\//g, '')}`;
       const markBtn = document.getElementById('qr-mark-paid');
 
       if (runnerId) {
-        const raw = month.runners.find(x => x.id === runnerId);
+        const raw = (month.runners || []).find(x => x.id === runnerId);
         if (!raw) return;
         const r = computeRunner(raw, month);
         amount = r.remain;
         const cleanName = removeVietnameseTones(r.name).toUpperCase().replace(/[^A-Z0-9 ]/g, '').trim();
-        memo = `PHAT CHAY BO ${appData.activeMonth.replace('-', '')} ${cleanName}`.slice(0, 50);
+        memo = `PHAT CHAY BO ${targetMk.replace('-', '')} ${cleanName}`.slice(0, 50);
         document.getElementById('qr-modal-subtitle').textContent = `Runner: ${r.name} · ${month.label}`;
         markBtn.classList.toggle('hidden', amount <= 0);
       } else {
@@ -3373,26 +3677,85 @@
 
     // QR
     document.getElementById('btn-open-general-qr').addEventListener('click', () => openQrModal(null));
+
+    // Unpaid Debt Section Events
+    document.querySelectorAll('.debt-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        debtFilter = btn.getAttribute('data-debt-filter') || 'all';
+        renderFundAndFunnyStats(getCurrentMonth());
+      });
+    });
+    const debtSortEl = document.getElementById('debt-sort-select');
+    if (debtSortEl) {
+      debtSortEl.addEventListener('change', () => {
+        debtSort = debtSortEl.value;
+        renderFundAndFunnyStats(getCurrentMonth());
+      });
+    }
+    const shuffleRoastBtn = document.getElementById('btn-shuffle-roast');
+    if (shuffleRoastBtn) {
+      shuffleRoastBtn.addEventListener('click', () => {
+        roastSeed += 1;
+        renderFundAndFunnyStats(getCurrentMonth());
+      });
+    }
+    const unpaidListContainer = document.getElementById('unpaid-debt-list');
+    if (unpaidListContainer) {
+      unpaidListContainer.addEventListener('click', e => {
+        const btn = e.target.closest('[data-debt-qr-runner]');
+        if (!btn) return;
+        const rId = btn.getAttribute('data-debt-qr-runner');
+        const mk = btn.getAttribute('data-debt-qr-month');
+        if (rId) openQrModal(rId, mk);
+      });
+    }
+    const copyDebtZaloBtn = document.getElementById('btn-copy-debt-zalo');
+    if (copyDebtZaloBtn) {
+      copyDebtZaloBtn.addEventListener('click', e => { e.stopPropagation();
+        if (!lastUnpaidSummary || lastUnpaidSummary.length === 0) {
+          showToast('Sổ nợ trống trơn, không có ai để nhắc đâu nha! 🎉');
+          return;
+        }
+        const bank = appData.bank || { bankName: 'BIDV', accountNumber: '8859835793', accountName: 'Lê Thị Phương Nhung' };
+        const total = lastUnpaidSummary.reduce((s, u) => s + u.totalRemain, 0);
+        const lines = [
+          '📣 THÔNG BÁO SỔ NAM TÀO - BIDV RUN QUẢNG TRỊ 🏃‍♂️💨',
+          `Hiện quỹ nhóm đang chờ "giải ngân" tổng cộng: ${formatVND(total)} (${lastUnpaidSummary.length} thành viên).`,
+          'Danh sách cộng dồn đến kỳ hiện tại:'
+        ];
+        lastUnpaidSummary.forEach((u, i) => {
+          const detail = u.months.map(m => `${formatShortMonth(m.mk)}: ${formatVND(m.remain)}${m.isPending ? ' (chờ duyệt)' : ''}`).join(' + ');
+          lines.push(`${i + 1}. ${u.name}: ${formatVND(u.totalRemain)} (${detail})`);
+        });
+        lines.push('');
+        lines.push(`🏦 CK về: ${bank.bankName} ${bank.accountNumber} (${bank.accountName})`);
+        lines.push('Nội dung: PHAT CHAY BO [Thang] [Ten]');
+        lines.push('Đóng sớm cho nhẹ lòng cả nhóm, chuẩn bị mở tiệc nước mía nhé cả nhà ơi! 😂🍻');
+        copyText(lines.join('\n'), 'Đã copy tin nhắc nợ Zalo hài hước!');
+      });
+    }
     document.getElementById('btn-copy-stk').addEventListener('click', () => copyText(appData.bank.accountNumber, 'Đã sao chép STK BIDV!'));
     document.getElementById('btn-copy-stk-footer').addEventListener('click', () => copyText(appData.bank.accountNumber, 'Đã sao chép STK BIDV!'));
     document.getElementById('qr-copy-acc').addEventListener('click', () => copyText(document.getElementById('qr-acc').textContent, 'Đã sao chép số tài khoản!'));
     document.getElementById('qr-copy-amount').addEventListener('click', () => {
-      const m = getCurrentMonth();
-      const raw = m.runners.find(x => x.id === activeQrRunnerId);
+      const targetMk = (activeQrMonthKey && appData.months[activeQrMonthKey]) ? activeQrMonthKey : appData.activeMonth;
+      const m = appData.months[targetMk] || getCurrentMonth();
+      const raw = (m.runners || []).find(x => x.id === activeQrRunnerId);
       copyText(String(Math.round(raw ? computeRunner(raw, m).remain : 0)), 'Đã sao chép số tiền!');
     });
     document.getElementById('qr-copy-memo').addEventListener('click', () => copyText(document.getElementById('qr-memo').textContent, 'Đã sao chép nội dung CK!'));
     document.getElementById('qr-mark-paid').addEventListener('click', () => {
       if (!activeQrRunnerId) return;
-      const m = getCurrentMonth();
-      const raw = m.runners.find(x => x.id === activeQrRunnerId);
+      const targetMk = (activeQrMonthKey && appData.months[activeQrMonthKey]) ? activeQrMonthKey : appData.activeMonth;
+      const m = appData.months[targetMk] || getCurrentMonth();
+      const raw = (m.runners || []).find(x => x.id === activeQrRunnerId);
       if (!raw) return;
       const computed = computeRunner(raw, m);
       if (computed.remain <= 0) return;
       appData.paymentRequests = appData.paymentRequests || [];
       appData.paymentRequests.push({
         id: 'pay_' + Date.now(),
-        month: appData.activeMonth,
+        month: targetMk,
         monthLabel: m.label,
         runnerId: raw.id,
         runnerName: raw.name,
@@ -3569,7 +3932,16 @@
     if (mobileListEl) {
       mobileListEl.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
+        if (!btn) {
+          const row = e.target.closest('[data-toggle-runner]');
+          if (row) {
+            const rid = row.getAttribute('data-toggle-runner');
+            if (expandedRunnerIds.has(rid)) expandedRunnerIds.delete(rid);
+            else expandedRunnerIds.add(rid);
+            renderAll();
+          }
+          return;
+        }
         const { action, id } = btn.dataset;
         if (action === 'qr') openQrModal(id);
         else if (action === 'edit') openRunnerModal(id);
@@ -3666,6 +4038,48 @@
     }
 
     // Group Fund Modal Events
+    function syncCollapsiblePanels() {
+      const fBody = document.getElementById('fund-collapsible-body');
+      const fLabel = document.getElementById('fund-toggle-label');
+      const fChev = document.getElementById('fund-toggle-chevron');
+      if (fBody) fBody.classList.toggle('hidden', !fundExpanded);
+      if (fLabel) fLabel.textContent = fundExpanded ? 'Thu gọn' : 'Chi tiết';
+      if (fChev) fChev.classList.toggle('rotate-180', fundExpanded);
+
+      const dBody = document.getElementById('debt-collapsible-body');
+      const dLabel = document.getElementById('debt-toggle-label');
+      const dChev = document.getElementById('debt-toggle-chevron');
+      if (dBody) dBody.classList.toggle('hidden', !debtExpanded);
+      if (dLabel) dLabel.textContent = debtExpanded ? 'Thu gọn' : 'Danh sách';
+      if (dChev) dChev.classList.toggle('rotate-180', debtExpanded);
+    }
+
+    const fundToggleBar = document.getElementById('fund-toggle-bar');
+    if (fundToggleBar) {
+      fundToggleBar.addEventListener('click', e => {
+        if (e.target.closest('#btn-manage-fund')) return;
+        fundExpanded = !fundExpanded;
+        syncCollapsiblePanels();
+      });
+    }
+    const debtToggleBar = document.getElementById('debt-toggle-bar');
+    if (debtToggleBar) {
+      debtToggleBar.addEventListener('click', e => {
+        if (e.target.closest('#btn-copy-debt-zalo')) return;
+        debtExpanded = !debtExpanded;
+        syncCollapsiblePanels();
+      });
+    }
+    const fundPotNote = document.getElementById('fund-potential-note');
+    if (fundPotNote) {
+      fundPotNote.addEventListener('click', e => {
+        if (e.target.closest('a[href="#unpaid-debt-section"]')) {
+          debtExpanded = true;
+          syncCollapsiblePanels();
+        }
+      });
+    }
+
     const btnManageFund = document.getElementById('btn-manage-fund');
     if (btnManageFund) {
       btnManageFund.addEventListener('click', () => {
