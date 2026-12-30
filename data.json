@@ -1,0 +1,338 @@
+{
+  "groupName": "BIDV Running Challenge",
+  "groupSizeTarget": 20,
+  "bank": {
+    "bankId": "970418",
+    "bankName": "BIDV",
+    "accountNumber": "8859835793",
+    "accountName": "Lê Thị Phương Nhung"
+  },
+  "activeMonth": "2026-12",
+  "months": {
+    "2026-12": {
+      "label": "Tháng 12/2026",
+      "title": "Tổng hợp thử thách chạy bộ - Tháng 12",
+      "subtitle": "Bảng tổng kết số liệu chạy bộ và tiền quỹ phạt tháng 12/2026",
+      "period": "01/12/2026 - 31/12/2026",
+      "targets": [
+        50,
+        100,
+        150,
+        200
+      ],
+      "activityRules": {
+        "minKmPerActivity": 1,
+        "paceRange": "4:00 - 15:00",
+        "outdoorWithMap": true
+      },
+      "fineRules": {
+        "under50": 500000,
+        "between50And100": 250000,
+        "notParticipating": 0
+      },
+      "runners": [
+        {
+          "id": "r1",
+          "name": "A Đại",
+          "participating": true,
+          "target": 100,
+          "done": 100,
+          "paid": 0
+        },
+        {
+          "id": "r2",
+          "name": "A Hồng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r3",
+          "name": "Chiến",
+          "participating": true,
+          "target": 200,
+          "done": 207,
+          "paid": 0
+        },
+        {
+          "id": "r4",
+          "name": "Tuấn Anh",
+          "participating": true,
+          "target": 200,
+          "done": 249,
+          "paid": 0
+        },
+        {
+          "id": "r5",
+          "name": "Khánh",
+          "participating": true,
+          "target": 100,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r6",
+          "name": "Quang",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r7",
+          "name": "Bình",
+          "participating": true,
+          "target": 150,
+          "done": 56,
+          "paid": 0
+        },
+        {
+          "id": "r8",
+          "name": "Dũng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r9",
+          "name": "Quốc",
+          "participating": true,
+          "target": 150,
+          "done": 59,
+          "paid": 0
+        },
+        {
+          "id": "r10",
+          "name": "Huyền Hói",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r11",
+          "name": "Hùng",
+          "participating": true,
+          "target": 50,
+          "done": 14,
+          "paid": 0
+        },
+        {
+          "id": "r12",
+          "name": "Phương Nhung",
+          "participating": true,
+          "target": 50,
+          "done": 31.6,
+          "paid": 0
+        },
+        {
+          "id": "r13",
+          "name": "Nga",
+          "participating": false,
+          "target": 0,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r14",
+          "name": "Thái Hằng",
+          "participating": true,
+          "target": 50,
+          "done": 12.4,
+          "paid": 0
+        },
+        {
+          "id": "r15",
+          "name": "Hương",
+          "participating": false,
+          "target": 0,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r16",
+          "name": "Hằng B",
+          "participating": true,
+          "target": 50,
+          "done": 20.6,
+          "paid": 0
+        },
+        {
+          "id": "r17",
+          "name": "Hà Trang",
+          "participating": true,
+          "target": 100,
+          "done": 69,
+          "paid": 0
+        }
+      ],
+      "submissions": [],
+      "personalChallenges": []
+    },
+    "2027-01": {
+      "label": "Tháng 1/2027",
+      "title": "Thử thách Tháng 1 - Chào Năm Mới 2027",
+      "subtitle": "Khởi đầu mới - Sức bật mới · Áp dụng mức phạt không tham gia 200.000đ",
+      "period": "01/01/2027 - 31/01/2027",
+      "targets": [
+        50,
+        100,
+        150,
+        200
+      ],
+      "activityRules": {
+        "minKmPerActivity": 1,
+        "paceRange": "4:00 - 15:00",
+        "outdoorWithMap": true
+      },
+      "fineRules": {
+        "under50": 500000,
+        "between50And100": 250000,
+        "notParticipating": 200000
+      },
+      "runners": [
+        {
+          "id": "r1",
+          "name": "A Đại",
+          "participating": true,
+          "target": 100,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r2",
+          "name": "A Hồng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r3",
+          "name": "Chiến",
+          "participating": true,
+          "target": 200,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r4",
+          "name": "Tuấn Anh",
+          "participating": true,
+          "target": 200,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r5",
+          "name": "Khánh",
+          "participating": true,
+          "target": 100,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r6",
+          "name": "Quang",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r7",
+          "name": "Bình",
+          "participating": true,
+          "target": 150,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r8",
+          "name": "Dũng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r9",
+          "name": "Quốc",
+          "participating": true,
+          "target": 150,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r10",
+          "name": "Huyền Hói",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r11",
+          "name": "Hùng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r12",
+          "name": "Phương Nhung",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r13",
+          "name": "Nga",
+          "participating": false,
+          "target": 0,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r14",
+          "name": "Thái Hằng",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r15",
+          "name": "Hương",
+          "participating": false,
+          "target": 0,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r16",
+          "name": "Hằng B",
+          "participating": true,
+          "target": 50,
+          "done": 0,
+          "paid": 0
+        },
+        {
+          "id": "r17",
+          "name": "Hà Trang",
+          "participating": true,
+          "target": 100,
+          "done": 0,
+          "paid": 0
+        }
+      ],
+      "submissions": [],
+      "personalChallenges": []
+    }
+  },
+  "adminPin": "2027"
+}
