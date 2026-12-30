@@ -120,6 +120,8 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    // Nhận buổi chạy tự động từ điện thoại (file AutoSync.gs, chỉ chạy khi link có ?auto=...)
+    if (e.parameter && e.parameter.auto) return autoNhanBuoiChay_(e);
     const body = JSON.parse((e.postData && e.postData.contents) || '{}');
     const action = String(body.action || '').trim();
 
