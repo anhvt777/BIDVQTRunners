@@ -124,8 +124,12 @@
                 <span id="header-period-text">01/12/2026 - 31/12/2026</span>
               </span>
               <span id="source-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span> Đã lưu tạm trên máy
+                <span id="source-dot" class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+                <span id="source-text">Đã lưu tạm trên máy</span>
               </span>
+              <button id="btn-sync-sheet" type="button" title="Tải dữ liệu mới nhất từ Google Sheets" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition">
+                <i data-lucide="refresh-cw" id="sync-icon" class="w-3 h-3"></i> Làm mới Sheet
+              </button>
             </div>
             <h1 id="header-title" class="text-xl sm:text-2xl lg:text-[28px] font-black tracking-tight mt-1.5 leading-tight uppercase">
               Tổng hợp thử thách chạy bộ - Tháng 12
@@ -184,6 +188,10 @@
         <span class="inline-flex items-center gap-1.5"><i data-lucide="target" class="w-3.5 h-3.5 text-gold-400"></i> Mức đăng ký: <strong id="strip-targets">50 / 100 / 150 / 200 km</strong></span>
         <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i> Ngoài trời có map · tối thiểu <strong id="strip-min-km">1km</strong>/lần · pace <strong id="strip-pace">4:00 - 15:00</strong></span>
         <span class="inline-flex items-center gap-1.5"><i data-lucide="badge-alert" class="w-3.5 h-3.5 text-gold-400"></i> Phạt: &lt;50% <strong id="strip-fine-low">500.000đ</strong> · 50–&lt;100% <strong id="strip-fine-mid">250.000đ</strong> · Không TG <strong id="strip-fine-absent">0đ</strong></span>
+        <button type="button" id="btn-edit-fines-strip" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-gold-300 font-bold transition">
+          <i data-lucide="sliders-horizontal" class="w-3 h-3"></i> Sửa mức phạt
+        </button>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-gold-400 fill-gold-400"></i> Sao tích lũy (từ T12/2026): ≥100km đạt <strong>+2⭐</strong> · 50–&lt;100km đạt <strong>+1⭐</strong></span>
       </div>
     </div>
     <div class="h-1.5 w-full track-accent"></div>
@@ -307,9 +315,14 @@
             <p class="text-xs text-slate-500">Top 3 thành viên dẫn đầu quãng đường trong tháng</p>
           </div>
         </div>
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bidv-50 text-bidv-700 text-xs font-bold border border-bidv-200/60">
-          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Dẫn đầu đường chạy
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200/80 tabular-nums">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-gold-500 fill-gold-400"></i> Tổng sao tích lũy: <span id="total-stars-pill">0</span> ⭐
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-bidv-50 text-bidv-700 text-xs font-bold border border-bidv-200/60">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Dẫn đầu đường chạy
+          </span>
+        </div>
       </div>
       <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
     </section>
@@ -393,8 +406,14 @@
               <option value="done_desc">KM hoàn thành (Cao → Thấp)</option>
               <option value="pct_desc">Tỷ lệ % (Cao → Thấp)</option>
               <option value="remain_desc">Tiền còn lại (Cao → Thấp)</option>
+              <option value="stars_desc">Sao tích lũy (Cao → Thấp)</option>
               <option value="name_asc">Tên (A → Z)</option>
             </select>
+
+            <button id="btn-edit-fines-toolbar" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-bold transition">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              <span>Sửa mức phạt</span>
+            </button>
 
             <button id="btn-add-runner" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold shadow-sm transition">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -411,6 +430,7 @@
           <button type="button" data-filter="low" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Dưới 50%</button>
           <button type="button" data-filter="absent" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Không tham gia</button>
           <button type="button" data-filter="unpaid" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Còn nợ phạt</button>
+          <button type="button" data-filter="stars" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Có sao tích lũy ⭐</button>
         </div>
 
         <!-- Edit Mode Banner -->
@@ -433,6 +453,7 @@
               <th class="py-3.5 px-3 text-right w-32">Mục tiêu (km)</th>
               <th class="py-3.5 px-3 text-right w-32">Hoàn thành</th>
               <th class="py-3.5 px-4 w-44">Tỷ lệ</th>
+              <th class="py-3.5 px-3 text-center w-28">Sao tích lũy</th>
               <th class="py-3.5 px-3 text-right w-32">Tiền phạt</th>
               <th class="py-3.5 px-3 text-right w-32">Đã nộp</th>
               <th class="py-3.5 px-3 text-right w-32">Còn lại</th>
@@ -783,6 +804,19 @@
             <input id="rule-bank-owner" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
         </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase text-amber-900">Phạm vi áp dụng mức phạt mới</p>
+          <div class="flex flex-wrap gap-4 text-xs text-amber-950">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="fine-apply-scope" value="current" checked class="accent-amber-600" />
+              <span>Chỉ tháng đang xem</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="fine-apply-scope" value="from_current" class="accent-amber-600" />
+              <span>Từ tháng này trở đi (đổi giai đoạn mới)</span>
+            </label>
+          </div>
+        </div>
         <div class="pt-2 border-t border-slate-100">
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Mã PIN Admin duyệt bài</label>
           <input id="rule-admin-pin" type="text" placeholder="2027" class="w-full sm:w-44 px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
@@ -992,6 +1026,9 @@
 
   <script>
     const STORAGE_KEY = 'bidv_run_tracker_v2';
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbychUjdXmEdMkfUwQE0kvJmEcUDXsfMIRfzEEvBVKbkDGgyy0RnRDwfq26NNf5wYw4/exec';
+    let currentAdminPin = '2027';
+    let sheetConnected = false;
 
     const DEFAULT_DATA = {
       groupName: 'BIDV Run Challenge',
@@ -1188,6 +1225,35 @@
       return m;
     }
 
+
+    function calcStarsForMonth(runner, monthKey) {
+      if (!monthKey || monthKey < '2026-12') return 0;
+      const participating = runner.participating !== false;
+      if (!participating) return 0;
+      const target = Number(runner.target) || 0;
+      const done = Number(runner.done) || 0;
+      if (target <= 0 || done < target) return 0;
+      if (target >= 100) return 2;
+      if (target >= 50) return 1;
+      return 0;
+    }
+
+    function getCumulativeStarsMap(upToMonthKey) {
+      const map = {};
+      const keys = Object.keys(appData.months).sort();
+      keys.forEach(mk => {
+        if (mk < '2026-12' || mk > upToMonthKey) return;
+        const m = appData.months[mk];
+        if (!m || !Array.isArray(m.runners)) return;
+        m.runners.forEach(r => {
+          const earned = calcStarsForMonth(r, mk);
+          const key = r.id || removeVietnameseTones(r.name || '').toLowerCase().trim();
+          map[key] = (map[key] || 0) + earned;
+        });
+      });
+      return map;
+    }
+
     function computeRunner(r, month) {
       const rules = month.fineRules || { under50: 500000, between50And100: 250000, notParticipating: 0 };
       const participating = r.participating !== false;
@@ -1218,6 +1284,178 @@
       } catch (e) {}
     }
 
+    function setSyncBadge(text, isLive = false, isError = false) {
+      const badge = document.getElementById('source-badge');
+      const dot = document.getElementById('source-dot');
+      const label = document.getElementById('source-text');
+      if (!badge || !dot || !label) return;
+      badge.classList.remove('hidden');
+      label.textContent = text;
+      if (isError) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+      } else if (isLive) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse';
+      }
+    }
+
+    function normalizeDateStr(val) {
+      if (!val) return '';
+      const str = String(val);
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+      return str;
+    }
+
+    function parseBool(val) {
+      if (typeof val === 'boolean') return val;
+      const str = String(val).trim().toLowerCase();
+      return str !== 'false' && str !== '0' && str !== '';
+    }
+
+    function applySheetPayload(payload) {
+      if (!payload || !payload.ok) return false;
+      const members = Array.isArray(payload.members) ? payload.members : [];
+      const runs = Array.isArray(payload.runs) ? payload.runs : [];
+      const challenges = Array.isArray(payload.challenges) ? payload.challenges : [];
+
+      if (members.length === 0 && runs.length === 0 && challenges.length === 0) return false;
+
+      // Ensure month objects exist for any month present in the Sheet
+      const seenMonths = new Set();
+      members.forEach(m => { if (m.Month) seenMonths.add(String(m.Month)); });
+      runs.forEach(r => { if (r.Month) seenMonths.add(String(r.Month)); });
+      challenges.forEach(c => { if (c.Month) seenMonths.add(String(c.Month)); });
+
+      seenMonths.forEach(mk => {
+        if (!appData.months[mk]) {
+          appData.months[mk] = {
+            label: mk,
+            title: 'Thử thách chạy bộ - ' + mk,
+            subtitle: 'Đồng bộ trực tiếp từ Google Sheets',
+            period: mk,
+            targets: [50, 100, 150, 200],
+            activityRules: { minKmPerActivity: 1, paceRange: '4:00 - 15:00', outdoorWithMap: true },
+            fineRules: { under50: 500000, between50And100: 250000, notParticipating: 200000 },
+            runners: [],
+            submissions: [],
+            personalChallenges: []
+          };
+        }
+      });
+
+      // Group members by month (preserve sheet data as source of truth when present)
+      if (members.length > 0) {
+        const byMonth = {};
+        members.forEach(row => {
+          const mk = String(row.Month || '').trim();
+          if (!mk) return;
+          byMonth[mk] = byMonth[mk] || [];
+          byMonth[mk].push({
+            id: String(row.RunnerId || ('r_' + Math.random().toString(36).slice(2, 7))),
+            name: String(row.Name || '').trim(),
+            participating: parseBool(row.Participating),
+            target: Number(row.Target) || 0,
+            done: Number(row.Done) || 0,
+            paid: Number(row.Paid) || 0
+          });
+        });
+        Object.keys(byMonth).forEach(mk => {
+          appData.months[mk].runners = byMonth[mk];
+        });
+      }
+
+      // Reset & load submissions from Sheet
+      Object.keys(appData.months).forEach(mk => {
+        appData.months[mk].submissions = [];
+        appData.months[mk].personalChallenges = [];
+      });
+
+      runs.forEach(row => {
+        const mk = String(row.Month || '').trim();
+        if (!mk || !appData.months[mk]) return;
+        appData.months[mk].submissions.push({
+          id: String(row.Id || ''),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          date: normalizeDateStr(row.Date),
+          km: Number(row.Km) || 0,
+          pace: String(row.Pace || ''),
+          proof: String(row.Proof || ''),
+          outdoorMap: parseBool(row.OutdoorMap),
+          status: String(row.Status || 'pending').toLowerCase(),
+          createdAt: row.CreatedAt ? String(row.CreatedAt) : '',
+          reviewedAt: row.ReviewedAt ? String(row.ReviewedAt) : null,
+          reviewNote: String(row.ReviewNote || '')
+        });
+      });
+
+      challenges.forEach(row => {
+        const mk = String(row.Month || '').trim();
+        if (!mk || !appData.months[mk]) return;
+        appData.months[mk].personalChallenges.push({
+          id: String(row.Id || ''),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          title: String(row.Title || ''),
+          targetKm: Number(row.TargetKm) || 50,
+          trackMode: String(row.TrackMode || 'sync'),
+          doneKm: Number(row.DoneKm) || 0,
+          deadline: normalizeDateStr(row.Deadline),
+          note: String(row.Note || ''),
+          createdAt: row.CreatedAt ? String(row.CreatedAt) : ''
+        });
+      });
+
+      sheetConnected = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      return true;
+    }
+
+    async function syncFromGoogleSheets(showToastOnDone = false) {
+      if (!SHEET_API_URL) return false;
+      const icon = document.getElementById('sync-icon');
+      if (icon) icon.classList.add('animate-spin');
+      setSyncBadge('Đang đồng bộ Sheet...', false, false);
+      try {
+        const resp = await fetch(SHEET_API_URL, { method: 'GET', cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        const ok = applySheetPayload(data);
+        if (ok) {
+          setSyncBadge('Google Sheets trực tiếp', true, false);
+          renderAll();
+          if (document.getElementById('modal-review').classList.contains('flex')) {
+            renderReviewModal();
+          }
+          if (showToastOnDone) showToast('Đã tải dữ liệu mới nhất từ Google Sheets!');
+          return true;
+        }
+        throw new Error('Sheet chưa có dữ liệu');
+      } catch (err) {
+        setSyncBadge('Dùng bản lưu cục bộ', false, true);
+        if (showToastOnDone) showToast('Chưa kết nối được Google Sheets, đang dùng dữ liệu cục bộ.', 'info');
+        return false;
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    async function postToGoogleSheets(payload) {
+      if (!SHEET_API_URL) return { ok: false, error: 'Chưa cấu hình URL Google Sheets' };
+      try {
+        const resp = await fetch(SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        return data;
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+
     async function initData() {
       let loadedFromLocal = false;
       try {
@@ -1246,6 +1484,8 @@
         } catch (e) {}
       }
       renderAll();
+      // Always attempt live sync with Google Sheets
+      syncFromGoogleSheets(false);
     }
 
     function openModal(id) {
@@ -1337,6 +1577,9 @@
       document.getElementById('kpi-paid-pct').textContent = `${Math.round(paidPct)}%`;
       document.getElementById('kpi-paid-bar').style.width = `${paidPct}%`;
 
+      const totalGroupStars = computed.reduce((s, r) => s + (r.totalStars || 0), 0);
+      const starsPill = document.getElementById('total-stars-pill');
+      if (starsPill) starsPill.textContent = totalGroupStars;
       document.getElementById('member-count-pill').textContent = `${computed.length}/${sizeGoal}`;
       const missing = Math.max(0, sizeGoal - computed.length);
       document.getElementById('slot-hint-text').textContent = missing > 0
@@ -1374,7 +1617,7 @@
                 <i data-lucide="${s.icon}" class="w-3 h-3"></i> ${s.rankLabel}
               </span>
               <p class="text-lg font-black text-slate-900 truncate mt-1.5">${escapeHtml(r.name)}</p>
-              <p class="text-xs font-semibold text-slate-600 mt-0.5">Mục tiêu ${formatNumber(r.target, 0)} km · <span class="text-bidv-700 font-extrabold">${formatPct(r.pct)}</span></p>
+              <p class="text-xs font-semibold text-slate-600 mt-0.5">MT ${formatNumber(r.target, 0)} km · <span class="text-bidv-700 font-extrabold">${formatPct(r.pct)}</span>${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-2xl sm:text-3xl font-black text-bidv-900 tabular-nums leading-none">${formatNumber(r.done, 1)}</p>
@@ -1463,6 +1706,7 @@
       let list = computed.map((item, idx) => ({ ...item, origIndex: idx + 1 }));
       if (activeFilter !== 'all') {
         if (activeFilter === 'unpaid') list = list.filter(r => r.remain > 0);
+        else if (activeFilter === 'stars') list = list.filter(r => (r.totalStars || 0) > 0 || (r.monthStars || 0) > 0);
         else list = list.filter(r => r.category === activeFilter);
       }
       if (searchQuery.trim() !== '') {
@@ -1472,6 +1716,7 @@
       if (sortMode === 'done_desc') list.sort((a, b) => b.done - a.done);
       else if (sortMode === 'pct_desc') list.sort((a, b) => b.pct - a.pct);
       else if (sortMode === 'remain_desc') list.sort((a, b) => b.remain - a.remain);
+      else if (sortMode === 'stars_desc') list.sort((a, b) => (b.totalStars || 0) - (a.totalStars || 0) || (b.done || 0) - (a.done || 0));
       else if (sortMode === 'name_asc') list.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
 
       const pendingByRunner = {};
@@ -1481,7 +1726,7 @@
 
       const tbody = document.getElementById('runner-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400 text-sm">Không tìm thấy thành viên phù hợp bộ lọc.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-400 text-sm">Không tìm thấy thành viên phù hợp bộ lọc.</td></tr>`;
       } else {
         tbody.innerHTML = list.map((r, i) => {
           const rankBadge = sortMode === 'order' ? r.origIndex : i + 1;
@@ -1553,6 +1798,14 @@
               <td class="py-3 px-3 text-right">${targetCell}</td>
               <td class="py-3 px-3 text-right">${doneCell}</td>
               <td class="py-3 px-4">${pctCell}</td>
+              <td class="py-3 px-3 text-center">
+                ${(r.totalStars || 0) > 0
+                  ? `<div class="inline-flex flex-col items-center leading-tight">
+                      <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black tabular-nums">${r.totalStars} ⭐</span>
+                      ${r.monthStars > 0 ? `<span class="text-[10px] font-bold text-emerald-600 mt-0.5">+${r.monthStars} kỳ này</span>` : ''}
+                    </div>`
+                  : `<span class="text-xs text-slate-300">—</span>`}
+              </td>
               <td class="py-3 px-3 text-right tabular-nums ${r.fine > 0 ? 'font-bold text-slate-800' : 'text-slate-400'}">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</td>
               <td class="py-3 px-3 text-right">${paidCell}</td>
               <td class="py-3 px-3 text-right">${remainHtml}</td>
@@ -1590,6 +1843,7 @@
           <td class="py-3.5 px-3 text-right tabular-nums">${formatNumber(totalTarget, 0)}</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-bidv-800">${formatNumber(totalDone, 1)}</td>
           <td class="py-3.5 px-4 tabular-nums text-bidv-800">${formatPct(totalPct)}</td>
+          <td class="py-3.5 px-3 text-center tabular-nums text-amber-700 font-black">${computed.reduce((s, r) => s + (r.totalStars || 0), 0)} ⭐</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-slate-900">${formatVND(totalFine)}</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-emerald-700">${formatVND(totalPaid)}</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-rose-600">${formatVND(totalRemain)}</td>
@@ -1817,7 +2071,14 @@
       if (!month) return;
       renderMonthSelector();
       renderHeaderAndBank(month);
-      const computed = (month.runners || []).map(r => computeRunner(r, month));
+      const cumStarsMap = getCumulativeStarsMap(appData.activeMonth);
+      const computed = (month.runners || []).map(r => {
+        const c = computeRunner(r, month);
+        const key = r.id || removeVietnameseTones(r.name || '').toLowerCase().trim();
+        c.monthStars = calcStarsForMonth(r, appData.activeMonth);
+        c.totalStars = cumStarsMap[key] || 0;
+        return c;
+      });
       renderKPIs(computed, month);
       renderPodium(computed);
       renderPersonalChallenges(computed, month);
@@ -2001,8 +2262,9 @@
         return;
       }
       month.submissions = month.submissions || [];
-      month.submissions.push({
+      const newSub = {
         id: 'sub_' + Date.now(),
+        month: appData.activeMonth,
         runnerId,
         runnerName: runner.name,
         date,
@@ -2014,11 +2276,20 @@
         createdAt: new Date().toISOString(),
         reviewedAt: null,
         reviewNote: ''
-      });
+      };
+      month.submissions.push(newSub);
       saveLocal();
       closeModal('modal-submit-run');
       renderAll();
-      showToast(`Đã gửi ${formatNumber(km, 2)} km của ${runner.name} vào hàng chờ duyệt!`);
+
+      postToGoogleSheets({ action: 'submit_run', ...newSub }).then(res => {
+        if (res && res.ok) {
+          showToast(`Đã gửi ${formatNumber(km, 2)} km của ${runner.name} lên Google Sheets chờ Admin duyệt!`);
+          syncFromGoogleSheets(false);
+        } else {
+          showToast(`Đã lưu tạm ${formatNumber(km, 2)} km của ${runner.name} trên máy (chưa đồng bộ Sheet).`, 'info');
+        }
+      });
     });
 
     // Review queue modal events
@@ -2031,6 +2302,7 @@
       const correctPin = String(appData.adminPin || '2027');
       if (pin === correctPin) {
         isAdminUnlocked = true;
+        currentAdminPin = pin;
         document.getElementById('admin-pin-input').value = '';
         renderReviewModal();
         showToast('Đã mở khóa quyền Admin kiểm duyệt!');
@@ -2064,6 +2336,7 @@
       const noteEl = document.querySelector(`input[data-note-for="${id}"]`);
       const note = noteEl ? noteEl.value.trim() : '';
 
+      const decision = action === 'approve' ? 'approve' : 'reject';
       if (action === 'approve') {
         const runner = month.runners.find(r => r.id === sub.runnerId);
         if (runner) {
@@ -2072,29 +2345,48 @@
         sub.status = 'approved';
         sub.reviewedAt = new Date().toISOString();
         sub.reviewNote = note;
-        showToast(`Đã duyệt! Cộng +${formatNumber(sub.km, 2)} km cho ${sub.runnerName}.`);
-      } else if (action === 'reject') {
+      } else {
         sub.status = 'rejected';
         sub.reviewedAt = new Date().toISOString();
         sub.reviewNote = note || 'Chưa đạt điều lệ hoạt động';
-        showToast(`Đã từ chối hoạt động của ${sub.runnerName}.`, 'info');
       }
       saveLocal();
       renderAll();
       renderReviewModal();
+
+      postToGoogleSheets({
+        action: 'review_run',
+        id: sub.id,
+        decision,
+        note: sub.reviewNote,
+        pin: currentAdminPin || appData.adminPin || '2027'
+      }).then(res => {
+        if (res && res.ok) {
+          showToast(decision === 'approve'
+            ? `Đã duyệt trên Google Sheets! +${formatNumber(sub.km, 2)} km cho ${sub.runnerName}.`
+            : `Đã từ chối bài của ${sub.runnerName} trên Google Sheets.`);
+          syncFromGoogleSheets(false);
+        } else if (res && res.error) {
+          showToast(`Cập nhật cục bộ (Sheet: ${res.error})`, 'info');
+        } else {
+          showToast(decision === 'approve'
+            ? `Đã duyệt cục bộ +${formatNumber(sub.km, 2)} km (chưa gửi được lên Sheet).`
+            : `Đã từ chối cục bộ bài của ${sub.runnerName}.`, 'info');
+        }
+      });
     });
 
     document.getElementById('search-input').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       const m = getCurrentMonth();
-      renderTable(m.runners.map(r => computeRunner(r, m)), m);
+      const cs = getCumulativeStarsMap(appData.activeMonth); renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
       if (window.lucide) lucide.createIcons();
     });
 
     document.getElementById('sort-select').addEventListener('change', (e) => {
       sortMode = e.target.value;
       const m = getCurrentMonth();
-      renderTable(m.runners.map(r => computeRunner(r, m)), m);
+      const cs = getCumulativeStarsMap(appData.activeMonth); renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
       if (window.lucide) lucide.createIcons();
     });
 
@@ -2107,7 +2399,7 @@
             : 'filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
         });
         const m = getCurrentMonth();
-        renderTable(m.runners.map(r => computeRunner(r, m)), m);
+        const cs = getCumulativeStarsMap(appData.activeMonth); renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
         if (window.lucide) lucide.createIcons();
       });
     });
@@ -2192,6 +2484,23 @@
       renderAll();
     });
 
+    const openRulesModalFn = () => {
+      const month = getCurrentMonth();
+      document.getElementById('rule-title').value = month.title || '';
+      document.getElementById('rule-period').value = month.period || '';
+      document.getElementById('rule-pace').value = month.activityRules?.paceRange || '4:00 - 15:00';
+      document.getElementById('rule-fine-low').value = month.fineRules?.under50 ?? 500000;
+      document.getElementById('rule-fine-mid').value = month.fineRules?.between50And100 ?? 250000;
+      document.getElementById('rule-fine-absent').value = month.fineRules?.notParticipating ?? 0;
+      document.getElementById('rule-bank-acc').value = appData.bank?.accountNumber || '';
+      document.getElementById('rule-bank-owner').value = appData.bank?.accountName || '';
+      document.getElementById('rule-admin-pin').value = appData.adminPin || '2027';
+      openModal('modal-rules');
+    };
+    const btnEditFinesStrip = document.getElementById('btn-edit-fines-strip');
+    if (btnEditFinesStrip) btnEditFinesStrip.addEventListener('click', openRulesModalFn);
+    const btnEditFinesToolbar = document.getElementById('btn-edit-fines-toolbar');
+    if (btnEditFinesToolbar) btnEditFinesToolbar.addEventListener('click', openRulesModalFn);
     document.getElementById('btn-rules-modal').addEventListener('click', () => {
       const month = getCurrentMonth();
       document.getElementById('rule-title').value = month.title || '';
@@ -2213,11 +2522,20 @@
       month.period = document.getElementById('rule-period').value.trim();
       month.activityRules = month.activityRules || {};
       month.activityRules.paceRange = document.getElementById('rule-pace').value.trim();
-      month.fineRules = {
+      const newFineRules = {
         under50: Math.max(0, Number(document.getElementById('rule-fine-low').value) || 0),
         between50And100: Math.max(0, Number(document.getElementById('rule-fine-mid').value) || 0),
         notParticipating: Math.max(0, Number(document.getElementById('rule-fine-absent').value) || 0)
       };
+      month.fineRules = { ...newFineRules };
+      const applyScope = document.querySelector('input[name="fine-apply-scope"]:checked')?.value || 'current';
+      if (applyScope === 'from_current') {
+        Object.keys(appData.months).sort().forEach(mk => {
+          if (mk >= appData.activeMonth) {
+            appData.months[mk].fineRules = { ...newFineRules };
+          }
+        });
+      }
       appData.bank = appData.bank || { bankId: '970418', bankName: 'BIDV' };
       appData.bank.accountNumber = document.getElementById('rule-bank-acc').value.trim();
       appData.bank.accountName = document.getElementById('rule-bank-owner').value.trim();
@@ -2382,8 +2700,9 @@
         }
         showToast('Đã cập nhật thử thách cá nhân!');
       } else {
-        month.personalChallenges.push({
+        const newPc = {
           id: 'pc_' + Date.now(),
+          month: appData.activeMonth,
           runnerId,
           runnerName: runner.name,
           title,
@@ -2393,8 +2712,16 @@
           deadline,
           note,
           createdAt: new Date().toISOString()
+        };
+        month.personalChallenges.push(newPc);
+        postToGoogleSheets({ action: 'add_challenge', ...newPc }).then(res => {
+          if (res && res.ok) {
+            showToast(`Đã lưu thử thách "${title}" lên Google Sheets!`);
+            syncFromGoogleSheets(false);
+          } else {
+            showToast(`Đã tạo thử thách "${title}" (lưu cục bộ trên máy).`, 'info');
+          }
         });
-        showToast(`Đã tạo thử thách "${title}" cho ${runner.name}!`);
       }
       saveLocal();
       closeModal('modal-personal-challenge');
@@ -2435,6 +2762,8 @@
       backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
 
+    const btnSyncSheet = document.getElementById('btn-sync-sheet');
+    if (btnSyncSheet) btnSyncSheet.addEventListener('click', () => syncFromGoogleSheets(true));
     window.addEventListener('DOMContentLoaded', initData);
   </script>
 </body>
