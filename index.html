@@ -87,6 +87,13 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 24px -10px rgba(0, 75, 69, 0.16);
     }
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 767px) {
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    }
   </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
@@ -171,6 +178,11 @@
             <span class="hidden sm:inline">Quy định</span>
           </button>
 
+          <button id="btn-guide-modal" type="button" title="Hướng dẫn sử dụng" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-semibold transition">
+            <i data-lucide="help-circle" class="w-4 h-4 text-gold-300"></i>
+            <span class="hidden sm:inline">Hướng dẫn</span>
+          </button>
+
           <button id="btn-sync-modal" type="button" title="Đồng bộ JSON / GitHub" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-semibold transition">
             <i data-lucide="github" class="w-4 h-4"></i>
             <span class="hidden sm:inline">JSON</span>
@@ -198,7 +210,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+  <main id="section-top" class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 md:pb-8 flex-1 space-y-4 sm:space-y-6">
 
     <!-- Approval Alert Strip (only visible when pending items > 0) -->
     <div id="pending-alert-bar" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -217,13 +229,13 @@
     </div>
 
     <!-- KPI Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="kpi-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-bidv-600 flex flex-col justify-between">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <div class="kpi-card bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-bidv-600 flex flex-col justify-between">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tổng KM hoàn thành</p>
             <div class="mt-1.5 flex items-baseline gap-1.5">
-              <span id="kpi-total-done" class="text-2xl sm:text-3xl font-black text-bidv-800 tabular-nums">0</span>
+              <span id="kpi-total-done" class="text-xl sm:text-3xl font-black text-bidv-800 tabular-nums">0</span>
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-total-target">0</span> km</span>
             </div>
           </div>
@@ -242,12 +254,12 @@
         </div>
       </div>
 
-      <div class="kpi-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-emerald-500 flex flex-col justify-between">
+      <div class="kpi-card bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-emerald-500 flex flex-col justify-between">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Đạt mục tiêu (≥100%)</p>
             <div class="mt-1.5 flex items-baseline gap-1.5">
-              <span id="kpi-completed-count" class="text-2xl sm:text-3xl font-black text-emerald-600 tabular-nums">0</span>
+              <span id="kpi-completed-count" class="text-xl sm:text-3xl font-black text-emerald-600 tabular-nums">0</span>
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-active-count">0</span> tham gia</span>
             </div>
           </div>
@@ -261,12 +273,12 @@
         </div>
       </div>
 
-      <div class="kpi-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-rose-500 flex flex-col justify-between">
+      <div class="kpi-card bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-rose-500 flex flex-col justify-between">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tổng tiền phạt</p>
             <div class="mt-1.5">
-              <span id="kpi-total-fine" class="text-2xl sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-fine" class="text-lg sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
             </div>
           </div>
           <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -279,12 +291,12 @@
         </div>
       </div>
 
-      <div class="kpi-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-amber-500 flex flex-col justify-between">
+      <div class="kpi-card bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 border-b-4 border-b-amber-500 flex flex-col justify-between">
         <div class="flex items-start justify-between">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Còn lại chưa nộp</p>
             <div class="mt-1.5">
-              <span id="kpi-total-remain" class="text-2xl sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-remain" class="text-lg sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
             </div>
           </div>
           <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
@@ -381,7 +393,7 @@
     </section>
 
     <!-- Main Table Card -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+    <section id="section-leaderboard" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden scroll-mt-4">
       <div class="p-4 sm:p-5 border-b border-slate-200/80 flex flex-col gap-3.5">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
@@ -423,14 +435,14 @@
         </div>
 
         <!-- Filter Chips -->
-        <div class="flex flex-wrap items-center gap-1.5" id="filter-chips">
-          <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-bidv-700 text-white transition">Tất cả</button>
-          <button type="button" data-filter="done" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Đạt ≥100%</button>
-          <button type="button" data-filter="mid" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">50% – &lt;100%</button>
-          <button type="button" data-filter="low" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Dưới 50%</button>
-          <button type="button" data-filter="absent" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Không tham gia</button>
-          <button type="button" data-filter="unpaid" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Còn nợ phạt</button>
-          <button type="button" data-filter="stars" class="filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Có sao tích lũy ⭐</button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" id="filter-chips">
+          <button type="button" data-filter="all" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-bidv-700 text-white transition">Tất cả</button>
+          <button type="button" data-filter="done" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Đạt ≥100%</button>
+          <button type="button" data-filter="mid" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">50% – &lt;100%</button>
+          <button type="button" data-filter="low" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Dưới 50%</button>
+          <button type="button" data-filter="absent" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Không tham gia</button>
+          <button type="button" data-filter="unpaid" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Còn nợ phạt</button>
+          <button type="button" data-filter="stars" class="filter-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Có sao tích lũy ⭐</button>
         </div>
 
         <!-- Edit Mode Banner -->
@@ -443,8 +455,12 @@
         </div>
       </div>
 
-      <!-- Responsive Table -->
-      <div class="overflow-x-auto custom-scrollbar">
+      <!-- Mobile Runner Cards (shown on phones) -->
+      <div id="runner-mobile-list" class="md:hidden divide-y divide-slate-100 bg-slate-50/40"></div>
+      <div id="runner-mobile-summary" class="md:hidden bg-bidv-50 border-t-2 border-bidv-600/30 px-4 py-3 text-xs"></div>
+
+      <!-- Desktop Responsive Table (shown on tablet & desktop) -->
+      <div class="hidden md:block overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse min-w-[820px]">
           <thead>
             <tr class="bg-bidv-800 text-white text-[11px] font-extrabold uppercase tracking-wider">
@@ -501,7 +517,36 @@
     </section>
   </main>
 
-  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-500">
+  <!-- Fixed Mobile Bottom Navigation Bar -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-safe">
+    <div class="grid grid-cols-5 items-end px-1 pt-1.5 pb-1">
+      <button type="button" data-nav="top" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-bidv-700">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Tổng quan</span>
+      </button>
+      <button type="button" data-nav="board" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500">
+        <i data-lucide="list-ordered" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Bảng điểm</span>
+      </button>
+      <button type="button" data-nav="submit" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 -mt-4">
+        <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-500 text-bidv-900 shadow-lg ring-4 ring-white flex items-center justify-center">
+          <i data-lucide="plus" class="w-6 h-6 stroke-[2.75]"></i>
+        </span>
+        <span class="text-[10px] font-black text-bidv-900">Gửi bài</span>
+      </button>
+      <button type="button" data-nav="review" class="mobile-nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span id="mobile-pending-badge" class="hidden absolute top-0 right-3.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center leading-none">0</span>
+        <span class="text-[10px] font-bold">Duyệt bài</span>
+      </button>
+      <button type="button" data-nav="guide" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Hướng dẫn</span>
+      </button>
+    </div>
+  </nav>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-2 pb-24 md:py-5 text-center text-xs text-slate-500">
     BIDV Run Challenge Tracker · Quy trình gửi &amp; duyệt kết quả hợp lệ · Sẵn sàng triển khai trên <strong class="text-slate-700">GitHub Pages</strong>
   </footer>
 
@@ -1004,6 +1049,111 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Simple User Guide -->
+  <div id="modal-guide" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="hero-gradient text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-400 text-bidv-900 flex items-center justify-center shrink-0">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base uppercase tracking-tight">Hướng dẫn sử dụng nhanh</h3>
+            <p class="text-[11px] text-emerald-100">Đọc 30 giây là dùng thành thạo trên điện thoại</p>
+          </div>
+        </div>
+        <button type="button" class="close-modal p-1.5 rounded-xl hover:bg-white/20 transition" data-target="modal-guide">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Guide Tabs -->
+      <div class="px-4 pt-3 flex items-center gap-1.5 border-b border-slate-100 overflow-x-auto no-scrollbar">
+        <button type="button" data-guide-tab="member" class="guide-tab shrink-0 px-3.5 py-2 text-xs font-extrabold border-b-2 border-bidv-600 text-bidv-700">Thành viên</button>
+        <button type="button" data-guide-tab="admin" class="guide-tab shrink-0 px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500">Admin duyệt</button>
+        <button type="button" data-guide-tab="rules" class="guide-tab shrink-0 px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500">Quy định &amp; Sao ⭐</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-3 text-sm">
+        <!-- Tab: Member -->
+        <div data-guide-panel="member" class="space-y-3">
+          <div class="rounded-2xl bg-bidv-50 border border-bidv-100 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-bidv-700 text-white font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-extrabold text-bidv-900">Gửi kết quả sau mỗi buổi chạy</p>
+              <p class="text-xs text-slate-600 mt-0.5">Bấm nút <strong>+ Gửi bài</strong> (màu vàng) → chọn tên mình, ngày chạy, số KM, Pace (VD: <code>6:30</code>), dán link Strava hoặc ghi chú ảnh Zalo → bấm <strong>Gửi chờ duyệt</strong>.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-extrabold text-amber-950">Chờ Admin kiểm tra &amp; cộng KM</p>
+              <p class="text-xs text-slate-600 mt-0.5">Bài gửi được lưu trực tiếp lên Google Sheet. Khi Admin bấm <strong>Duyệt</strong>, số KM của bạn tự động cộng vào bảng xếp hạng và biểu đồ.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-extrabold text-emerald-950">Tự tạo thử thách &amp; nộp phạt VietQR</p>
+              <p class="text-xs text-slate-600 mt-0.5">Bấm <strong>Tự tạo thử thách</strong> để đặt mục tiêu KM riêng. Nếu có tiền phạt cuối tháng, bấm nút <strong>QR</strong> cạnh tên mình để quét mã BIDV điền sẵn số tiền.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Admin -->
+        <div data-guide-panel="admin" class="hidden space-y-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-slate-800 text-white font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-extrabold text-slate-900">Mở mục Duyệt bài &amp; nhập PIN</p>
+              <p class="text-xs text-slate-600 mt-0.5">Bấm <strong>Duyệt bài</strong> (sẽ có chấm đỏ báo số bài đang chờ) → nhập mã PIN mặc định <code>2027</code> (đổi được trong mục <strong>Quy định</strong>).</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-extrabold text-emerald-950">Kiểm tra &amp; Duyệt / Từ chối</p>
+              <p class="text-xs text-slate-600 mt-0.5">Hệ thống tự gắn nhãn cảnh báo nếu dưới <code>1 km</code> hoặc pace ngoài <code>4:00–15:00</code>. Bấm <strong>Duyệt &amp; +KM</strong> để cộng điểm trực tiếp lên Google Sheet cho cả nhóm cùng xem.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3.5 flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-extrabold text-amber-950">Sửa mức phạt theo giai đoạn</p>
+              <p class="text-xs text-slate-600 mt-0.5">Bấm <strong>Sửa mức phạt</strong> để điều chỉnh mức phạt <code>&lt;50%</code>, <code>50–&lt;100%</code>, <code>Không tham gia</code> cho riêng tháng đang xem hoặc áp dụng từ tháng đó trở đi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Rules & Stars -->
+        <div data-guide-panel="rules" class="hidden space-y-3">
+          <div class="rounded-2xl bg-bidv-50 border border-bidv-100 p-3.5 space-y-1.5 text-xs text-slate-700">
+            <p class="font-extrabold text-bidv-900 text-sm">Điều lệ hoạt động hợp lệ</p>
+            <p>• 4 mức đăng ký: <strong>50 / 100 / 150 / 200 km</strong> mỗi tháng.</p>
+            <p>• Mỗi buổi chạy tối thiểu <strong>1 km</strong>, chạy ngoài trời có bản đồ GPS.</p>
+            <p>• Pace trung bình hợp lệ: từ <strong>4:00 đến 15:00 / km</strong>.</p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-1.5 text-xs text-slate-700">
+            <p class="font-extrabold text-amber-900 text-sm">Cách tính Sao tích lũy (từ Tháng 12/2026)</p>
+            <p>• Đăng ký <strong>từ 100 km trở lên</strong> và hoàn thành (≥100%): <strong>+2 ⭐</strong></p>
+            <p>• Đăng ký <strong>50 đến dưới 100 km</strong> và hoàn thành (≥100%): <strong>+1 ⭐</strong></p>
+            <p>• Sao được cộng dồn tự động qua từng tháng.</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-100 p-3.5 space-y-1 text-xs text-slate-700">
+            <p class="font-extrabold text-rose-900 text-sm">Quỹ phạt mặc định</p>
+            <p>• Hoàn thành &lt;50%: <strong>500.000đ</strong> · Từ 50% đến &lt;100%: <strong>250.000đ</strong></p>
+            <p>• Không tham gia: <strong>0đ</strong> (T12/2026) · <strong>200.000đ</strong> (từ T1/2027).</p>
+            <p>• Nộp về: <strong>BIDV – 8859835793 – Lê Thị Phương Nhung</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button type="button" class="close-modal px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-extrabold" data-target="modal-guide">Đã hiểu</button>
+      </div>
     </div>
   </div>
 
@@ -1538,6 +1688,11 @@
       const alertBar = document.getElementById('pending-alert-bar');
       badge.textContent = pendingCount;
       badge.classList.toggle('hidden', pendingCount === 0);
+      const mBadge = document.getElementById('mobile-pending-badge');
+      if (mBadge) {
+        mBadge.textContent = pendingCount;
+        mBadge.classList.toggle('hidden', pendingCount === 0);
+      }
       document.getElementById('pending-alert-count').textContent = pendingCount;
       alertBar.classList.toggle('hidden', pendingCount === 0);
     }
@@ -1850,6 +2005,98 @@
           <td class="py-3.5 px-4"></td>
         </tr>
       `;
+
+      // Render Mobile Cards View
+      const mList = document.getElementById('runner-mobile-list');
+      const mSummary = document.getElementById('runner-mobile-summary');
+      const totalStarsGroup = computed.reduce((s, r) => s + (r.totalStars || 0), 0);
+      if (mList) {
+        if (list.length === 0) {
+          mList.innerHTML = `<div class="py-8 text-center text-slate-400 text-sm">Không tìm thấy thành viên phù hợp bộ lọc.</div>`;
+        } else {
+          mList.innerHTML = list.map((r, i) => {
+            const rankBadge = sortMode === 'order' ? r.origIndex : i + 1;
+            const rankCls = r.category === 'done' ? 'bg-bidv-600 text-white' : r.category === 'mid' ? 'bg-amber-500 text-white' : r.category === 'low' ? 'bg-rose-500 text-white' : 'bg-slate-300 text-slate-700';
+            const barCls = r.category === 'done' ? 'bg-gradient-to-r from-bidv-600 to-emerald-400' : r.category === 'mid' ? 'bg-gradient-to-r from-amber-500 to-gold-400' : 'bg-rose-500';
+            return `
+              <div class="p-3.5 bg-white ${!r.participating ? 'opacity-80' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-full text-xs font-black flex items-center justify-center shrink-0 tabular-nums ${rankCls}">${rankBadge}</span>
+                    <div class="min-w-0">
+                      <p class="font-black text-slate-900 text-sm truncate flex items-center gap-1.5">
+                        <span>${escapeHtml(r.name)}</span>
+                        ${pendingByRunner[r.id] ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold">+${pendingByRunner[r.id]} chờ</span>` : ''}
+                      </p>
+                      <p class="text-[11px] font-semibold text-slate-500">
+                        ${r.participating ? `Mục tiêu <strong class="text-slate-700">${formatNumber(r.target, 0)} km</strong>` : 'Không tham gia tháng này'}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${(r.totalStars || 0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-black tabular-nums">${r.totalStars}⭐</span>` : ''}
+                    ${r.participating && r.category === 'done' ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black">ĐẠT</span>` : ''}
+                  </div>
+                </div>
+
+                ${r.participating ? `
+                  <div class="mt-2.5">
+                    <div class="flex items-baseline justify-between text-xs mb-1">
+                      <span class="tabular-nums"><strong class="text-base font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-900'}">${formatNumber(r.done, 1)}</strong> <span class="text-slate-400 font-semibold">/ ${formatNumber(r.target, 0)} km</span></span>
+                      <span class="font-black tabular-nums ${r.category === 'done' ? 'text-bidv-700' : r.category === 'mid' ? 'text-amber-700' : 'text-rose-600'}">${formatPct(r.pct)}</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${barCls} rounded-full" style="width:${Math.min(100, r.pct)}%"></div>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="mt-2.5 grid grid-cols-3 gap-1.5 bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
+                  <div>
+                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Phạt</p>
+                    <p class="text-xs font-bold text-slate-800 tabular-nums">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Đã nộp</p>
+                    <p class="text-xs font-bold text-emerald-700 tabular-nums">${r.paid > 0 ? formatVND(r.paid) : '0 đ'}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-400 font-semibold uppercase">Còn lại</p>
+                    <p class="text-xs font-black tabular-nums ${r.remain > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.remain > 0 ? formatVND(r.remain) : (r.fine > 0 ? 'Xong' : '0 đ')}</p>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 flex items-center gap-2">
+                  ${r.remain > 0 ? `
+                    <button type="button" data-action="qr" data-id="${escapeHtml(r.id)}" class="flex-1 py-2 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
+                      <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> Quét VietQR
+                    </button>
+                  ` : ''}
+                  <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}" class="${r.remain > 0 ? 'px-3.5' : 'flex-1'} py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Sửa
+                  </button>
+                  <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      if (mSummary) {
+        mSummary.innerHTML = `
+          <div class="flex items-center justify-between font-black text-bidv-900 mb-1">
+            <span>Cộng nhóm (${computed.length})</span>
+            <span class="tabular-nums">${formatNumber(totalDone, 1)} / ${formatNumber(totalTarget, 0)} km · ${totalStarsGroup}⭐</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-slate-600">Phạt: <strong class="text-slate-900 tabular-nums">${formatVND(totalFine)}</strong></span>
+            <span class="text-emerald-700 tabular-nums">Đã nộp: ${formatVND(totalPaid)}</span>
+            <span class="text-rose-600 tabular-nums">Còn: ${formatVND(totalRemain)}</span>
+          </div>
+        `;
+      }
     }
 
     function renderReviewModal() {
@@ -2760,6 +3007,65 @@
     });
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
+    });
+
+
+    // Mobile card actions (delegate same handlers as desktop table)
+    const mobileListEl = document.getElementById('runner-mobile-list');
+    if (mobileListEl) {
+      mobileListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'qr') openQrModal(id);
+        else if (action === 'edit') openRunnerModal(id);
+        else if (action === 'delete') {
+          const r = getCurrentMonth().runners.find(x => x.id === id);
+          if (!r) return;
+          pendingDeleteId = id;
+          document.getElementById('confirm-text').textContent = `Bạn có chắc muốn xóa "${r.name}" khỏi ${getCurrentMonth().label}?`;
+          openModal('modal-confirm');
+        }
+      });
+    }
+
+    // Simple User Guide Modal & Tabs
+    const openGuide = () => openModal('modal-guide');
+    const btnGuideModal = document.getElementById('btn-guide-modal');
+    if (btnGuideModal) btnGuideModal.addEventListener('click', openGuide);
+
+    document.querySelectorAll('.guide-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.guideTab;
+        document.querySelectorAll('.guide-tab').forEach(b => {
+          const active = b.dataset.guideTab === tab;
+          b.className = active
+            ? 'guide-tab shrink-0 px-3.5 py-2 text-xs font-extrabold border-b-2 border-bidv-600 text-bidv-700'
+            : 'guide-tab shrink-0 px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-slate-500';
+        });
+        document.querySelectorAll('[data-guide-panel]').forEach(p => {
+          p.classList.toggle('hidden', p.dataset.guidePanel !== tab);
+        });
+      });
+    });
+
+    // Mobile Bottom Navigation Bar
+    document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nav = btn.dataset.nav;
+        if (nav === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (nav === 'board') {
+          document.getElementById('section-leaderboard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (nav === 'submit') {
+          openSubmitModal();
+        } else if (nav === 'review') {
+          renderReviewModal();
+          openModal('modal-review');
+        } else if (nav === 'guide') {
+          openGuide();
+        }
+      });
     });
 
     const btnSyncSheet = document.getElementById('btn-sync-sheet');
