@@ -245,6 +245,26 @@
   <!-- Main Content -->
   <main id="section-top" class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 pb-24 md:pb-8 flex-1 space-y-4 sm:space-y-6">
 
+    <!-- Daily Funny Running Slogan Banner -->
+    <section id="daily-slogan-card" class="rounded-2xl bg-gradient-to-r from-amber-400 via-gold-400 to-amber-300 text-bidv-900 p-3.5 sm:p-4 shadow-sm border border-amber-500/30 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-bidv-900 text-gold-400 flex items-center justify-center text-lg shrink-0 shadow-sm" id="slogan-emoji">🔥</span>
+        <div class="min-w-0">
+          <p class="text-[10px] font-black uppercase tracking-wider text-bidv-800/80 flex items-center gap-1">
+            <span>Khẩu hiệu vận động hôm nay</span>
+            <span class="px-1.5 py-0.2 rounded bg-bidv-900/10 text-bidv-900">Vui để chạy</span>
+          </p>
+          <p id="daily-slogan-text" class="text-xs sm:text-sm font-extrabold text-bidv-900 leading-snug mt-0.5">
+            Chạy không phải để trốn nợ, chạy là để… khỏi nộp 500k tiền phạt!
+          </p>
+        </div>
+      </div>
+      <button type="button" id="btn-next-slogan" title="Đổi câu khẩu hiệu khác" class="shrink-0 px-2.5 py-2 rounded-xl bg-white/80 hover:bg-white text-bidv-900 text-xs font-extrabold shadow-sm flex items-center gap-1 transition active:scale-95">
+        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Đổi câu</span>
+      </button>
+    </section>
+
     <!-- Approval Alert Strip (only visible when pending items > 0) -->
     <div id="pending-alert-bar" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3">
@@ -370,6 +390,84 @@
         </div>
       </div>
       <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- Group Fund Balance & Funny Penalty Awards -->
+    <section id="fund-section" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Fund Balance Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-black uppercase tracking-wider text-bidv-700 flex items-center gap-1">
+                <span>💰 Quỹ nhóm chạy bộ</span>
+              </p>
+              <p class="text-xs text-slate-500 mt-0.5">Tổng hợp thu phạt &amp; chi tiêu từ T12/2026</p>
+            </div>
+            <button type="button" id="btn-manage-fund" class="px-2.5 py-1.5 rounded-xl bg-bidv-50 hover:bg-bidv-600 text-bidv-700 hover:text-white border border-bidv-200 text-xs font-bold transition whitespace-nowrap">
+              + Thu / Chi
+            </button>
+          </div>
+
+          <div class="mt-3 rounded-2xl hero-gradient text-white p-4 relative overflow-hidden">
+            <div class="absolute inset-0 sport-stripe pointer-events-none"></div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-300 relative z-10">Số dư quỹ hiện tại</p>
+            <p id="fund-balance-total" class="text-2xl sm:text-3xl font-black text-white tabular-nums mt-0.5 relative z-10">0 đ</p>
+            <p id="fund-potential-note" class="text-[11px] text-emerald-100/90 mt-1 relative z-10">Chờ thu thêm: 0 đ</p>
+          </div>
+
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
+              <p class="text-[10px] font-bold text-emerald-700 uppercase">Phạt đã thu</p>
+              <p id="fund-fine-collected" class="text-xs font-black text-emerald-800 tabular-nums mt-0.5">0 đ</p>
+            </div>
+            <div class="rounded-xl bg-sky-50 border border-sky-100 p-2">
+              <p class="text-[10px] font-bold text-sky-700 uppercase">Thu khác</p>
+              <p id="fund-extra-income" class="text-xs font-black text-sky-800 tabular-nums mt-0.5">0 đ</p>
+            </div>
+            <div class="rounded-xl bg-rose-50 border border-rose-100 p-2">
+              <p class="text-[10px] font-bold text-rose-700 uppercase">Đã chi</p>
+              <p id="fund-expense-total" class="text-xs font-black text-rose-800 tabular-nums mt-0.5">0 đ</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="fund-recent-list" class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs"></div>
+      </div>
+
+      <!-- Fastest Payer of the Month -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">⚡</span>
+            <div>
+              <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Nộp phạt nhanh nhất tháng</h3>
+              <p class="text-[11px] text-slate-500">Gương mẫu "chốt đơn" chuyển khoản sớm nhất</p>
+            </div>
+          </div>
+          <div id="fastest-payer-card" class="mt-3.5"></div>
+        </div>
+        <p class="mt-3 text-[11px] italic text-slate-500 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+          "Chưa kịp nhắc đã tinh tinh — xứng danh tấm gương sáng của quỹ liên hoan!" 😂
+        </p>
+      </div>
+
+      <!-- Top Cumulative Fine Sponsor (from Dec 2026) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">🏆</span>
+            <div>
+              <h3 class="text-sm font-black uppercase tracking-tight text-slate-800">Vua Tài Trợ Quỹ (Lũy kế)</h3>
+              <p class="text-[11px] text-slate-500">Đóng phạt nhiều nhất tích lũy từ Tháng 12/2026</p>
+            </div>
+          </div>
+          <div id="top-sponsors-list" class="mt-3 space-y-2"></div>
+        </div>
+        <p class="mt-3 text-[11px] italic text-slate-500 bg-rose-50/60 rounded-xl px-3 py-2 border border-rose-100">
+          "Không vô địch km thì cũng vô địch tài trợ nước mía &amp; liên hoan cả nhóm!" 🍻
+        </p>
+      </div>
     </section>
 
     <!-- Personal Challenges Section -->
@@ -823,6 +921,10 @@
             <input id="runner-paid-input" type="number" min="0" step="10000" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
           </div>
         </div>
+        <div>
+          <label for="runner-paid-date-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ngày nộp phạt (dùng xếp hạng nộp nhanh nhất)</label>
+          <input id="runner-paid-date-input" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+        </div>
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" class="close-modal px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold" data-target="modal-runner">Hủy</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold shadow-sm">Lưu thông tin</button>
@@ -1190,6 +1292,62 @@
     </div>
   </div>
 
+  <!-- MODAL: Manage Group Fund (Income / Expense) -->
+  <div id="modal-fund" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="hero-gradient text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base uppercase tracking-tight">Quản lý thu / chi quỹ nhóm</h3>
+          <p class="text-[11px] text-emerald-100">Tiền phạt đã nộp được tự cộng; tại đây ghi thêm thu khác hoặc chi liên hoan</p>
+        </div>
+        <button type="button" class="close-modal p-1.5 rounded-xl hover:bg-white/20 transition" data-target="modal-fund">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <form id="form-fund-tx" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <p class="text-xs font-black uppercase text-slate-700">Thêm khoản thu / chi mới</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="fund-tx-type" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Loại</label>
+              <select id="fund-tx-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+                <option value="expense">Chi quỹ (liên hoan, nước...)</option>
+                <option value="income">Thu khác / Tài trợ thêm</option>
+              </select>
+            </div>
+            <div>
+              <label for="fund-tx-date" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Ngày</label>
+              <input id="fund-tx-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="fund-tx-amount" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Số tiền (VNĐ) *</label>
+              <input id="fund-tx-amount" type="number" min="1000" step="1000" required placeholder="VD: 500000" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="fund-tx-desc" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Nội dung *</label>
+              <input id="fund-tx-desc" type="text" required placeholder="VD: Liên hoan tất niên nhóm chạy" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-extrabold shadow-sm transition">
+            Lưu khoản thu / chi
+          </button>
+        </form>
+
+        <div>
+          <p class="text-xs font-black uppercase text-slate-600 mb-2">Lịch sử thu / chi khác</p>
+          <div id="fund-tx-history" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button type="button" class="close-modal px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold" data-target="modal-fund">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Confirm Delete -->
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 space-y-4 text-center">
@@ -1208,6 +1366,30 @@
   </div>
 
   <script>
+    const FUNNY_SLOGANS = [
+      { emoji: '💸', text: 'Chạy không phải để trốn nợ, chạy là để… khỏi nộp 500k tiền phạt!' },
+      { emoji: '😂', text: 'Hôm nay lười chạy một tí, cuối tháng ví lại gầy đi năm trăm!' },
+      { emoji: '💪', text: 'Mồ hôi rơi trên đường chạy — tiền ở yên trong tài khoản BIDV!' },
+      { emoji: '🍻', text: 'Chạy chậm cũng là chạy, đứng yên là… tài trợ tiệc liên hoan cho đội bạn!' },
+      { emoji: '👟', text: 'Giày đắt mà để mốc trong tủ thì đau lòng hơn cả chạy 10km pace 14!' },
+      { emoji: '📱', text: 'Hơn nhau không phải ở tốc độ, hơn nhau ở lúc cuối tháng ai không phải quét VietQR!' },
+      { emoji: '🔥', text: 'Thở dốc một chút hôm nay, khỏi khóc thầm ngày chốt sổ!' },
+      { emoji: '⚡', text: 'Bạn không cần chạy nhanh như gió, chỉ cần chạy nhanh hơn tiền phạt 250k!' },
+      { emoji: '🌟', text: 'Mỗi km bước ra khỏi giường là 1 bước tiến gần hơn tới ngôi sao tích lũy!' },
+      { emoji: '🐢', text: 'Rùa chạy đều vẫn về đích 100%, thỏ ngủ quên lại đóng góp quỹ trà sữa!' },
+      { emoji: '🏃', text: 'Đau chân chỉ mất 2 ngày, còn bị cả nhóm réo tên đóng phạt thì nhớ cả tháng!' },
+      { emoji: '🥳', text: 'Chạy bộ giúp khỏe người đẹp dáng — nếu không chạy thì chúc mừng bạn đã giúp nhóm có tiệc!' }
+    ];
+    let currentSloganIdx = (new Date().getDate() + new Date().getMonth() * 3) % FUNNY_SLOGANS.length;
+
+    function renderSlogan() {
+      const item = FUNNY_SLOGANS[currentSloganIdx % FUNNY_SLOGANS.length];
+      const em = document.getElementById('slogan-emoji');
+      const tx = document.getElementById('daily-slogan-text');
+      if (em) em.textContent = item.emoji;
+      if (tx) tx.textContent = item.text;
+    }
+
     const STORAGE_KEY = 'bidv_run_tracker_v2';
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbychUjdXmEdMkfUwQE0kvJmEcUDXsfMIRfzEEvBVKbkDGgyy0RnRDwfq26NNf5wYw4/exec';
     let currentAdminPin = '2027';
@@ -1217,6 +1399,7 @@
       groupName: 'BIDV Run Challenge',
       groupSizeTarget: 20,
       adminPin: '2027',
+      fundTransactions: [],
       bank: {
         bankId: '970418',
         bankName: 'BIDV',
@@ -2349,6 +2532,169 @@
       document.getElementById('pc-manual-done-wrap').classList.toggle('hidden', mode !== 'manual');
     }
 
+
+    function renderFundAndFunnyStats(month) {
+      if (!Array.isArray(appData.fundTransactions)) appData.fundTransactions = [];
+
+      // Sum collected fines and unpaid fines across all months from 2026-12 onward
+      let totalFineCollected = 0;
+      let totalFineRemaining = 0;
+      const sponsorMap = {}; // key -> { name, paidTotal, assessedTotal, monthsPaid }
+
+      Object.keys(appData.months).sort().forEach(mk => {
+        if (mk < '2026-12') return;
+        const m = appData.months[mk];
+        if (!m || !Array.isArray(m.runners)) return;
+        m.runners.forEach(r => {
+          const c = computeRunner(r, m);
+          totalFineCollected += c.paid;
+          totalFineRemaining += c.remain;
+          const k = r.id || removeVietnameseTones(r.name || '').toLowerCase().trim();
+          if (!sponsorMap[k]) {
+            sponsorMap[k] = { name: r.name, paidTotal: 0, assessedTotal: 0, monthsCount: 0 };
+          }
+          sponsorMap[k].paidTotal += c.paid;
+          sponsorMap[k].assessedTotal += c.fine;
+          if (c.paid > 0) sponsorMap[k].monthsCount += 1;
+        });
+      });
+
+      const extraIncome = appData.fundTransactions
+        .filter(t => t.type === 'income')
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const totalExpense = appData.fundTransactions
+        .filter(t => t.type === 'expense')
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const balance = totalFineCollected + extraIncome - totalExpense;
+
+      const elBal = document.getElementById('fund-balance-total');
+      if (elBal) elBal.textContent = formatVND(balance);
+      const elPot = document.getElementById('fund-potential-note');
+      if (elPot) elPot.textContent = `Còn chờ thu phạt từ T12: ${formatVND(totalFineRemaining)}`;
+      const elCol = document.getElementById('fund-fine-collected');
+      if (elCol) elCol.textContent = formatVND(totalFineCollected);
+      const elInc = document.getElementById('fund-extra-income');
+      if (elInc) elInc.textContent = formatVND(extraIncome);
+      const elExp = document.getElementById('fund-expense-total');
+      if (elExp) elExp.textContent = formatVND(totalExpense);
+
+      // Recent fund transactions preview
+      const recentEl = document.getElementById('fund-recent-list');
+      if (recentEl) {
+        const recent = [...appData.fundTransactions].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 2);
+        recentEl.innerHTML = recent.length === 0
+          ? `<p class="text-[11px] text-slate-400 italic text-center">Chưa có khoản thu/chi ngoài tiền phạt. Bấm "+ Thu / Chi" để ghi nhận.</p>`
+          : recent.map(t => `
+              <div class="flex items-center justify-between gap-2">
+                <span class="truncate text-slate-600">${t.type === 'income' ? '➕' : '➖'} ${escapeHtml(t.desc)}</span>
+                <strong class="shrink-0 tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+              </div>`).join('');
+      }
+
+      // Fastest payer of active month
+      const fastestEl = document.getElementById('fastest-payer-card');
+      if (fastestEl) {
+        const paidRunners = (month.runners || [])
+          .map(r => ({ ...computeRunner(r, month), paidAt: r.paidAt || '' }))
+          .filter(r => r.fine > 0 && r.paid >= r.fine)
+          .sort((a, b) => {
+            if (a.paidAt && b.paidAt) return a.paidAt.localeCompare(b.paidAt);
+            if (a.paidAt) return -1;
+            if (b.paidAt) return 1;
+            return b.paid - a.paid;
+          });
+
+        if (paidRunners.length === 0) {
+          fastestEl.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-amber-200 bg-amber-50/50 p-4 text-center">
+              <p class="text-sm font-extrabold text-amber-900">Chưa ai mở hàng nộp phạt! 👀</p>
+              <p class="text-xs text-amber-800/80 mt-1">Ai quét VietQR đầu tiên trong ${escapeHtml(month.label)} sẽ lên bảng vinh danh ngay!</p>
+            </div>`;
+        } else {
+          const champ = paidRunners[0];
+          const runnersUp = paidRunners.slice(1, 3);
+          fastestEl.innerHTML = `
+            <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-100 border border-amber-300 p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black uppercase">⚡ Top 1 Nhanh Nhất</span>
+                <p class="text-base font-black text-slate-900 truncate mt-1">${escapeHtml(champ.name)}</p>
+                <p class="text-[11px] font-semibold text-amber-900/80">${champ.paidAt ? `Nộp ngày ${escapeHtml(champ.paidAt)}` : 'Đã nộp đủ kỳ này'}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-base font-black text-emerald-700 tabular-nums">${formatVND(champ.paid)}</p>
+                <p class="text-[10px] font-bold text-slate-500">Đã giải ngân 🫡</p>
+              </div>
+            </div>
+            ${runnersUp.length > 0 ? `<div class="mt-2 space-y-1 text-xs">
+              ${runnersUp.map((u, idx) => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50">
+                  <span class="font-semibold text-slate-700">#${idx + 2} ${escapeHtml(u.name)}</span>
+                  <span class="text-[11px] font-bold text-emerald-700 tabular-nums">${formatVND(u.paid)}${u.paidAt ? ` · ${escapeHtml(u.paidAt)}` : ''}</span>
+                </div>`).join('')}
+            </div>` : ''}`;
+        }
+      }
+
+      // Top Cumulative Fine Sponsors from 2026-12
+      const sponsorEl = document.getElementById('top-sponsors-list');
+      if (sponsorEl) {
+        const list = Object.values(sponsorMap).filter(x => x.paidTotal > 0).sort((a, b) => b.paidTotal - a.paidTotal);
+        if (list.length === 0) {
+          // Preview top pending contributors playfully if nobody has paid yet
+          const pendingTop = Object.values(sponsorMap).filter(x => x.assessedTotal > 0).sort((a, b) => b.assessedTotal - a.assessedTotal).slice(0, 3);
+          sponsorEl.innerHTML = pendingTop.length === 0
+            ? `<div class="rounded-2xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">Chưa phát sinh tiền phạt từ T12/2026. Cả nhóm chạy quá cháy! 🔥</div>`
+            : `<div class="rounded-2xl border border-dashed border-rose-200 bg-rose-50/40 p-3 text-xs text-rose-900">
+                <p class="font-bold mb-1.5">Chưa ai hoàn tất đóng phạt. Top "ứng viên tài trợ" hiện tại:</p>
+                <div class="space-y-1">
+                  ${pendingTop.map((u, i) => `
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold">${i + 1}. ${escapeHtml(u.name)}</span>
+                      <span class="tabular-nums font-extrabold text-rose-600">${formatVND(u.assessedTotal)}</span>
+                    </div>`).join('')}
+                </div>
+              </div>`;
+        } else {
+          const titles = ['💎 Nhà tài trợ Kim Cương', '🥇 Đại gia Quỹ Chạy', '🥈 Chủ tịch Hội Chống Chạy'];
+          sponsorEl.innerHTML = list.slice(0, 3).map((u, i) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${i === 0 ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-100'}">
+              <div class="min-w-0">
+                <p class="text-[10px] font-black uppercase ${i === 0 ? 'text-rose-600' : 'text-slate-500'}">${titles[i] || `#${i + 1}`}</p>
+                <p class="text-sm font-black text-slate-900 truncate">${escapeHtml(u.name)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-black text-rose-600 tabular-nums">${formatVND(u.paidTotal)}</p>
+                <p class="text-[10px] font-semibold text-slate-500">${u.monthsCount} kỳ đóng</p>
+              </div>
+            </div>`).join('');
+        }
+      }
+    }
+
+    function renderFundModalHistory() {
+      const box = document.getElementById('fund-tx-history');
+      if (!box) return;
+      const list = [...(appData.fundTransactions || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (list.length === 0) {
+        box.innerHTML = `<p class="text-slate-400 italic text-center py-3">Chưa có khoản thu/chi nào được ghi nhận.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(t => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
+          <div class="min-w-0">
+            <p class="font-bold text-slate-800 truncate">${escapeHtml(t.desc)}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(t.date || '')} · ${t.type === 'income' ? 'Thu khác' : 'Chi quỹ'}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <strong class="tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+            <button type="button" data-fund-del="${escapeHtml(t.id)}" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>`).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderAll() {
       const month = getCurrentMonth();
       if (!month) return;
@@ -2363,7 +2709,9 @@
         return c;
       });
       renderKPIs(computed, month);
+      renderSlogan();
       renderPodium(computed);
+      renderFundAndFunnyStats(month);
       renderPersonalChallenges(computed, month);
       renderCharts(computed);
       renderTable(computed, month);
@@ -2492,6 +2840,7 @@
         document.getElementById('runner-target-input').value = r.target || 50;
         document.getElementById('runner-done-input').value = r.done || 0;
         document.getElementById('runner-paid-input').value = r.paid || 0;
+        document.getElementById('runner-paid-date-input').value = r.paidAt || '';
       } else {
         document.getElementById('runner-modal-title').textContent = 'Thêm thành viên mới';
         document.getElementById('runner-id-input').value = '';
@@ -2499,6 +2848,7 @@
         document.getElementById('runner-target-input').value = 50;
         document.getElementById('runner-done-input').value = 0;
         document.getElementById('runner-paid-input').value = 0;
+        document.getElementById('runner-paid-date-input').value = '';
       }
       toggleRunnerTargetField();
       openModal('modal-runner');
@@ -2725,7 +3075,7 @@
         if (val === 0) { r.participating = false; r.target = 0; r.done = 0; }
         else { r.participating = true; r.target = val; }
       } else if (action === 'change-done') r.done = Math.max(0, Number(e.target.value) || 0);
-      else if (action === 'change-paid') r.paid = Math.max(0, Number(e.target.value) || 0);
+      else if (action === 'change-paid') { const np = Math.max(0, Number(e.target.value) || 0); if (np > 0 && !r.paidAt) r.paidAt = new Date().toISOString().slice(0, 10); r.paid = np; }
       saveLocal();
       renderAll();
     });
@@ -2753,13 +3103,15 @@
       const target = participating ? Math.max(1, Number(document.getElementById('runner-target-input').value) || 50) : 0;
       const done = participating ? Math.max(0, Number(document.getElementById('runner-done-input').value) || 0) : 0;
       const paid = Math.max(0, Number(document.getElementById('runner-paid-input').value) || 0);
+      let paidAt = document.getElementById('runner-paid-date-input').value;
+      if (paid > 0 && !paidAt) paidAt = new Date().toISOString().slice(0, 10);
       if (!name) return;
       if (id) {
         const r = month.runners.find(x => x.id === id);
-        if (r) { r.name = name; r.participating = participating; r.target = target; r.done = done; r.paid = paid; }
+        if (r) { r.name = name; r.participating = participating; r.target = target; r.done = done; r.paid = paid; r.paidAt = paidAt; }
         showToast('Đã cập nhật thông tin runner!');
       } else {
-        month.runners.push({ id: 'r_' + Date.now(), name, participating, target, done, paid });
+        month.runners.push({ id: 'r_' + Date.now(), name, participating, target, done, paid, paidAt });
         showToast('Đã thêm thành viên mới!');
       }
       saveLocal();
@@ -2888,6 +3240,7 @@
       if (!raw) return;
       const computed = computeRunner(raw, m);
       raw.paid = computed.fine;
+      raw.paidAt = new Date().toISOString().slice(0, 10);
       saveLocal();
       closeModal('modal-qr');
       renderAll();
@@ -3134,6 +3487,60 @@
           strip.classList.remove('flex', 'md:flex');
           if (chev) chev.classList.remove('rotate-180');
         }
+      });
+    }
+
+
+    // Funny Slogan Shuffle
+    const btnNextSlogan = document.getElementById('btn-next-slogan');
+    if (btnNextSlogan) {
+      btnNextSlogan.addEventListener('click', () => {
+        currentSloganIdx = (currentSloganIdx + 1) % FUNNY_SLOGANS.length;
+        renderSlogan();
+      });
+    }
+
+    // Group Fund Modal Events
+    const btnManageFund = document.getElementById('btn-manage-fund');
+    if (btnManageFund) {
+      btnManageFund.addEventListener('click', () => {
+        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+        renderFundModalHistory();
+        openModal('modal-fund');
+      });
+    }
+
+    const formFundTx = document.getElementById('form-fund-tx');
+    if (formFundTx) {
+      formFundTx.addEventListener('submit', (e) => {
+        e.preventDefault();
+        appData.fundTransactions = appData.fundTransactions || [];
+        const type = document.getElementById('fund-tx-type').value;
+        const date = document.getElementById('fund-tx-date').value;
+        const amount = Math.max(0, Number(document.getElementById('fund-tx-amount').value) || 0);
+        const desc = document.getElementById('fund-tx-desc').value.trim();
+        if (!amount || !desc) return;
+        appData.fundTransactions.push({ id: 'ft_' + Date.now(), type, date, amount, desc });
+        saveLocal();
+        formFundTx.reset();
+        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+        renderFundModalHistory();
+        renderAll();
+        showToast(type === 'income' ? `Đã cộng thu ${formatVND(amount)} vào quỹ!` : `Đã ghi chi ${formatVND(amount)} từ quỹ!`);
+      });
+    }
+
+    const fundTxHistory = document.getElementById('fund-tx-history');
+    if (fundTxHistory) {
+      fundTxHistory.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-fund-del]');
+        if (!btn) return;
+        const id = btn.dataset.fundDel;
+        appData.fundTransactions = (appData.fundTransactions || []).filter(t => t.id !== id);
+        saveLocal();
+        renderFundModalHistory();
+        renderAll();
+        showToast('Đã xóa khoản thu/chi.', 'info');
       });
     }
 
