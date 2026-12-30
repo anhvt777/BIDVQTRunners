@@ -417,7 +417,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:flex-none">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="search-input" type="text" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500" />
+              <input id="search-input" type="search" name="runner_search_filter" autocomplete="off" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500" />
             </div>
 
             <select id="sort-select" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-pointer font-medium">
@@ -1855,9 +1855,16 @@
       return { ...r, participating, target, done, paid, pct, fine, remain, category };
     }
 
+    function serializeWithoutPins(obj) {
+      const copy = JSON.parse(JSON.stringify(obj));
+      delete copy.adminPin;
+      delete copy.treasurerPin;
+      return JSON.stringify(copy);
+    }
+
     function saveLocal() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        localStorage.setItem(STORAGE_KEY, serializeWithoutPins(appData));
         document.getElementById('source-badge').classList.remove('hidden');
       } catch (e) {}
     }
@@ -1986,7 +1993,7 @@
       });
 
       sheetConnected = true;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, serializeWithoutPins(appData)); } catch (e) {}
       return true;
     }
 
@@ -2045,8 +2052,8 @@
           const parsed = JSON.parse(saved);
           if (parsed && parsed.months && Object.keys(parsed.months).length > 0) {
             appData = parsed;
-            if (!appData.adminPin) appData.adminPin = '240627';
-            if (!appData.treasurerPin) appData.treasurerPin = '525252';
+            appData.adminPin = DEFAULT_DATA.adminPin;
+            appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             loadedFromLocal = true;
@@ -2062,8 +2069,8 @@
             const remoteData = await resp.json();
             if (remoteData && remoteData.months && Object.keys(remoteData.months).length > 0) {
               appData = remoteData;
-              if (!appData.adminPin) appData.adminPin = '240627';
-            if (!appData.treasurerPin) appData.treasurerPin = '525252';
+              appData.adminPin = DEFAULT_DATA.adminPin;
+              appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             }
@@ -3376,17 +3383,40 @@
     document.getElementById('btn-review-queue').addEventListener('click', openReview);
     document.getElementById('btn-pending-alert-open').addEventListener('click', openReview);
 
-    document.getElementById('btn-unlock-admin').addEventListener('click', () => {
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      const correctPin = String(appData.adminPin || '240627');
-      if (pin === correctPin) {
+    async function verifyRolePin(role, pin) {
+      if (!pin) return { ok: false, error: 'Vui lòng nhập mã PIN!' };
+      if (SHEET_API_URL) {
+        const res = await postToGoogleSheets({ action: 'verify_pin', role, pin });
+        if (res && res.ok) return { ok: true, source: 'sheet' };
+        const errMsg = String(res?.error || '');
+        if (res && res.ok === false && /pin|sai|không đúng|unauthorized/i.test(errMsg)) {
+          return { ok: false, error: 'Mã PIN không đúng!' };
+        }
+      }
+      const fallback = role === 'treasurer' ? String(DEFAULT_DATA.treasurerPin) : String(DEFAULT_DATA.adminPin);
+      if (pin === fallback) return { ok: true, source: 'local' };
+      return { ok: false, error: 'Mã PIN không đúng!' };
+    }
+
+    document.getElementById('btn-unlock-admin').addEventListener('click', async () => {
+      const inp = document.getElementById('admin-pin-input');
+      const btn = document.getElementById('btn-unlock-admin');
+      const pin = inp.value.trim();
+      if (!pin) { showToast('Vui lòng nhập mã PIN!', 'error'); return; }
+      btn.disabled = true;
+      const oldTxt = btn.textContent;
+      btn.textContent = '...';
+      const check = await verifyRolePin('admin', pin);
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+      if (check.ok) {
         isAdminUnlocked = true;
         currentAdminPin = pin;
-        document.getElementById('admin-pin-input').value = '';
+        inp.value = '';
         renderReviewModal();
-        showToast('Đã mở khóa quyền Admin kiểm duyệt!');
+        showToast(check.source === 'sheet' ? 'Đã xác thực quyền Admin trên Google Sheets!' : 'Đã mở khóa quyền Admin kiểm duyệt!');
       } else {
-        showToast('Mã PIN không đúng!', 'error');
+        showToast(check.error || 'Mã PIN không đúng!', 'error');
       }
     });
 
@@ -3416,43 +3446,59 @@
       const note = noteEl ? noteEl.value.trim() : '';
 
       const decision = action === 'approve' ? 'approve' : 'reject';
-      if (action === 'approve') {
-        const runner = month.runners.find(r => r.id === sub.runnerId);
-        if (runner) {
-          runner.done = Math.round(((Number(runner.done) || 0) + Number(sub.km)) * 100) / 100;
-        }
-        sub.status = 'approved';
-        sub.reviewedAt = new Date().toISOString();
-        sub.reviewNote = note;
+      const finalNote = action === 'approve' ? note : (note || 'Chưa đạt điều lệ hoạt động');
+      if (SHEET_API_URL && sheetConnected) {
+        showToast('Đang ghi nhận lên Google Sheets...', 'info');
+        postToGoogleSheets({
+          action: 'review_run',
+          id: sub.id,
+          decision,
+          note: finalNote,
+          pin: currentAdminPin
+        }).then(res => {
+          if (res && res.ok) {
+            if (action === 'approve') {
+              const runner = month.runners.find(r => r.id === sub.runnerId);
+              if (runner) {
+                runner.done = Math.round(((Number(runner.done) || 0) + Number(sub.km)) * 100) / 100;
+              }
+              sub.status = 'approved';
+            } else {
+              sub.status = 'rejected';
+            }
+            sub.reviewedAt = new Date().toISOString();
+            sub.reviewNote = finalNote;
+            saveLocal();
+            renderAll();
+            renderReviewModal();
+            showToast(decision === 'approve'
+              ? `Đã duyệt trên Google Sheets! +${formatNumber(sub.km, 2)} km cho ${sub.runnerName}.`
+              : `Đã từ chối bài của ${sub.runnerName} trên Google Sheets.`);
+            syncFromGoogleSheets(false);
+          } else {
+            const errMsg = res?.error || 'Không kết nối được Google Sheets';
+            showToast(`Chưa cập nhật được Google Sheets: ${errMsg}`, 'error');
+          }
+        });
       } else {
-        sub.status = 'rejected';
-        sub.reviewedAt = new Date().toISOString();
-        sub.reviewNote = note || 'Chưa đạt điều lệ hoạt động';
-      }
-      saveLocal();
-      renderAll();
-      renderReviewModal();
-
-      postToGoogleSheets({
-        action: 'review_run',
-        id: sub.id,
-        decision,
-        note: sub.reviewNote,
-        pin: currentAdminPin
-      }).then(res => {
-        if (res && res.ok) {
-          showToast(decision === 'approve'
-            ? `Đã duyệt trên Google Sheets! +${formatNumber(sub.km, 2)} km cho ${sub.runnerName}.`
-            : `Đã từ chối bài của ${sub.runnerName} trên Google Sheets.`);
-          syncFromGoogleSheets(false);
-        } else if (res && res.error) {
-          showToast(`Cập nhật cục bộ (Sheet: ${res.error})`, 'info');
+        if (action === 'approve') {
+          const runner = month.runners.find(r => r.id === sub.runnerId);
+          if (runner) {
+            runner.done = Math.round(((Number(runner.done) || 0) + Number(sub.km)) * 100) / 100;
+          }
+          sub.status = 'approved';
         } else {
-          showToast(decision === 'approve'
-            ? `Đã duyệt cục bộ +${formatNumber(sub.km, 2)} km (chưa gửi được lên Sheet).`
-            : `Đã từ chối cục bộ bài của ${sub.runnerName}.`, 'info');
+          sub.status = 'rejected';
         }
-      });
+        sub.reviewedAt = new Date().toISOString();
+        sub.reviewNote = finalNote;
+        saveLocal();
+        renderAll();
+        renderReviewModal();
+        showToast(decision === 'approve'
+          ? `Đã duyệt cục bộ +${formatNumber(sub.km, 2)} km (đang ngoại tuyến).`
+          : `Đã từ chối cục bộ bài của ${sub.runnerName}.`, 'info');
+      }
     });
 
     document.getElementById('search-input').addEventListener('input', (e) => {
@@ -4151,23 +4197,28 @@
       });
     });
 
-    const unlockTreasurerWithPin = (pin) => {
-      if (pin === String(appData.treasurerPin || '525252')) {
+    const unlockTreasurerWithPin = async (pin, btnEl = null) => {
+      if (!pin) { showToast('Vui lòng nhập mã PIN!', 'error'); return false; }
+      let oldTxt = '';
+      if (btnEl) { btnEl.disabled = true; oldTxt = btnEl.textContent; btnEl.textContent = '...'; }
+      const check = await verifyRolePin('treasurer', pin);
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldTxt; }
+      if (check.ok) {
         isTreasurerUnlocked = true;
         currentTreasurerPin = pin;
         syncFundLockUI();
         renderReviewModal();
-        showToast('Đã mở khóa quyền Thủ quỹ!');
+        showToast(check.source === 'sheet' ? 'Đã xác thực quyền Thủ quỹ trên Google Sheets!' : 'Đã mở khóa quyền Thủ quỹ!');
         return true;
       }
-      showToast('Mã PIN không đúng!', 'error');
+      showToast(check.error || 'Mã PIN không đúng!', 'error');
       return false;
     };
 
     const btnUnlockT = document.getElementById('btn-unlock-treasurer');
-    if (btnUnlockT) btnUnlockT.addEventListener('click', () => {
+    if (btnUnlockT) btnUnlockT.addEventListener('click', async () => {
       const inp = document.getElementById('treasurer-pin-input');
-      if (unlockTreasurerWithPin(inp.value.trim())) inp.value = '';
+      if (await unlockTreasurerWithPin(inp.value.trim(), btnUnlockT)) inp.value = '';
     });
     const btnLockT = document.getElementById('btn-lock-treasurer');
     if (btnLockT) btnLockT.addEventListener('click', () => {
@@ -4189,9 +4240,9 @@
     }
 
     const btnUnlockFund = document.getElementById('btn-unlock-fund');
-    if (btnUnlockFund) btnUnlockFund.addEventListener('click', () => {
+    if (btnUnlockFund) btnUnlockFund.addEventListener('click', async () => {
       const inp = document.getElementById('fund-pin-input');
-      if (unlockTreasurerWithPin(inp.value.trim())) inp.value = '';
+      if (await unlockTreasurerWithPin(inp.value.trim(), btnUnlockFund)) inp.value = '';
     });
     const btnLockFund = document.getElementById('btn-lock-fund');
     if (btnLockFund) btnLockFund.addEventListener('click', () => {
