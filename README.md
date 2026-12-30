@@ -19,4 +19,10 @@ Website thể thao theo dõi thử thách chạy bộ nhóm 20 người, tích h
 3. **Deploy → Manage deployments → Edit → Version: New version → Deploy** (giữ nguyên đường link cũ). Chỉ bấm Lưu thì web vẫn chạy bản cũ.
 
 ## 4. Cập nhật web
-Tải lên từng file (`index.html`...), không tải file `.zip`: GitHub không tự giải nén nên web sẽ không thay đổi.
+- Các file web cần có đủ: `index.html`, `styles.css`, `icons.js`, `chart.umd.js`, `manifest.json`, `data.json` và các file ảnh.
+- Tải lên từng file, không tải file `.zip`: GitHub không tự giải nén nên web sẽ không thay đổi.
+- Khi sửa giao diện trong `index.html`, chạy `npm install && npm run build` để tạo lại `styles.css` và `icons.js`.
+
+## 5. Khi nhiều người cùng xem
+- `Code.gs` giữ sẵn dữ liệu tối đa 60 giây cho mọi người xem; mỗi lần gửi, duyệt hoặc sửa trên web hay trong Sheet đều làm mới ngay.
+- Trang đang mở tự cập nhật khoảng mỗi phút. Khi dữ liệu không đổi, máy chỉ nhận một phản hồi rất nhỏ.
