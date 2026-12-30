@@ -1,0 +1,13 @@
+{
+  "name": "BIDV Run Quảng Trị",
+  "short_name": "BIDV Run QT",
+  "description": "Theo dõi thử thách chạy bộ, sao tích lũy và quỹ nhóm BIDV Quảng Trị",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#003531",
+  "theme_color": "#004b45",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
