@@ -101,112 +101,145 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header / Sporty Hero Banner -->
-  <header class="hero-gradient text-white shadow-xl relative overflow-hidden">
+  <!-- Top Header / Sleek Compact Sporty Hero -->
+  <header class="hero-gradient text-white shadow-lg relative overflow-hidden">
     <div class="absolute inset-0 sport-stripe pointer-events-none"></div>
     <div class="absolute inset-0 opacity-20 pointer-events-none">
-      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 320" preserveAspectRatio="xMidYMid slice">
-        <line x1="880" y1="0" x2="1400" y2="0" stroke="#ffc800" stroke-width="3" opacity="0.5" />
-        <path d="M980 0 L1140 0 L920 320 L760 320 Z" fill="#ffc800" opacity="0.16" />
-        <path d="M1170 0 L1240 0 L1020 320 L950 320 Z" fill="#4de0d2" opacity="0.22" />
-        <circle cx="1280" cy="70" r="145" fill="#ffc800" opacity="0.22" />
-        <path d="M0 245 Q 360 175 720 235 T 1400 190 L 1400 320 L 0 320 Z" fill="#002623" opacity="0.45" />
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 220" preserveAspectRatio="xMidYMid slice">
+        <path d="M980 0 L1140 0 L920 220 L760 220 Z" fill="#ffc800" opacity="0.16" />
+        <path d="M1170 0 L1240 0 L1020 220 L950 220 Z" fill="#4de0d2" opacity="0.22" />
+        <circle cx="1280" cy="40" r="120" fill="#ffc800" opacity="0.2" />
       </svg>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-6 sm:pt-6 sm:pb-7 relative z-10">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
-        <!-- Brand Logo & Title -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div class="shrink-0 bg-[#005f56]/90 border border-white/25 rounded-2xl p-2 shadow-lg ring-2 ring-gold-400/40 w-fit">
-            <img src="./logo-bidv-run.png" alt="Logo BIDV Run" class="h-12 sm:h-14 w-auto object-contain rounded-lg" />
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3.5 pb-3.5 sm:pt-5 sm:pb-5 relative z-10 space-y-3">
+      <!-- Row 1: Brand Logo + Clean Year-Round Title + Quick Actions -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="shrink-0 bg-[#005f56]/95 border border-white/25 rounded-xl p-1.5 shadow-md ring-1 ring-gold-400/50">
+            <img src="./logo-bidv-run.png" alt="Logo BIDV Run" class="h-9 sm:h-12 w-auto object-contain rounded-md" />
           </div>
-          <div>
-            <div class="flex items-center flex-wrap gap-2">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 -skew-x-6 rounded bg-gold-400 text-bidv-900 text-[11px] font-black uppercase tracking-wider shadow-sm">
-                <span class="skew-x-6 inline-flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3"></i> CHALLENGE TRACKER</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 -skew-x-6 rounded bg-gold-400 text-bidv-900 text-[10px] font-black uppercase tracking-wider shrink-0">
+                <span class="skew-x-6 inline-flex items-center gap-0.5"><i data-lucide="zap" class="w-2.5 h-2.5"></i> BIDV RUN</span>
               </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-emerald-50 border border-white/20">
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-300"></i>
-                <span id="header-period-text">01/12/2026 - 31/12/2026</span>
+              <span id="source-badge" class="hidden inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/25 text-white border border-white/25 whitespace-nowrap">
+                <span id="source-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span>
+                <span id="source-text">Sheet trực tiếp</span>
               </span>
-              <span id="source-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">
-                <span id="source-dot" class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
-                <span id="source-text">Đã lưu tạm trên máy</span>
-              </span>
-              <button id="btn-sync-sheet" type="button" title="Tải dữ liệu mới nhất từ Google Sheets" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition">
-                <i data-lucide="refresh-cw" id="sync-icon" class="w-3 h-3"></i> Làm mới Sheet
-              </button>
             </div>
-            <h1 id="header-title" class="text-xl sm:text-2xl lg:text-[28px] font-black tracking-tight mt-1.5 leading-tight uppercase">
-              Tổng hợp thử thách chạy bộ - Tháng 12
+            <h1 id="header-title" class="text-base sm:text-2xl font-black tracking-tight uppercase leading-tight truncate mt-0.5">
+              Tổng hợp thử thách chạy bộ
             </h1>
-            <p id="header-subtitle" class="text-emerald-100/90 text-xs sm:text-sm mt-0.5 font-medium">
-              Khởi động bứt tốc · Minh bạch thành tích &amp; quỹ phạt nhóm 20 thành viên
+            <p id="header-subtitle" class="text-emerald-100/90 text-[11px] sm:text-xs font-medium truncate">
+              Theo dõi thành tích, sao tích lũy &amp; quỹ phạt cả năm
             </p>
           </div>
         </div>
 
-        <!-- Primary Action Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center bg-white/10 border border-white/25 rounded-xl p-1 backdrop-blur-sm">
-            <label for="month-select" class="sr-only">Chọn tháng</label>
-            <select id="month-select" class="bg-transparent text-white text-sm font-bold px-2.5 py-1.5 rounded-lg focus:outline-none cursor-pointer"></select>
-            <button id="btn-add-month" type="button" title="Thêm tháng mới" class="p-1.5 rounded-lg hover:bg-white/20 text-gold-400 transition">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-            </button>
-          </div>
+        <!-- Mobile-only compact icon actions (primary actions are in bottom nav) -->
+        <div class="flex md:hidden items-center gap-1.5 shrink-0">
+          <button id="btn-sync-sheet-mobile" type="button" title="Làm mới Google Sheets" class="w-9 h-9 rounded-xl bg-white/15 active:bg-white/25 border border-white/25 flex items-center justify-center text-white">
+            <i data-lucide="refresh-cw" id="sync-icon-mobile" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-rules-modal-mobile" type="button" title="Quy định & mức phạt" class="w-9 h-9 rounded-xl bg-white/15 active:bg-white/25 border border-white/25 flex items-center justify-center text-gold-300">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </button>
+        </div>
 
-          <button id="btn-submit-run" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-bidv-900 text-sm font-extrabold shadow-lg shadow-black/15 transition transform hover:-translate-y-0.5">
+        <!-- Desktop Action Toolbar -->
+        <div class="hidden md:flex items-center gap-1.5 shrink-0">
+          <button id="btn-submit-run" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-bidv-900 text-sm font-extrabold shadow-md transition whitespace-nowrap">
             <i data-lucide="upload-cloud" class="w-4 h-4"></i>
             <span>Gửi kết quả</span>
           </button>
 
-          <button id="btn-open-personal-challenge" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-200/40 text-white text-sm font-bold shadow-sm transition">
-            <i data-lucide="flag" class="w-4 h-4 text-gold-300"></i>
-            <span class="hidden sm:inline">Thử thách riêng</span>
-          </button>
-
-          <button id="btn-review-queue" type="button" class="relative inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white text-bidv-900 hover:bg-emerald-50 text-sm font-extrabold shadow-md transition">
+          <button id="btn-review-queue" type="button" class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-bidv-900 hover:bg-emerald-50 text-sm font-extrabold shadow-sm transition whitespace-nowrap">
             <i data-lucide="shield-check" class="w-4 h-4 text-bidv-600"></i>
             <span>Duyệt bài</span>
             <span id="pending-badge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black leading-none tabular-nums">0</span>
           </button>
 
-          <button id="btn-rules-modal" type="button" title="Quy định & mức phạt" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-semibold transition">
-            <i data-lucide="scroll-text" class="w-4 h-4 text-gold-400"></i>
-            <span class="hidden sm:inline">Quy định</span>
+          <button id="btn-open-personal-challenge" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-bold transition whitespace-nowrap">
+            <i data-lucide="flag" class="w-4 h-4 text-gold-300"></i>
+            <span>Thử thách</span>
           </button>
 
-          <button id="btn-guide-modal" type="button" title="Hướng dẫn sử dụng" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-semibold transition">
-            <i data-lucide="help-circle" class="w-4 h-4 text-gold-300"></i>
-            <span class="hidden sm:inline">Hướng dẫn</span>
+          <button id="btn-guide-modal" type="button" title="Hướng dẫn sử dụng" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-gold-300 transition">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
           </button>
 
-          <button id="btn-sync-modal" type="button" title="Đồng bộ JSON / GitHub" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-semibold transition">
+          <button id="btn-rules-modal" type="button" title="Quy định & mức phạt" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+          </button>
+
+          <button id="btn-sync-modal" type="button" title="Đồng bộ JSON / GitHub" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
             <i data-lucide="github" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">JSON</span>
           </button>
 
-          <button id="btn-toggle-edit" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-bidv-900/60 hover:bg-bidv-900/80 border border-white/20 text-white text-sm font-semibold transition">
-            <i data-lucide="pencil" class="w-4 h-4 text-gold-400"></i>
+          <button id="btn-sync-sheet" type="button" title="Tải dữ liệu mới nhất từ Google Sheets" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
+            <i data-lucide="refresh-cw" id="sync-icon" class="w-4 h-4"></i>
+          </button>
+
+          <button id="btn-toggle-edit" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/35 border border-white/20 text-white text-xs font-bold transition whitespace-nowrap">
+            <i data-lucide="pencil" class="w-3.5 h-3.5 text-gold-400"></i>
             <span id="edit-mode-label">Sửa nhanh</span>
           </button>
         </div>
       </div>
 
-      <!-- Compact Rules Strip -->
-      <div id="rules-strip" class="mt-4 pt-3.5 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-emerald-50/95">
-        <span class="inline-flex items-center gap-1.5"><i data-lucide="target" class="w-3.5 h-3.5 text-gold-400"></i> Mức đăng ký: <strong id="strip-targets">50 / 100 / 150 / 200 km</strong></span>
-        <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i> Ngoài trời có map · tối thiểu <strong id="strip-min-km">1km</strong>/lần · pace <strong id="strip-pace">4:00 - 15:00</strong></span>
-        <span class="inline-flex items-center gap-1.5"><i data-lucide="badge-alert" class="w-3.5 h-3.5 text-gold-400"></i> Phạt: &lt;50% <strong id="strip-fine-low">500.000đ</strong> · 50–&lt;100% <strong id="strip-fine-mid">250.000đ</strong> · Không TG <strong id="strip-fine-absent">0đ</strong></span>
-        <button type="button" id="btn-edit-fines-strip" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-gold-300 font-bold transition">
+      <!-- Row 2: Compact Month Switcher + Period + Single-Line Mobile Quick Strip -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
+        <div class="flex items-center bg-black/20 border border-white/25 rounded-xl p-0.5 shrink-0">
+          <label for="month-select" class="sr-only">Chọn tháng</label>
+          <select id="month-select" class="bg-transparent text-white text-xs sm:text-sm font-bold pl-2.5 pr-1 py-1.5 rounded-lg focus:outline-none cursor-pointer"></select>
+          <button id="btn-add-month" type="button" title="Thêm tháng mới" class="p-1.5 rounded-lg hover:bg-white/20 text-gold-300 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/15 text-white border border-white/20 whitespace-nowrap shrink-0">
+          <i data-lucide="calendar" class="w-3 h-3 text-gold-300"></i>
+          <span id="header-period-text">01/12/2026 - 31/12/2026</span>
+        </span>
+
+        <button id="btn-edit-fines-strip" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gold-400/20 hover:bg-gold-400/30 border border-gold-300/40 text-gold-200 text-[11px] font-bold whitespace-nowrap shrink-0 transition">
           <i data-lucide="sliders-horizontal" class="w-3 h-3"></i> Sửa mức phạt
         </button>
-        <span class="inline-flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-gold-400 fill-gold-400"></i> Sao tích lũy (từ T12/2026): ≥100km đạt <strong>+2⭐</strong> · 50–&lt;100km đạt <strong>+1⭐</strong></span>
+
+        <button id="btn-rules-toggle" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-[11px] font-semibold whitespace-nowrap shrink-0 transition">
+          <i data-lucide="info" class="w-3 h-3 text-gold-300"></i>
+          <span id="rules-toggle-label">Điều lệ &amp; Sao</span>
+          <i data-lucide="chevron-down" id="rules-toggle-chevron" class="w-3 h-3 transition-transform"></i>
+        </button>
+
+        <button id="btn-toggle-edit-mobile" type="button" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/25 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
+          <i data-lucide="pencil" class="w-3 h-3 text-gold-300"></i> Sửa nhanh
+        </button>
+
+        <button id="btn-sync-modal-mobile" type="button" class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/12 border border-white/20 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
+          <i data-lucide="github" class="w-3 h-3"></i> JSON
+        </button>
+      </div>
+
+      <!-- Collapsible Clean Rules & Stars Panel (clean nowrap pills, no awkward breaks!) -->
+      <div id="rules-strip" class="hidden md:flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/15 text-[11px]">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 whitespace-nowrap">
+          <i data-lucide="target" class="w-3 h-3 text-gold-300"></i> Mốc: <strong id="strip-targets">50/100/150/200 km</strong>
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 whitespace-nowrap">
+          <i data-lucide="map-pin" class="w-3 h-3 text-gold-300"></i> ≥<strong id="strip-min-km">1km</strong>/lần · Pace <strong id="strip-pace">4:00–15:00</strong> · Ngoài trời
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 border border-white/15 whitespace-nowrap">
+          <i data-lucide="badge-alert" class="w-3 h-3 text-gold-300"></i> Phạt: &lt;50% <strong id="strip-fine-low">500.000đ</strong> · 50–&lt;100% <strong id="strip-fine-mid">250.000đ</strong> · Nghỉ <strong id="strip-fine-absent">0đ</strong>
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-400/20 border border-gold-300/35 text-gold-100 whitespace-nowrap">
+          <i data-lucide="star" class="w-3 h-3 text-gold-300 fill-gold-300"></i> Sao (từ T12/2026): ≥100km <strong>+2⭐</strong> · 50–&lt;100km <strong>+1⭐</strong>
+        </span>
       </div>
     </div>
-    <div class="h-1.5 w-full track-accent"></div>
+    <div class="h-1 w-full track-accent"></div>
   </header>
 
   <!-- Main Content -->
@@ -316,7 +349,7 @@
     </section>
 
     <!-- Sporty Top 3 Podium Strip -->
-    <section id="podium-section" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+    <section id="podium-section" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gold-400 text-bidv-900 font-black shadow-sm">
@@ -340,7 +373,7 @@
     </section>
 
     <!-- Personal Challenges Section -->
-    <section id="personal-challenges-section" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+    <section id="personal-challenges-section" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-bidv-600 text-white font-black shadow-sm">
@@ -1195,7 +1228,7 @@
         '2026-12': {
           label: 'Tháng 12/2026',
           title: 'Tổng hợp thử thách chạy bộ - Tháng 12',
-          subtitle: 'Khởi động bứt tốc · Bảng tổng kết số liệu & quỹ phạt tháng 12/2026',
+          subtitle: 'Khởi động bứt tốc · Tổng kết số liệu & quỹ phạt',
           period: '01/12/2026 - 31/12/2026',
           targets: [50, 100, 150, 200],
           activityRules: {
@@ -1233,7 +1266,7 @@
         '2027-01': {
           label: 'Tháng 1/2027',
           title: 'Thử thách Tháng 1 - Chào Năm Mới 2027',
-          subtitle: 'Khởi đầu mới - Sức bật mới · Không tham gia nộp 200.000đ',
+          subtitle: 'Khởi đầu mới – Sức bật mới · Không tham gia nộp 200.000đ',
           period: '01/01/2027 - 31/01/2027',
           targets: [50, 100, 150, 200],
           activityRules: {
@@ -1565,7 +1598,9 @@
     async function syncFromGoogleSheets(showToastOnDone = false) {
       if (!SHEET_API_URL) return false;
       const icon = document.getElementById('sync-icon');
+      const iconM = document.getElementById('sync-icon-mobile');
       if (icon) icon.classList.add('animate-spin');
+      if (iconM) iconM.classList.add('animate-spin');
       setSyncBadge('Đang đồng bộ Sheet...', false, false);
       try {
         const resp = await fetch(SHEET_API_URL, { method: 'GET', cache: 'no-store' });
@@ -1588,6 +1623,7 @@
         return false;
       } finally {
         if (icon) icon.classList.remove('animate-spin');
+        if (iconM) iconM.classList.remove('animate-spin');
       }
     }
 
@@ -1663,8 +1699,8 @@
     }
 
     function renderHeaderAndBank(month) {
-      document.getElementById('header-title').textContent = month.title || 'Theo dõi thử thách chạy bộ';
-      document.getElementById('header-subtitle').textContent = month.subtitle || '';
+      document.getElementById('header-title').textContent = 'Tổng hợp thử thách chạy bộ';
+      document.getElementById('header-subtitle').textContent = (month.label ? month.label + ' · ' : '') + (month.subtitle || 'Theo dõi thành tích, sao tích lũy & quỹ phạt cả năm');
       document.getElementById('header-period-text').textContent = month.period || month.label;
 
       const rules = month.fineRules || { under50: 500000, between50And100: 250000, notParticipating: 0 };
@@ -3070,6 +3106,37 @@
 
     const btnSyncSheet = document.getElementById('btn-sync-sheet');
     if (btnSyncSheet) btnSyncSheet.addEventListener('click', () => syncFromGoogleSheets(true));
+
+    // Mobile compact header actions & collapsible rules strip
+    const btnSyncMobile = document.getElementById('btn-sync-sheet-mobile');
+    if (btnSyncMobile) btnSyncMobile.addEventListener('click', () => syncFromGoogleSheets(true));
+    const btnRulesMobile = document.getElementById('btn-rules-modal-mobile');
+    if (btnRulesMobile) btnRulesMobile.addEventListener('click', openRulesModalFn);
+    const btnEditMobile = document.getElementById('btn-toggle-edit-mobile');
+    if (btnEditMobile) btnEditMobile.addEventListener('click', () => { editMode = !editMode; renderAll(); });
+    const btnJsonMobile = document.getElementById('btn-sync-modal-mobile');
+    if (btnJsonMobile) btnJsonMobile.addEventListener('click', () => {
+      document.getElementById('json-textarea').value = JSON.stringify(appData, null, 2);
+      openModal('modal-sync');
+    });
+    const btnRulesToggle = document.getElementById('btn-rules-toggle');
+    if (btnRulesToggle) {
+      btnRulesToggle.addEventListener('click', () => {
+        const strip = document.getElementById('rules-strip');
+        const chev = document.getElementById('rules-toggle-chevron');
+        const isHidden = strip.classList.contains('hidden');
+        if (isHidden) {
+          strip.classList.remove('hidden');
+          strip.classList.add('flex');
+          if (chev) chev.classList.add('rotate-180');
+        } else {
+          strip.classList.add('hidden');
+          strip.classList.remove('flex', 'md:flex');
+          if (chev) chev.classList.remove('rotate-180');
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', initData);
   </script>
 </body>
