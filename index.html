@@ -1898,9 +1898,27 @@
       return str !== 'false' && str !== '0' && str !== '';
     }
 
+    function normalizeMonthStr(val) {
+      if (!val) return '';
+      const raw = String(val).trim();
+      const isoMonth = raw.match(/^(\d{4})-(\d{1,2})$/);
+      if (isoMonth) return `${isoMonth[1]}-${isoMonth[2].padStart(2, '0')}`;
+      const vnMonth = raw.match(/^(\d{1,2})\/(\d{4})$/);
+      if (vnMonth) return `${vnMonth[2]}-${vnMonth[1].padStart(2, '0')}`;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw.slice(0, 7);
+      // Handle JS Date string / ISO timestamp (including UTC-shifted GMT+7 midnight!)
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) {
+        // Add +7h shift if string ends with Z (Google Sheets UTC export of GMT+7 cell)
+        const adj = /Z$/.test(raw) ? new Date(d.getTime() + 7 * 3600 * 1000) : d;
+        return `${adj.getFullYear()}-${String(adj.getMonth() + 1).padStart(2, '0')}`;
+      }
+      return raw;
+    }
+
     function applySheetPayload(payload) {
       if (!payload || !payload.ok) return false;
-      const members = Array.isArray(payload.members) ? payload.members : [];
+      const members = Array.isArray(payload.members) ? payload.members : (Array.isArray(payload.runners) ? payload.runners : []);
       const runs = Array.isArray(payload.runs) ? payload.runs : [];
       const challenges = Array.isArray(payload.challenges) ? payload.challenges : [];
 
@@ -1908,9 +1926,9 @@
 
       // Ensure month objects exist for any month present in the Sheet
       const seenMonths = new Set();
-      members.forEach(m => { if (m.Month) seenMonths.add(String(m.Month)); });
-      runs.forEach(r => { if (r.Month) seenMonths.add(String(r.Month)); });
-      challenges.forEach(c => { if (c.Month) seenMonths.add(String(c.Month)); });
+      members.forEach(m => { const mk = normalizeMonthStr(m.Month); if (mk) seenMonths.add(mk); });
+      runs.forEach(r => { const mk = normalizeMonthStr(r.Month); if (mk) seenMonths.add(mk); });
+      challenges.forEach(c => { const mk = normalizeMonthStr(c.Month); if (mk) seenMonths.add(mk); });
 
       seenMonths.forEach(mk => {
         if (!appData.months[mk]) {
@@ -1933,16 +1951,17 @@
       if (members.length > 0) {
         const byMonth = {};
         members.forEach(row => {
-          const mk = String(row.Month || '').trim();
+          const mk = normalizeMonthStr(row.Month);
           if (!mk) return;
           byMonth[mk] = byMonth[mk] || [];
           byMonth[mk].push({
-            id: String(row.RunnerId || ('r_' + Math.random().toString(36).slice(2, 7))),
+            id: String(row.RunnerId || row.Id || ('r_' + Math.random().toString(36).slice(2, 7))),
             name: String(row.Name || '').trim(),
             participating: parseBool(row.Participating),
             target: Number(row.Target) || 0,
             done: Number(row.Done) || 0,
-            paid: Number(row.Paid) || 0
+            paid: Number(row.Paid) || 0,
+            paidAt: row.PaidAt ? normalizeDateStr(row.PaidAt) : ''
           });
         });
         Object.keys(byMonth).forEach(mk => {
@@ -1957,7 +1976,7 @@
       });
 
       runs.forEach(row => {
-        const mk = String(row.Month || '').trim();
+        const mk = normalizeMonthStr(row.Month) || appData.activeMonth;
         if (!mk || !appData.months[mk]) return;
         appData.months[mk].submissions.push({
           id: String(row.Id || ''),
@@ -1976,7 +1995,7 @@
       });
 
       challenges.forEach(row => {
-        const mk = String(row.Month || '').trim();
+        const mk = normalizeMonthStr(row.Month) || appData.activeMonth;
         if (!mk || !appData.months[mk]) return;
         appData.months[mk].personalChallenges.push({
           id: String(row.Id || ''),
