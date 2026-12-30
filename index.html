@@ -417,7 +417,8 @@
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:flex-none">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="search-input" type="search" name="runner_search_filter" autocomplete="off" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500" />
+              <input id="search-input" type="text" name="q_runner_lookup" readonly autocomplete="new-password" data-lpignore="true" data-form-type="other" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-text" />
+              <button type="button" id="btn-clear-search" title="Xóa tìm kiếm" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black flex items-center justify-center">✕</button>
             </div>
 
             <select id="sort-select" class="px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-pointer font-medium">
@@ -2011,6 +2012,41 @@
         });
       });
 
+      // Sync payment confirmations, fund transactions, and opening balance from Sheet
+      if (Array.isArray(payload.paymentRequests)) {
+        appData.paymentRequests = payload.paymentRequests.map(row => ({
+          id: String(row.Id || ''),
+          month: normalizeMonthStr(row.Month) || appData.activeMonth,
+          monthLabel: String(row.MonthLabel || ''),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          amount: Number(String(row.Amount || '0').replace(/,/g, '')) || 0,
+          date: normalizeDateStr(row.Date),
+          status: String(row.Status || 'pending').trim().toLowerCase(),
+          createdAt: row.CreatedAt ? String(row.CreatedAt) : '',
+          reviewedAt: row.ReviewedAt ? String(row.ReviewedAt) : null
+        })).filter(p => p.id);
+      }
+
+      if (Array.isArray(payload.fundTransactions)) {
+        appData.fundTransactions = payload.fundTransactions.map(row => ({
+          id: String(row.Id || ''),
+          date: normalizeDateStr(row.Date),
+          type: String(row.Type || 'income').trim(),
+          amount: Number(String(row.Amount || '0').replace(/,/g, '')) || 0,
+          desc: String(row.Desc || ''),
+          month: normalizeMonthStr(row.Month),
+          runnerId: String(row.RunnerId || ''),
+          runnerName: String(row.RunnerName || ''),
+          linkedToRunner: parseBool(row.LinkedToRunner)
+        })).filter(t => t.id);
+      }
+
+      if (payload.fundOpeningBalance !== undefined && payload.fundOpeningBalance !== null && payload.fundOpeningBalance !== '') {
+        const ob = Number(String(payload.fundOpeningBalance).replace(/,/g, ''));
+        if (!isNaN(ob)) appData.fundOpeningBalance = ob;
+      }
+
       sheetConnected = true;
       try { localStorage.setItem(STORAGE_KEY, serializeWithoutPins(appData)); } catch (e) {}
       return true;
@@ -2437,8 +2473,8 @@
               </td>
               <td class="py-3 px-3 text-right tabular-nums ${r.fine > 0 ? 'font-bold text-slate-800' : 'text-slate-400'}">${r.fine > 0 ? formatVND(r.fine) : '0 đ'}</td>
               <td class="py-3 px-3 text-right">${paidCell}</td>
-              <td class="py-3 px-3 text-right">${remainHtml}</td>
-              <td class="py-3 px-4 text-center">
+              <td class="py-3 px-3.5 text-right whitespace-nowrap">${remainHtml}</td>
+              <td class="py-3 px-3.5 pl-4 text-center whitespace-nowrap">
                 <div class="inline-flex items-center gap-1">
                   ${r.remain > 0 ? `
                     <button type="button" data-action="qr" data-id="${escapeHtml(r.id)}" title="Tạo mã VietQR" class="px-2 py-1 rounded-lg bg-bidv-50 hover:bg-bidv-600 text-bidv-700 hover:text-white border border-bidv-200 text-xs font-extrabold inline-flex items-center gap-1 transition">
@@ -3520,12 +3556,32 @@
       }
     });
 
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    const rerunTableSearch = () => {
       const m = getCurrentMonth();
-      const cs = getCumulativeStarsMap(appData.activeMonth); renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
+      const cs = getCumulativeStarsMap(appData.activeMonth);
+      renderTable(m.runners.map(r => { const c = computeRunner(r, m); const k = r.id || removeVietnameseTones(r.name||'').toLowerCase().trim(); c.monthStars = calcStarsForMonth(r, appData.activeMonth); c.totalStars = cs[k] || 0; return c; }), m);
       if (window.lucide) lucide.createIcons();
-    });
+    };
+    if (searchInputEl) {
+      searchInputEl.value = '';
+      searchInputEl.addEventListener('pointerdown', () => searchInputEl.removeAttribute('readonly'));
+      searchInputEl.addEventListener('focus', () => searchInputEl.removeAttribute('readonly'));
+      searchInputEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        rerunTableSearch();
+      });
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        if (searchInputEl) { searchInputEl.value = ''; searchInputEl.focus(); }
+        clearSearchBtn.classList.add('hidden');
+        rerunTableSearch();
+      });
+    }
 
     document.getElementById('sort-select').addEventListener('change', (e) => {
       sortMode = e.target.value;
@@ -3817,8 +3873,7 @@
       if (!raw) return;
       const computed = computeRunner(raw, m);
       if (computed.remain <= 0) return;
-      appData.paymentRequests = appData.paymentRequests || [];
-      appData.paymentRequests.push({
+      const newPayReq = {
         id: 'pay_' + Date.now(),
         month: targetMk,
         monthLabel: m.label,
@@ -3829,11 +3884,26 @@
         status: 'pending',
         createdAt: new Date().toISOString(),
         reviewedAt: null
-      });
-      saveLocal();
-      closeModal('modal-qr');
-      renderAll();
-      showToast(`Đã gửi xác nhận nộp ${formatVND(computed.remain)} của ${raw.name}! Chờ Thủ quỹ kiểm tra.`);
+      };
+      if (SHEET_API_URL && sheetConnected) {
+        showToast('Đang gửi xác nhận nộp tiền lên Google Sheets...', 'info');
+        postToGoogleSheets({ action: 'submit_payment', ...newPayReq }).then(res => {
+          if (res && res.ok) {
+            closeModal('modal-qr');
+            showToast(`Đã gửi xác nhận nộp ${formatVND(computed.remain)} của ${raw.name} lên Google Sheets! Chờ Thủ quỹ duyệt.`);
+            syncFromGoogleSheets(false);
+          } else {
+            showToast(`Chưa gửi được lên Google Sheets: ${res?.error || 'Hãy cập nhật Code.gs & Deploy bản mới!'}`, 'error');
+          }
+        });
+      } else {
+        appData.paymentRequests = appData.paymentRequests || [];
+        appData.paymentRequests.push(newPayReq);
+        saveLocal();
+        closeModal('modal-qr');
+        renderAll();
+        showToast(`Đã lưu tạm xác nhận nộp ${formatVND(computed.remain)} của ${raw.name} (đang ngoại tuyến).`, 'info');
+      }
     });
 
     // Sync Modal
@@ -4169,26 +4239,59 @@
         const desc = document.getElementById('fund-tx-desc').value.trim();
         if (!amount || !desc) return;
         let linkedToRunner = false;
+        let txMonth = '';
+        let txRunnerId = '';
+        let txRunnerName = '';
         if (type === 'fine_income') {
-          const mk = document.getElementById('fund-tx-month').value;
-          const rId = document.getElementById('fund-tx-runner').value;
-          const m = appData.months[mk];
-          if (m && rId) {
-            const r = m.runners.find(x => x.id === rId);
+          txMonth = document.getElementById('fund-tx-month').value;
+          txRunnerId = document.getElementById('fund-tx-runner').value;
+          const m = appData.months[txMonth];
+          if (m && txRunnerId) {
+            const r = m.runners.find(x => x.id === txRunnerId);
             if (r) {
-              r.paid = (Number(r.paid) || 0) + amount;
-              r.paidAt = date || new Date().toISOString().slice(0, 10);
+              txRunnerName = r.name;
               linkedToRunner = true;
             }
           }
         }
-        appData.fundTransactions.push({ id: 'ft_' + Date.now(), type, date, amount, desc, linkedToRunner });
-        saveLocal();
-        formFundTx.reset();
-        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
-        renderFundModalHistory();
-        renderAll();
-        showToast(type === 'income' ? `Đã cộng thu ${formatVND(amount)} vào quỹ!` : `Đã ghi chi ${formatVND(amount)} từ quỹ!`);
+        const newTx = {
+          id: 'ft_' + Date.now(),
+          type,
+          date: date || new Date().toISOString().slice(0, 10),
+          amount,
+          desc,
+          month: txMonth,
+          runnerId: txRunnerId,
+          runnerName: txRunnerName,
+          linkedToRunner,
+          createdAt: new Date().toISOString()
+        };
+
+        if (SHEET_API_URL && sheetConnected) {
+          showToast('Đang lưu khoản thu/chi lên Google Sheets...', 'info');
+          postToGoogleSheets({ action: 'add_fund_tx', ...newTx, pin: currentTreasurerPin }).then(res => {
+            if (res && res.ok) {
+              formFundTx.reset();
+              document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+              showToast('Đã lưu thu/chi lên Google Sheets!');
+              syncFromGoogleSheets(false).then(() => renderFundModalHistory());
+            } else {
+              showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          if (linkedToRunner) {
+            const r = appData.months[txMonth]?.runners.find(x => x.id === txRunnerId);
+            if (r) { r.paid = (Number(r.paid) || 0) + amount; r.paidAt = newTx.date; }
+          }
+          appData.fundTransactions.push(newTx);
+          saveLocal();
+          formFundTx.reset();
+          document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+          renderFundModalHistory();
+          renderAll();
+          showToast('Đã lưu cục bộ (đang ngoại tuyến).', 'info');
+        }
       });
     }
 
@@ -4199,11 +4302,22 @@
         if (!btn) return;
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
         const id = btn.dataset.fundDel;
-        appData.fundTransactions = (appData.fundTransactions || []).filter(t => t.id !== id);
-        saveLocal();
-        renderFundModalHistory();
-        renderAll();
-        showToast('Đã xóa khoản thu/chi.', 'info');
+        if (SHEET_API_URL && sheetConnected) {
+          postToGoogleSheets({ action: 'delete_fund_tx', id, pin: currentTreasurerPin }).then(res => {
+            if (res && res.ok) {
+              showToast('Đã xóa khoản thu/chi trên Google Sheets.', 'info');
+              syncFromGoogleSheets(false).then(() => renderFundModalHistory());
+            } else {
+              showToast(`Chưa xóa được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          appData.fundTransactions = (appData.fundTransactions || []).filter(t => t.id !== id);
+          saveLocal();
+          renderFundModalHistory();
+          renderAll();
+          showToast('Đã xóa cục bộ.', 'info');
+        }
       });
     }
 
@@ -4278,35 +4392,50 @@
       const req = (appData.paymentRequests || []).find(x => x.id === id);
       if (!req || req.status !== 'pending') return;
 
-      if (action === 'approve') {
-        const m = appData.months[req.month];
-        if (m) {
-          const r = m.runners.find(x => x.id === req.runnerId);
-          if (r) {
-            r.paid = (Number(r.paid) || 0) + (Number(req.amount) || 0);
-            r.paidAt = req.date || new Date().toISOString().slice(0, 10);
+      const decision = action === 'approve' ? 'approve' : 'reject';
+      if (SHEET_API_URL && sheetConnected) {
+        showToast('Đang cập nhật xác nhận tiền lên Google Sheets...', 'info');
+        postToGoogleSheets({ action: 'review_payment', id, decision, pin: currentTreasurerPin }).then(res => {
+          if (res && res.ok) {
+            showToast(decision === 'approve'
+              ? `Đã duyệt thu ${formatVND(req.amount)} của ${req.runnerName} trên Google Sheets!`
+              : `Đã từ chối xác nhận nộp tiền của ${req.runnerName} trên Google Sheets.`, decision === 'approve' ? 'success' : 'info');
+            syncFromGoogleSheets(false);
+          } else {
+            showToast(`Chưa cập nhật được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
           }
-        }
-        appData.fundTransactions = appData.fundTransactions || [];
-        appData.fundTransactions.push({
-          id: 'ft_' + Date.now(),
-          type: 'fine_income',
-          date: req.date || new Date().toISOString().slice(0, 10),
-          amount: Number(req.amount) || 0,
-          desc: `Nộp phạt thử thách ${req.monthLabel || req.month} - ${req.runnerName}`,
-          linkedToRunner: true
         });
-        req.status = 'approved';
-        req.reviewedAt = new Date().toISOString();
-        showToast(`Đã xác nhận thu ${formatVND(req.amount)} của ${req.runnerName}!`);
       } else {
-        req.status = 'rejected';
-        req.reviewedAt = new Date().toISOString();
-        showToast(`Đã từ chối xác nhận nộp tiền của ${req.runnerName}.`, 'info');
+        if (action === 'approve') {
+          const m = appData.months[req.month];
+          if (m) {
+            const r = m.runners.find(x => x.id === req.runnerId);
+            if (r) {
+              r.paid = (Number(r.paid) || 0) + (Number(req.amount) || 0);
+              r.paidAt = req.date || new Date().toISOString().slice(0, 10);
+            }
+          }
+          appData.fundTransactions = appData.fundTransactions || [];
+          appData.fundTransactions.push({
+            id: 'ft_' + Date.now(),
+            type: 'fine_income',
+            date: req.date || new Date().toISOString().slice(0, 10),
+            amount: Number(req.amount) || 0,
+            desc: `Nộp phạt thử thách ${req.monthLabel || req.month} - ${req.runnerName}`,
+            linkedToRunner: true
+          });
+          req.status = 'approved';
+          req.reviewedAt = new Date().toISOString();
+          showToast(`Đã xác nhận thu ${formatVND(req.amount)} của ${req.runnerName} (ngoại tuyến)!`);
+        } else {
+          req.status = 'rejected';
+          req.reviewedAt = new Date().toISOString();
+          showToast(`Đã từ chối xác nhận nộp tiền của ${req.runnerName}.`, 'info');
+        }
+        saveLocal();
+        renderAll();
+        renderReviewModal();
       }
-      saveLocal();
-      renderAll();
-      renderReviewModal();
     });
 
     // Populate fund fine_income dropdowns
@@ -4341,10 +4470,24 @@
     if (btnSaveOpening) {
       btnSaveOpening.addEventListener('click', () => {
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
-        appData.fundOpeningBalance = Number(document.getElementById('fund-opening-input').value) || 0;
-        saveLocal();
-        renderAll();
-        showToast(`Đã lưu tồn quỹ kỳ trước: ${formatVND(appData.fundOpeningBalance)}`);
+        const newOpening = Number(document.getElementById('fund-opening-input').value) || 0;
+        if (SHEET_API_URL && sheetConnected) {
+          postToGoogleSheets({ action: 'set_opening_balance', amount: newOpening, pin: currentTreasurerPin }).then(res => {
+            if (res && res.ok) {
+              appData.fundOpeningBalance = newOpening;
+              saveLocal();
+              renderAll();
+              showToast(`Đã lưu tồn quỹ kỳ trước lên Google Sheets: ${formatVND(newOpening)}`);
+            } else {
+              showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+            }
+          });
+        } else {
+          appData.fundOpeningBalance = newOpening;
+          saveLocal();
+          renderAll();
+          showToast(`Đã lưu cục bộ tồn quỹ kỳ trước: ${formatVND(newOpening)}`);
+        }
       });
     }
 
