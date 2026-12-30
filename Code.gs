@@ -67,6 +67,11 @@ function checkPin(role, inputPin) {
   return pin !== '' && pin === String(ADMIN_PIN).trim();
 }
 
+// Ngày hôm nay theo giờ Việt Nam
+function todayVN() {
+  return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+}
+
 function updateRunnerPaidInSheet(monthKey, runnerId, addAmount, paidDate) {
   const shMem = getOrCreateSheet('ThanhVien', ['Month', 'RunnerId', 'Name', 'Participating', 'Target', 'Done', 'Paid', 'PaidAt']);
   const mVals = shMem.getDataRange().getDisplayValues();
@@ -82,9 +87,10 @@ function updateRunnerPaidInSheet(monthKey, runnerId, addAmount, paidDate) {
   for (let j = 1; j < mVals.length; j++) {
     if (String(mVals[j][monthCol]).trim() === String(monthKey).trim() && String(mVals[j][idCol]).trim() === String(runnerId).trim()) {
       const oldPaid = Number(String(mVals[j][paidCol - 1] || '0').replace(/,/g, '')) || 0;
-      const newPaid = Math.round(oldPaid + (Number(addAmount) || 0));
+      const newPaid = Math.max(0, Math.round(oldPaid + (Number(addAmount) || 0)));
       shMem.getRange(j + 1, paidCol).setValue(newPaid);
-      if (paidDate) shMem.getRange(j + 1, paidAtCol).setValue("'" + String(paidDate));
+      if (newPaid === 0) shMem.getRange(j + 1, paidAtCol).setValue('');
+      else if (paidDate) shMem.getRange(j + 1, paidAtCol).setValue("'" + String(paidDate));
       return true;
     }
   }
@@ -177,6 +183,51 @@ function doPost(e) {
       return jsonOut({ ok: true, id: id, status: decision });
     }
 
+    // Sửa / thêm thành viên từ web: chỉ ghi các ô có trong body.changes
+    if (action === 'save_member') {
+      const ch = body.changes || {};
+      const keys = Object.keys(ch);
+      const isMoney = k => k === 'paid' || k === 'paidAt';
+      if (keys.some(isMoney) && !checkPin('treasurer', body.treasurerPin)) return jsonOut({ ok: false, error: 'Mã PIN Thủ quỹ không đúng!' });
+      if ((body.isNew || !keys.every(isMoney)) && !checkPin('admin', body.adminPin)) return jsonOut({ ok: false, error: 'Mã PIN Admin không đúng!' });
+
+      const sh = getOrCreateSheet('ThanhVien', ['Month', 'RunnerId', 'Name', 'Participating', 'Target', 'Done', 'Paid', 'PaidAt']);
+      const vals = sh.getDataRange().getDisplayValues();
+      const headers = vals[0].map(h => String(h || '').trim().toLowerCase());
+      if (headers.indexOf('paidat') === -1) {
+        sh.getRange(1, headers.length + 1).setValue('PaidAt');
+        headers.push('paidat');
+      }
+      const month = String(body.month || '').trim();
+      const runnerId = String(body.runnerId || '').trim();
+      const monthCol = headers.indexOf('month');
+      const idCol = headers.indexOf('runnerid');
+      const monthRows = vals.filter((v, i) => i > 0 && String(v[monthCol]).trim() === month);
+      if (monthRows.length === 0) return jsonOut({ ok: false, error: 'Tháng ' + month + ' chưa có trong tab ThanhVien.' });
+
+      const toCell = (k, v) => k === 'participating' ? Boolean(v)
+        : (k === 'name') ? String(v || '')
+        : (k === 'paidat') ? (v ? "'" + String(v) : '')
+        : (Number(v) || 0);
+      const lower = {};
+      keys.forEach(k => { lower[k.toLowerCase()] = ch[k]; });
+
+      if (body.isNew) {
+        sh.appendRow(headers.map(h => h === 'month' ? "'" + month : h === 'runnerid' ? runnerId
+          : ['name', 'participating', 'target', 'done', 'paid', 'paidat'].indexOf(h) >= 0 ? toCell(h, lower[h]) : ''));
+        return jsonOut({ ok: true, id: runnerId });
+      }
+      for (let i = 1; i < vals.length; i++) {
+        if (String(vals[i][monthCol]).trim() === month && String(vals[i][idCol]).trim() === runnerId) {
+          ['name', 'participating', 'target', 'done', 'paid', 'paidat'].forEach(h => {
+            if (h in lower && headers.indexOf(h) >= 0) sh.getRange(i + 1, headers.indexOf(h) + 1).setValue(toCell(h, lower[h]));
+          });
+          return jsonOut({ ok: true, id: runnerId });
+        }
+      }
+      return jsonOut({ ok: false, error: 'Không tìm thấy thành viên trong tab ThanhVien.' });
+    }
+
     if (action === 'add_challenge') {
       const sh = getOrCreateSheet('ThuThach', ['Id', 'Month', 'RunnerId', 'RunnerName', 'Title', 'TargetKm', 'TrackMode', 'DoneKm', 'Deadline', 'Note', 'CreatedAt']);
       const id = String(body.id || ('ch_' + Date.now()));
@@ -191,6 +242,11 @@ function doPost(e) {
     if (action === 'submit_payment') {
       const sh = getOrCreateSheet('XacNhanNopTien', ['Id', 'Month', 'MonthLabel', 'RunnerId', 'RunnerName', 'Amount', 'Date', 'Status', 'CreatedAt', 'ReviewedAt']);
       const id = String(body.id || ('pay_' + Date.now()));
+      const waiting = sheetToObjects('XacNhanNopTien').some(r =>
+        String(r.Month).trim() === String(body.month || '').trim() &&
+        String(r.RunnerId).trim() === String(body.runnerId || '').trim() &&
+        String(r.Status).trim().toLowerCase() === 'pending');
+      if (waiting) return jsonOut({ ok: false, error: 'Đã có xác nhận của thành viên này đang chờ Thủ quỹ duyệt.' });
       sh.appendRow([
         id, "'" + String(body.month || ''), String(body.monthLabel || ''), String(body.runnerId || ''),
         String(body.runnerName || ''), Number(body.amount) || 0, "'" + String(body.date || ''),
@@ -214,7 +270,7 @@ function doPost(e) {
           pRunnerId = String(vals[i][3] || '').trim();
           pRunnerName = String(vals[i][4] || '').trim();
           pAmount = Number(String(vals[i][5] || '0').replace(/,/g, '')) || 0;
-          pDate = String(vals[i][6] || '').trim() || new Date().toISOString().slice(0, 10);
+          pDate = String(vals[i][6] || '').trim() || todayVN();
           prevStatus = String(vals[i][7] || '').trim().toLowerCase();
           break;
         }
@@ -222,11 +278,16 @@ function doPost(e) {
       if (foundRow === -1) return jsonOut({ ok: false, error: 'Không tìm thấy yêu cầu nộp tiền!' });
       if (prevStatus === decision) return jsonOut({ ok: true, message: 'Đã xử lý trước đó.' });
 
+      if (prevStatus !== 'pending') return jsonOut({ ok: false, error: 'Yêu cầu này đã được xử lý trước đó.' });
+
+      // Cộng tiền trước; nếu không thấy thành viên thì báo lỗi, không đánh dấu đã duyệt
+      if (decision === 'approved' && !updateRunnerPaidInSheet(pMonth, pRunnerId, pAmount, pDate)) {
+        return jsonOut({ ok: false, error: 'Không tìm thấy ' + pRunnerName + ' (' + pMonth + ') trong tab ThanhVien.' });
+      }
       shPay.getRange(foundRow, 8).setValue(decision);
       shPay.getRange(foundRow, 10).setValue(new Date().toISOString());
 
-      if (decision === 'approved' && prevStatus !== 'approved') {
-        updateRunnerPaidInSheet(pMonth, pRunnerId, pAmount, pDate);
+      if (decision === 'approved') {
         const shFund = getOrCreateSheet('QuyNhom', ['Id', 'Date', 'Type', 'Amount', 'Desc', 'Month', 'RunnerId', 'RunnerName', 'LinkedToRunner', 'CreatedAt']);
         shFund.appendRow([
           'ft_' + Date.now(), "'" + pDate, 'fine_income', pAmount,
@@ -243,19 +304,19 @@ function doPost(e) {
       const id = String(body.id || ('ft_' + Date.now()));
       const type = String(body.type || 'income');
       const amount = Number(body.amount) || 0;
-      const date = String(body.date || new Date().toISOString().slice(0, 10));
+      const date = String(body.date || todayVN());
       const month = String(body.month || '');
       const runnerId = String(body.runnerId || '');
       const runnerName = String(body.runnerName || '');
       const linked = Boolean(body.linkedToRunner);
+      if (type === 'fine_income' && linked && !updateRunnerPaidInSheet(month, runnerId, amount, date)) {
+        return jsonOut({ ok: false, error: 'Không tìm thấy ' + runnerName + ' (' + month + ') trong tab ThanhVien.' });
+      }
 
       shFund.appendRow([
         id, "'" + date, type, amount, String(body.desc || ''),
         "'" + month, runnerId, runnerName, linked, String(body.createdAt || new Date().toISOString())
       ]);
-      if (type === 'fine_income' && linked && month && runnerId) {
-        updateRunnerPaidInSheet(month, runnerId, amount, date);
-      }
       return jsonOut({ ok: true, id: id });
     }
 
@@ -266,6 +327,11 @@ function doPost(e) {
       const vals = shFund.getDataRange().getDisplayValues();
       for (let i = 1; i < vals.length; i++) {
         if (String(vals[i][0]).trim() === id) {
+          // Xóa khoản nộp phạt thì trừ lại cột Paid của thành viên
+          if (String(vals[i][2]).trim() === 'fine_income' && String(vals[i][8]).trim().toUpperCase() === 'TRUE') {
+            const amt = Number(String(vals[i][3] || '0').replace(/,/g, '')) || 0;
+            updateRunnerPaidInSheet(String(vals[i][5]).trim(), String(vals[i][6]).trim(), -amt, '');
+          }
           shFund.deleteRow(i + 1);
           return jsonOut({ ok: true, deleted: id });
         }

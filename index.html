@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BIDV Run QT" />
-  <link rel="icon" type="image/png" href="./logo-bidv-qt.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./logo-bidv-qt.png" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -26,6 +27,7 @@
               50: '#eaf9f7',
               100: '#cef2ed',
               200: '#9fe4dc',
+              300: '#5fcfc4',
               500: '#009b8e',
               600: '#007d73',
               700: '#006159',
@@ -33,6 +35,8 @@
               900: '#003531',
             },
             gold: {
+              100: '#fff7d6',
+              200: '#ffeeb0',
               300: '#ffe066',
               400: '#ffc800',
               500: '#f5a800',
@@ -78,6 +82,7 @@
       background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
       border-color: #fdba74;
     }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #eef4f3; border-radius: 999px; }
@@ -105,7 +110,7 @@
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed left-3 right-3 bottom-24 sm:left-auto sm:right-5 md:bottom-5 sm:max-w-sm z-[100] flex flex-col items-end gap-2 pointer-events-none"></div>
 
   <!-- Top Header / Sleek Compact Sporty Hero -->
   <header class="hero-gradient text-white shadow-lg relative overflow-hidden">
@@ -120,10 +125,10 @@
 
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3.5 pb-3.5 sm:pt-5 sm:pb-5 relative z-10 space-y-3">
       <!-- Row 1: Brand Logo + Clean Year-Round Title + Quick Actions -->
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center justify-between gap-3 md:flex-wrap lg:flex-nowrap">
         <div class="flex items-center gap-3 min-w-0">
           <div class="shrink-0 rounded-xl overflow-hidden shadow-md ring-2 ring-gold-400/60 bg-[#004b45]">
-            <img src="./logo-bidv-qt.png" alt="Logo BIDV Run Quảng Trị" class="h-11 w-11 sm:h-14 sm:w-14 object-cover" />
+            <img src="./icon-192.png" alt="Logo BIDV Run Quảng Trị" class="h-11 w-11 sm:h-14 sm:w-14 object-cover" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -135,7 +140,7 @@
                 <span id="source-text">Sheet trực tiếp</span>
               </span>
             </div>
-            <h1 id="header-title" class="text-base sm:text-2xl font-black tracking-tight uppercase leading-tight truncate mt-0.5">
+            <h1 id="header-title" class="text-base sm:text-2xl font-black tracking-tight uppercase leading-tight sm:truncate mt-0.5">
               Tổng hợp thử thách chạy bộ
             </h1>
             <p id="header-subtitle" class="text-emerald-100/90 text-[11px] sm:text-xs font-medium truncate">
@@ -278,8 +283,8 @@
           <i data-lucide="clock" class="w-5 h-5"></i>
         </div>
         <div>
-          <p class="text-sm font-bold text-amber-950">Có <span id="pending-alert-count">0</span> hoạt động chạy đang chờ Admin kiểm tra &amp; duyệt</p>
-          <p class="text-xs text-amber-800/90">Số km chỉ được cộng vào bảng xếp hạng chính thức sau khi Admin bấm duyệt hợp lệ.</p>
+          <p class="text-sm font-bold text-amber-950">Có <span id="pending-alert-count">0</span> mục đang chờ duyệt<span id="pending-alert-detail"></span></p>
+          <p class="text-xs text-amber-800/90">Số km cần Admin duyệt, tiền nộp phạt cần Thủ quỹ duyệt mới được cộng chính thức.</p>
         </div>
       </div>
       <button type="button" id="btn-pending-alert-open" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold uppercase tracking-wide shadow-sm transition">
@@ -298,7 +303,7 @@
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-total-target">0</span> km</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-bidv-50 text-bidv-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-bidv-50 text-bidv-600 items-center justify-center shrink-0">
             <i data-lucide="route" class="w-5 h-5"></i>
           </div>
         </div>
@@ -322,13 +327,13 @@
               <span class="text-sm font-semibold text-slate-400 tabular-nums">/ <span id="kpi-active-count">0</span> tham gia</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 items-center justify-center shrink-0">
             <i data-lucide="trophy" class="w-5 h-5"></i>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span>Quân số: <strong id="kpi-total-members" class="text-slate-800">0/20</strong> thành viên</span>
-          <span id="kpi-absent-count" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">0 nghỉ</span>
+          <span id="kpi-absent-count" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">0 nghỉ</span>
         </div>
       </div>
 
@@ -337,16 +342,16 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tổng tiền phạt</p>
             <div class="mt-1.5">
-              <span id="kpi-total-fine" class="text-lg sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-fine" class="whitespace-nowrap text-base min-[400px]:text-lg sm:text-3xl font-black text-rose-600 tabular-nums">0 đ</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 items-center justify-center shrink-0">
             <i data-lucide="wallet" class="w-5 h-5"></i>
           </div>
         </div>
         <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
           <span id="kpi-fined-people">0 người phát sinh phạt</span>
-          <span id="kpi-fine-rule-tag" class="text-rose-600 font-bold">Theo luật tháng</span>
+          <span id="kpi-fine-rule-tag" class="shrink-0 whitespace-nowrap text-rose-600 font-bold">Theo luật tháng</span>
         </div>
       </div>
 
@@ -355,10 +360,10 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Còn lại chưa nộp</p>
             <div class="mt-1.5">
-              <span id="kpi-total-remain" class="text-lg sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
+              <span id="kpi-total-remain" class="whitespace-nowrap text-base min-[400px]:text-lg sm:text-3xl font-black text-amber-600 tabular-nums">0 đ</span>
             </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 items-center justify-center shrink-0">
             <i data-lucide="qr-code" class="w-5 h-5"></i>
           </div>
         </div>
@@ -415,7 +420,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <div class="relative flex-1 sm:flex-none">
+            <div class="relative basis-full sm:basis-auto">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="search-input" type="text" name="q_runner_lookup" readonly autocomplete="new-password" data-lpignore="true" data-form-type="other" spellcheck="false" placeholder="Tìm tên runner..." class="w-full sm:w-52 pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-bidv-500/30 focus:border-bidv-500 cursor-text" />
               <button type="button" id="btn-clear-search" title="Xóa tìm kiếm" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black flex items-center justify-center">✕</button>
@@ -457,7 +462,7 @@
         <div id="edit-mode-banner" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
           <div class="flex items-center gap-2">
             <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
-            <span><strong>Đang bật chế độ Admin sửa trực tiếp.</strong> Thay đổi tự lưu tạm trên trình duyệt. Khi chốt số liệu, bấm <strong>JSON → Tải data.json</strong> để cập nhật lên GitHub Pages.</span>
+            <span><strong>Đang bật chế độ Admin sửa trực tiếp.</strong> Mục tiêu, KM và tiền đã nộp được ghi thẳng lên Google Sheets sau khi nhập PIN.</span>
           </div>
           <button type="button" id="btn-export-quick" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Xuất data.json</button>
         </div>
@@ -469,7 +474,7 @@
 
       <!-- Desktop Responsive Table (shown on tablet & desktop) -->
       <div class="hidden md:block overflow-x-auto custom-scrollbar">
-        <table class="w-full text-left border-collapse min-w-[820px]">
+        <table class="w-full text-left border-collapse min-w-[1080px]">
           <thead>
             <tr class="bg-bidv-800 text-white text-[11px] font-extrabold uppercase tracking-wider">
               <th class="py-3.5 px-3 text-center w-12">TT</th>
@@ -916,7 +921,7 @@
       <div id="review-list-container" class="p-6 space-y-3 overflow-y-auto flex-1"></div>
 
       <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Mẹo: Khi dùng trên GitHub Pages, sau khi duyệt hãy bấm <strong>JSON → Tải data.json</strong> để cập nhật bản chung.</span>
+        <span>Kết quả duyệt được ghi thẳng lên Google Sheets, cả nhóm bấm Làm mới là thấy.</span>
         <button type="button" class="close-modal px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold" data-target="modal-review">Đóng</button>
       </div>
     </div>
@@ -1024,11 +1029,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="runner-done-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">KM đã hoàn thành</label>
-            <input id="runner-done-input" type="number" min="0" step="0.1" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+            <input id="runner-done-input" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
           </div>
           <div>
             <label for="runner-paid-input" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đã nộp phạt (VNĐ)</label>
-            <input id="runner-paid-input" type="number" min="0" step="10000" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+            <input id="runner-paid-input" type="number" min="0" step="1000" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
           </div>
         </div>
         <div>
@@ -1048,7 +1053,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-bidv-50">
         <div>
-          <h3 class="font-bold text-lg text-bidv-900">Quy định, Mức phạt &amp; PIN Admin</h3>
+          <h3 class="font-bold text-lg text-bidv-900">Quy định &amp; Mức phạt</h3>
           <p class="text-xs text-slate-500">Mỗi tháng có thể cấu hình mức phạt riêng biệt</p>
         </div>
         <button type="button" class="close-modal p-1.5 rounded-xl hover:bg-bidv-100 text-slate-600" data-target="modal-rules">
@@ -1107,16 +1112,7 @@
             </label>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đổi PIN Admin (để trống nếu giữ nguyên)</label>
-            <input id="rule-admin-pin" type="password" placeholder="Nhập PIN mới" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đổi PIN Thủ quỹ (để trống nếu giữ nguyên)</label>
-            <input id="rule-treasurer-pin" type="password" placeholder="Nhập PIN mới" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono" />
-          </div>
-        </div>
+        <p class="pt-3 border-t border-slate-100 text-xs text-slate-500">Đổi PIN Admin / Thủ quỹ: sửa <strong>ADMIN_PIN</strong> và <strong>TREASURER_PIN</strong> ở đầu file Code.gs trong Google Sheet, rồi Deploy lại.</p>
         <div class="flex items-center justify-end gap-2 pt-3">
           <button type="button" class="close-modal px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold" data-target="modal-rules">Đóng</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold shadow-sm">Cập nhật luật</button>
@@ -1509,6 +1505,17 @@
   </div>
 
   <!-- MODAL: Confirm Delete -->
+  <div id="modal-pin" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+    <form id="form-pin" class="bg-white rounded-3xl max-w-xs w-full shadow-2xl p-6 space-y-4">
+      <h3 id="pin-prompt-title" class="font-bold text-lg text-slate-800">Nhập mã PIN</h3>
+      <input id="pin-prompt-input" type="password" required autocomplete="off" aria-labelledby="pin-prompt-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-bidv-500/30" />
+      <div class="flex justify-end gap-2">
+        <button type="button" id="pin-prompt-cancel" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+        <button type="submit" id="pin-prompt-submit" class="px-5 py-2.5 rounded-xl bg-bidv-600 hover:bg-bidv-700 text-white text-sm font-bold">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 space-y-4 text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
@@ -1561,8 +1568,6 @@
     const DEFAULT_DATA = {
       groupName: 'BIDV Run Challenge',
       groupSizeTarget: 20,
-      adminPin: '240627',
-      treasurerPin: '525252',
       fundOpeningBalance: 0,
       paymentRequests: [],
       fundTransactions: [],
@@ -1696,6 +1701,14 @@
     let progressChart = null;
     let statusChart = null;
 
+    // Ngày theo giờ Việt Nam (toISOString() trả giờ UTC nên trước 7h sáng bị lùi 1 ngày)
+    function todayVN() { return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); }
+    // Đọc số từ Sheet: "500,000" -> 500000, "12,5" -> 12.5
+    function toNum(val) {
+      let str = String(val ?? '').trim();
+      if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(str)) str = str.replace(/,/g, '');
+      return Number(str.replace(',', '.')) || 0;
+    }
     function cloneObj(obj) { return JSON.parse(JSON.stringify(obj)); }
     function formatVND(num) { return Math.round(Number(num) || 0).toLocaleString('vi-VN') + ' đ'; }
     function formatNumber(num, maxFrac = 1) {
@@ -1959,9 +1972,9 @@
             id: String(row.RunnerId || row.Id || ('r_' + Math.random().toString(36).slice(2, 7))),
             name: String(row.Name || '').trim(),
             participating: parseBool(row.Participating),
-            target: Number(row.Target) || 0,
-            done: Number(row.Done) || 0,
-            paid: Number(row.Paid) || 0,
+            target: toNum(row.Target),
+            done: toNum(row.Done),
+            paid: toNum(row.Paid),
             paidAt: row.PaidAt ? normalizeDateStr(row.PaidAt) : ''
           });
         });
@@ -1984,7 +1997,7 @@
           runnerId: String(row.RunnerId || ''),
           runnerName: String(row.RunnerName || ''),
           date: normalizeDateStr(row.Date),
-          km: Number(row.Km) || 0,
+          km: toNum(row.Km),
           pace: String(row.Pace || ''),
           proof: String(row.Proof || ''),
           outdoorMap: parseBool(row.OutdoorMap),
@@ -2003,9 +2016,9 @@
           runnerId: String(row.RunnerId || ''),
           runnerName: String(row.RunnerName || ''),
           title: String(row.Title || ''),
-          targetKm: Number(row.TargetKm) || 50,
+          targetKm: toNum(row.TargetKm) || 50,
           trackMode: String(row.TrackMode || 'sync'),
-          doneKm: Number(row.DoneKm) || 0,
+          doneKm: toNum(row.DoneKm),
           deadline: normalizeDateStr(row.Deadline),
           note: String(row.Note || ''),
           createdAt: row.CreatedAt ? String(row.CreatedAt) : ''
@@ -2020,7 +2033,7 @@
           monthLabel: String(row.MonthLabel || ''),
           runnerId: String(row.RunnerId || ''),
           runnerName: String(row.RunnerName || ''),
-          amount: Number(String(row.Amount || '0').replace(/,/g, '')) || 0,
+          amount: toNum(row.Amount),
           date: normalizeDateStr(row.Date),
           status: String(row.Status || 'pending').trim().toLowerCase(),
           createdAt: row.CreatedAt ? String(row.CreatedAt) : '',
@@ -2033,7 +2046,7 @@
           id: String(row.Id || ''),
           date: normalizeDateStr(row.Date),
           type: String(row.Type || 'income').trim(),
-          amount: Number(String(row.Amount || '0').replace(/,/g, '')) || 0,
+          amount: toNum(row.Amount),
           desc: String(row.Desc || ''),
           month: normalizeMonthStr(row.Month),
           runnerId: String(row.RunnerId || ''),
@@ -2093,9 +2106,12 @@
           body: JSON.stringify(payload)
         });
         const data = await resp.json();
+        if (data && !data.ok && /^Action không hợp lệ/.test(String(data.error || ''))) {
+          return { ok: false, error: 'Code.gs trên Google Sheet là bản cũ, cần dán bản mới và Deploy lại (New version)' };
+        }
         return data;
       } catch (err) {
-        return { ok: false, error: String(err) };
+        return { ok: false, error: 'Không kết nối được Google Sheets' };
       }
     }
 
@@ -2107,8 +2123,6 @@
           const parsed = JSON.parse(saved);
           if (parsed && parsed.months && Object.keys(parsed.months).length > 0) {
             appData = parsed;
-            appData.adminPin = DEFAULT_DATA.adminPin;
-            appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             loadedFromLocal = true;
@@ -2124,8 +2138,6 @@
             const remoteData = await resp.json();
             if (remoteData && remoteData.months && Object.keys(remoteData.months).length > 0) {
               appData = remoteData;
-              appData.adminPin = DEFAULT_DATA.adminPin;
-              appData.treasurerPin = DEFAULT_DATA.treasurerPin;
             if (!Array.isArray(appData.paymentRequests)) appData.paymentRequests = [];
             if (typeof appData.fundOpeningBalance !== 'number') appData.fundOpeningBalance = 0;
             }
@@ -2195,6 +2207,7 @@
         mBadge.classList.toggle('hidden', pendingCount === 0);
       }
       document.getElementById('pending-alert-count').textContent = pendingCount;
+      document.getElementById('pending-alert-detail').textContent = ` (${pendingRunsCount} bài chạy, ${pendingPayCount} khoản nộp tiền)`;
       alertBar.classList.toggle('hidden', pendingCount === 0);
     }
 
@@ -2212,7 +2225,7 @@
       const finedPeople = computed.filter(r => r.fine > 0).length;
       const paidPct = totalFine > 0 ? Math.min(100, (totalPaid / totalFine) * 100) : 100;
 
-      document.getElementById('kpi-total-done').textContent = formatNumber(totalDone, 1);
+      document.getElementById('kpi-total-done').textContent = formatNumber(totalDone, 2);
       document.getElementById('kpi-total-target').textContent = formatNumber(totalTarget, 0);
       document.getElementById('kpi-group-pct').textContent = formatPct(groupPct);
       document.getElementById('kpi-group-bar').style.width = `${Math.min(100, groupPct)}%`;
@@ -2235,7 +2248,7 @@
 
       const totalGroupStars = computed.reduce((s, r) => s + (r.totalStars || 0), 0);
       const starsPill = document.getElementById('total-stars-pill');
-      if (starsPill) starsPill.textContent = totalGroupStars;
+      if (starsPill) starsPill.textContent = `${totalGroupStars} ⭐`;
       document.getElementById('member-count-pill').textContent = `${computed.length}/${sizeGoal}`;
       const missing = Math.max(0, sizeGoal - computed.length);
       document.getElementById('slot-hint-text').textContent = missing > 0
@@ -2282,7 +2295,7 @@
                 <i data-lucide="${s.icon}" class="w-2.5 h-2.5"></i> ${s.rankLabel}
               </span>
               <p class="text-sm sm:text-base font-black text-slate-900 truncate mt-1">${escapeHtml(r.name)}</p>
-              <p class="text-[11px] font-semibold text-slate-600">${formatNumber(r.done, 1)} / ${formatNumber(r.target, 0)} km${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
+              <p class="text-[11px] font-semibold text-slate-600">${formatNumber(r.done, 2)} / ${formatNumber(r.target, 0)} km${(r.totalStars || 0) > 0 ? ` · <span class="text-amber-700 font-black">${r.totalStars}⭐</span>` : ''}</p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-xl font-black text-bidv-800 tabular-nums leading-none">${formatPct(r.pct)}</p>
@@ -2423,11 +2436,11 @@
             : (r.participating ? `<span class="tabular-nums font-semibold text-slate-700">${formatNumber(r.target, 0)}</span>` : `<span class="text-xs italic text-slate-400">ko tham gia</span>`);
 
           const doneCell = editMode
-            ? `<input data-action="change-done" data-id="${escapeHtml(r.id)}" type="number" min="0" step="0.1" value="${r.done}" ${!r.participating ? 'disabled' : ''} class="w-24 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums disabled:bg-slate-100" />`
-            : (r.participating ? `<span class="tabular-nums font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-800'}">${formatNumber(r.done, 1)}</span>` : `<span class="text-slate-300">—</span>`);
+            ? `<input data-action="change-done" data-id="${escapeHtml(r.id)}" type="number" min="0" step="0.01" value="${r.done}" ${!r.participating ? 'disabled' : ''} class="w-24 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums disabled:bg-slate-100" />`
+            : (r.participating ? `<span class="tabular-nums font-black ${r.category === 'done' ? 'text-bidv-700' : 'text-slate-800'}">${formatNumber(r.done, 2)}</span>` : `<span class="text-slate-300">—</span>`);
 
           const paidCell = editMode
-            ? `<input data-action="change-paid" data-id="${escapeHtml(r.id)}" type="number" min="0" step="10000" value="${r.paid}" class="w-28 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums" />`
+            ? `<input data-action="change-paid" data-id="${escapeHtml(r.id)}" type="number" min="0" step="1000" value="${r.paid}" class="w-28 px-2 py-1 text-xs rounded-lg border border-slate-300 text-right tabular-nums" />`
             : `<span class="tabular-nums text-emerald-700 font-semibold">${r.paid > 0 ? formatVND(r.paid) : (r.fine > 0 ? '0 đ' : '—')}</span>`;
 
           const pctCell = !r.participating
@@ -2458,7 +2471,7 @@
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold ${badgeClass} tabular-nums">${rankBadge}</span>
               </td>
               <td class="py-3 px-4 font-bold text-slate-800">
-                <div class="flex items-center gap-1.5 flex-wrap">${trophyIcon}<span>${escapeHtml(r.name)}</span>${pendingChip}</div>
+                <div class="flex items-center gap-1.5 whitespace-nowrap">${trophyIcon}<span>${escapeHtml(r.name)}</span>${pendingChip}</div>
               </td>
               <td class="py-3 px-3 text-right">${targetCell}</td>
               <td class="py-3 px-3 text-right">${doneCell}</td>
@@ -2506,7 +2519,7 @@
           <td class="py-3.5 px-3 text-center"></td>
           <td class="py-3.5 px-4 uppercase tracking-wide text-xs font-black text-bidv-900">Cộng cả nhóm (${computed.length})</td>
           <td class="py-3.5 px-3 text-right tabular-nums">${formatNumber(totalTarget, 0)}</td>
-          <td class="py-3.5 px-3 text-right tabular-nums text-bidv-800">${formatNumber(totalDone, 1)}</td>
+          <td class="py-3.5 px-3 text-right tabular-nums text-bidv-800">${formatNumber(totalDone, 2)}</td>
           <td class="py-3.5 px-4 tabular-nums text-bidv-800">${formatPct(totalPct)}</td>
           <td class="py-3.5 px-3 text-center tabular-nums text-amber-700 font-black">${computed.reduce((s, r) => s + (r.totalStars || 0), 0)} ⭐</td>
           <td class="py-3.5 px-3 text-right tabular-nums text-slate-900">${formatVND(totalFine)}</td>
@@ -2548,7 +2561,7 @@
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${r.participating
-                      ? `<span class="text-[11px] tabular-nums font-semibold text-slate-600"><strong class="text-slate-900">${formatNumber(r.done, 1)}</strong>/${formatNumber(r.target, 0)}</span>`
+                      ? `<span class="text-[11px] tabular-nums font-semibold text-slate-600"><strong class="text-slate-900">${formatNumber(r.done, 2)}</strong>/${formatNumber(r.target, 0)}</span>`
                       : `<span class="text-[10px] italic text-slate-400">ko TG</span>`}
                     <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums min-w-[44px] text-center ${pctPillCls}">${r.participating ? formatPct(r.pct) : '—'}</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-bidv-600' : ''}"></i>
@@ -2560,7 +2573,7 @@
                     ${r.participating ? `
                       <div>
                         <div class="flex items-baseline justify-between text-[11px] mb-1">
-                          <span class="text-slate-500 font-semibold">Đã chạy <strong class="text-slate-800 tabular-nums">${formatNumber(r.done, 1)}</strong> / ${formatNumber(r.target, 0)} km</span>
+                          <span class="text-slate-500 font-semibold">Đã chạy <strong class="text-slate-800 tabular-nums">${formatNumber(r.done, 2)}</strong> / ${formatNumber(r.target, 0)} km</span>
                           <span class="font-black tabular-nums ${r.category === 'done' ? 'text-bidv-700' : r.category === 'mid' ? 'text-amber-700' : 'text-rose-600'}">${formatPct(r.pct)}</span>
                         </div>
                         <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
@@ -2608,7 +2621,7 @@
         mSummary.innerHTML = `
           <div class="flex items-center justify-between font-black text-bidv-900 mb-1">
             <span>Cộng nhóm (${computed.length})</span>
-            <span class="tabular-nums">${formatNumber(totalDone, 1)} / ${formatNumber(totalTarget, 0)} km · ${totalStarsGroup}⭐</span>
+            <span class="tabular-nums">${formatNumber(totalDone, 2)} / ${formatNumber(totalTarget, 0)} km · ${totalStarsGroup}⭐</span>
           </div>
           <div class="flex items-center justify-between text-[11px] font-bold">
             <span class="text-slate-600">Phạt: <strong class="text-slate-900 tabular-nums">${formatVND(totalFine)}</strong></span>
@@ -2737,7 +2750,7 @@
         grid.innerHTML = `
           <div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-bidv-300/80 bg-bidv-50/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3.5 text-center sm:text-left">
-              <div class="w-11 h-11 rounded-2xl bg-bidv-100 text-bidv-700 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+              <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-bidv-100 text-bidv-700 items-center justify-center shrink-0 mx-auto sm:mx-0">
                 <i data-lucide="target" class="w-5 h-5"></i>
               </div>
               <div>
@@ -2970,11 +2983,11 @@
       if (recentEl) {
         const recent = [...appData.fundTransactions].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 2);
         recentEl.innerHTML = recent.length === 0
-          ? `<p class="text-[11px] text-slate-400 italic text-center">Chưa có khoản thu/chi ngoài tiền phạt. Bấm "+ Thu / Chi" để ghi nhận.</p>`
+          ? `<p class="text-[11px] text-slate-400 italic text-center">Chưa có khoản thu/chi nào. Bấm "+ Thu / Chi" để ghi nhận.</p>`
           : recent.map(t => `
               <div class="flex items-center justify-between gap-2">
-                <span class="truncate text-slate-600">${t.type === 'income' ? '➕' : '➖'} ${escapeHtml(t.desc)}</span>
-                <strong class="shrink-0 tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+                <span class="truncate text-slate-600">${t.type !== 'expense' ? '➕' : '➖'} ${escapeHtml(t.desc)}</span>
+                <strong class="shrink-0 tabular-nums ${t.type !== 'expense' ? 'text-sky-700' : 'text-rose-600'}">${t.type !== 'expense' ? '+' : '-'}${formatVND(t.amount)}</strong>
               </div>`).join('');
       }
 
@@ -3189,10 +3202,10 @@
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
           <div class="min-w-0">
             <p class="font-bold text-slate-800 truncate">${escapeHtml(t.desc)}</p>
-            <p class="text-[10px] text-slate-400">${escapeHtml(t.date || '')} · ${t.type === 'income' ? 'Thu khác' : 'Chi quỹ'}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(t.date || '')} · ${t.type === 'fine_income' ? 'Nộp phạt' : t.type === 'income' ? 'Thu khác' : 'Chi quỹ'}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <strong class="tabular-nums ${t.type === 'income' ? 'text-sky-700' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatVND(t.amount)}</strong>
+            <strong class="tabular-nums ${t.type !== 'expense' ? 'text-sky-700' : 'text-rose-600'}">${t.type !== 'expense' ? '+' : '-'}${formatVND(t.amount)}</strong>
             <button type="button" data-fund-del="${escapeHtml(t.id)}" class="p-1 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
@@ -3232,7 +3245,7 @@
       const sel = document.getElementById('sub-runner-select');
       const participants = month.runners.filter(r => r.participating !== false);
       sel.innerHTML = participants.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (mục tiêu ${r.target} km)</option>`).join('');
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayVN();
       document.getElementById('sub-date').value = today;
       document.getElementById('sub-km').value = '';
       document.getElementById('sub-pace').value = '';
@@ -3369,6 +3382,60 @@
       document.getElementById('runner-done-input').disabled = !participating;
     }
 
+    // Hỏi mã PIN ngay tại chỗ khi thao tác cần quyền Admin / Thủ quỹ
+    let pinPromptDone = null;
+    function ensureRole(role) {
+      if (role === 'treasurer' ? isTreasurerUnlocked : isAdminUnlocked) return Promise.resolve(true);
+      document.getElementById('pin-prompt-title').textContent = role === 'treasurer' ? 'Nhập mã PIN Thủ quỹ' : 'Nhập mã PIN Admin';
+      const inp = document.getElementById('pin-prompt-input');
+      inp.value = '';
+      openModal('modal-pin');
+      inp.focus();
+      return new Promise(resolve => {
+        pinPromptDone = async (pin) => {
+          if (pin === null) { pinPromptDone = null; closeModal('modal-pin'); resolve(false); return; }
+          const btn = document.getElementById('pin-prompt-submit');
+          btn.disabled = true;
+          const check = await verifyRolePin(role, pin);
+          btn.disabled = false;
+          if (!check.ok) { showToast(check.error, 'error'); return; }
+          if (role === 'treasurer') { isTreasurerUnlocked = true; currentTreasurerPin = pin; syncFundLockUI(); }
+          else { isAdminUnlocked = true; currentAdminPin = pin; }
+          pinPromptDone = null;
+          closeModal('modal-pin');
+          resolve(true);
+        };
+      });
+    }
+    document.getElementById('form-pin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinPromptDone) pinPromptDone(document.getElementById('pin-prompt-input').value.trim());
+    });
+    document.getElementById('pin-prompt-cancel').addEventListener('click', () => { if (pinPromptDone) pinPromptDone(null); });
+
+    // Ghi thay đổi của 1 thành viên vào tab ThanhVien. Tiền nộp cần PIN Thủ quỹ, các ô khác cần PIN Admin.
+    async function saveMember(monthKey, runner, changes) {
+      const keys = Object.keys(changes);
+      if (keys.length === 0) return true;
+      const isMoney = k => k === 'paid' || k === 'paidAt';
+      const allowed = (!keys.some(isMoney) || await ensureRole('treasurer'))
+        && (keys.every(isMoney) || await ensureRole('admin'));
+      if (!allowed) { renderAll(); return false; }
+      showToast('Đang lưu lên Google Sheets...', 'info');
+      const res = await postToGoogleSheets({
+        action: 'save_member', month: monthKey, runnerId: runner.id, isNew: !!runner.isNew, changes,
+        adminPin: currentAdminPin, treasurerPin: currentTreasurerPin
+      });
+      if (!res || !res.ok) {
+        showToast(`Chưa lưu được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
+        renderAll();
+        return false;
+      }
+      showToast('Đã lưu thông tin thành viên lên Google Sheets!');
+      await syncFromGoogleSheets(false);
+      return true;
+    }
+
     // Event bindings
     document.getElementById('month-select').addEventListener('change', (e) => {
       appData.activeMonth = e.target.value;
@@ -3440,17 +3507,9 @@
 
     async function verifyRolePin(role, pin) {
       if (!pin) return { ok: false, error: 'Vui lòng nhập mã PIN!' };
-      if (SHEET_API_URL) {
-        const res = await postToGoogleSheets({ action: 'verify_pin', role, pin });
-        if (res && res.ok) return { ok: true, source: 'sheet' };
-        const errMsg = String(res?.error || '');
-        if (res && res.ok === false && /pin|sai|không đúng|unauthorized/i.test(errMsg)) {
-          return { ok: false, error: 'Mã PIN không đúng!' };
-        }
-      }
-      const fallback = role === 'treasurer' ? String(DEFAULT_DATA.treasurerPin) : String(DEFAULT_DATA.adminPin);
-      if (pin === fallback) return { ok: true, source: 'local' };
-      return { ok: false, error: 'Mã PIN không đúng!' };
+      const res = await postToGoogleSheets({ action: 'verify_pin', role, pin });
+      if (res && res.ok) return { ok: true, source: 'sheet' };
+      return { ok: false, error: res?.error || 'Không kết nối được Google Sheets' };
     }
 
     document.getElementById('btn-unlock-admin').addEventListener('click', async () => {
@@ -3637,6 +3696,7 @@
       if (!action || !id) return;
       const r = getCurrentMonth().runners.find(x => x.id === id);
       if (!r) return;
+      const changes = {};
       if (action === 'change-target') {
         if (!canEditChallengeTarget(appData.activeMonth)) {
           showToast('Đã khóa chỉnh sửa thử thách sau ngày 8 hàng tháng!', 'error');
@@ -3644,12 +3704,14 @@
           return;
         }
         const val = Number(e.target.value);
-        if (val === 0) { r.participating = false; r.target = 0; r.done = 0; }
-        else { r.participating = true; r.target = val; }
-      } else if (action === 'change-done') r.done = Math.max(0, Number(e.target.value) || 0);
-      else if (action === 'change-paid') { const np = Math.max(0, Number(e.target.value) || 0); if (np > 0 && !r.paidAt) r.paidAt = new Date().toISOString().slice(0, 10); r.paid = np; }
-      saveLocal();
-      renderAll();
+        if (val === 0) Object.assign(changes, { participating: false, target: 0, done: 0 });
+        else Object.assign(changes, { participating: true, target: val });
+      } else if (action === 'change-done') changes.done = Math.max(0, Number(e.target.value) || 0);
+      else if (action === 'change-paid') {
+        changes.paid = Math.max(0, Number(e.target.value) || 0);
+        changes.paidAt = changes.paid > 0 ? (r.paidAt || todayVN()) : '';
+      }
+      saveMember(appData.activeMonth, r, changes);
     });
 
     document.getElementById('btn-confirm-delete').addEventListener('click', () => {
@@ -3676,19 +3738,23 @@
       const done = participating ? Math.max(0, Number(document.getElementById('runner-done-input').value) || 0) : 0;
       const paid = Math.max(0, Number(document.getElementById('runner-paid-input').value) || 0);
       let paidAt = document.getElementById('runner-paid-date-input').value;
-      if (paid > 0 && !paidAt) paidAt = new Date().toISOString().slice(0, 10);
+      if (paid > 0 && !paidAt) paidAt = todayVN();
       if (!name) return;
-      if (id) {
-        const r = month.runners.find(x => x.id === id);
-        if (r) { r.name = name; r.participating = participating; r.target = target; r.done = done; r.paid = paid; r.paidAt = paidAt; }
-        showToast('Đã cập nhật thông tin runner!');
-      } else {
-        month.runners.push({ id: 'r_' + Date.now(), name, participating, target, done, paid, paidAt });
-        showToast('Đã thêm thành viên mới!');
-      }
-      saveLocal();
-      closeModal('modal-runner');
-      renderAll();
+      const old = id ? month.runners.find(x => x.id === id) : null;
+      if (id && !old) return;
+      const next = { name, participating, target, done, paid, paidAt };
+      const before = old
+        ? { name: old.name, participating: old.participating !== false, target: Number(old.target) || 0, done: Number(old.done) || 0, paid: Number(old.paid) || 0, paidAt: old.paidAt || '' }
+        : { paid: 0, paidAt: '' };
+      // Chỉ gửi ô thực sự thay đổi, để không ghi đè KM vừa được duyệt từ máy khác
+      const changes = {};
+      Object.keys(next).forEach(k => { if (next[k] !== before[k]) changes[k] = next[k]; });
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      saveMember(appData.activeMonth, old || { id: 'r_' + Date.now(), isNew: true }, changes).then(ok => {
+        btn.disabled = false;
+        if (ok) closeModal('modal-runner');
+      });
     });
 
     const openRulesModalFn = () => {
@@ -3701,7 +3767,6 @@
       document.getElementById('rule-fine-absent').value = month.fineRules?.notParticipating ?? 0;
       document.getElementById('rule-bank-acc').value = appData.bank?.accountNumber || '';
       document.getElementById('rule-bank-owner').value = appData.bank?.accountName || '';
-      document.getElementById('rule-admin-pin').value = '';
       openModal('modal-rules');
     };
     const btnEditFinesStrip = document.getElementById('btn-edit-fines-strip');
@@ -3718,7 +3783,6 @@
       document.getElementById('rule-fine-absent').value = month.fineRules?.notParticipating ?? 0;
       document.getElementById('rule-bank-acc').value = appData.bank?.accountNumber || '';
       document.getElementById('rule-bank-owner').value = appData.bank?.accountName || '';
-      document.getElementById('rule-admin-pin').value = '';
       openModal('modal-rules');
     });
 
@@ -3746,14 +3810,10 @@
       appData.bank = appData.bank || { bankId: '970418', bankName: 'BIDV' };
       appData.bank.accountNumber = document.getElementById('rule-bank-acc').value.trim();
       appData.bank.accountName = document.getElementById('rule-bank-owner').value.trim();
-      const newPin = document.getElementById('rule-admin-pin').value.trim();
-      if (newPin) appData.adminPin = newPin;
-      const newTPin = document.getElementById('rule-treasurer-pin').value.trim();
-      if (newTPin) appData.treasurerPin = newTPin;
       saveLocal();
       closeModal('modal-rules');
       renderAll();
-      showToast('Đã cập nhật quy định & PIN Admin!');
+      showToast('Đã cập nhật quy định trên máy này!');
     });
 
     document.getElementById('btn-add-month').addEventListener('click', () => {
@@ -3880,20 +3940,23 @@
         runnerId: raw.id,
         runnerName: raw.name,
         amount: computed.remain,
-        date: new Date().toISOString().slice(0, 10),
+        date: todayVN(),
         status: 'pending',
         createdAt: new Date().toISOString(),
         reviewedAt: null
       };
-      if (SHEET_API_URL && sheetConnected) {
+      if (SHEET_API_URL) {
+        const payBtn = document.getElementById('qr-mark-paid');
+        payBtn.disabled = true;
         showToast('Đang gửi xác nhận nộp tiền lên Google Sheets...', 'info');
         postToGoogleSheets({ action: 'submit_payment', ...newPayReq }).then(res => {
+          payBtn.disabled = false;
           if (res && res.ok) {
             closeModal('modal-qr');
             showToast(`Đã gửi xác nhận nộp ${formatVND(computed.remain)} của ${raw.name} lên Google Sheets! Chờ Thủ quỹ duyệt.`);
             syncFromGoogleSheets(false);
           } else {
-            showToast(`Chưa gửi được lên Google Sheets: ${res?.error || 'Hãy cập nhật Code.gs & Deploy bản mới!'}`, 'error');
+            showToast(`Chưa gửi được lên Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
           }
         });
       } else {
@@ -4058,7 +4121,11 @@
       btn.addEventListener('click', () => closeModal(btn.dataset.target));
     });
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(backdrop.id); });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target !== backdrop) return;
+        if (backdrop.id === 'modal-pin') { if (pinPromptDone) pinPromptDone(null); }
+        else closeModal(backdrop.id);
+      });
     });
 
 
@@ -4149,7 +4216,7 @@
       btnRulesToggle.addEventListener('click', () => {
         const strip = document.getElementById('rules-strip');
         const chev = document.getElementById('rules-toggle-chevron');
-        const isHidden = strip.classList.contains('hidden');
+        const isHidden = getComputedStyle(strip).display === 'none';
         if (isHidden) {
           strip.classList.remove('hidden');
           strip.classList.add('flex');
@@ -4218,9 +4285,10 @@
     const btnManageFund = document.getElementById('btn-manage-fund');
     if (btnManageFund) {
       btnManageFund.addEventListener('click', () => {
-        document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('fund-tx-date').value = todayVN();
         document.getElementById('fund-opening-input').value = Number(appData.fundOpeningBalance) || 0;
         populateFundSelectors();
+        syncFundTypeFields();
         syncFundLockUI();
         renderFundModalHistory();
         openModal('modal-fund');
@@ -4257,7 +4325,7 @@
         const newTx = {
           id: 'ft_' + Date.now(),
           type,
-          date: date || new Date().toISOString().slice(0, 10),
+          date: date || todayVN(),
           amount,
           desc,
           month: txMonth,
@@ -4267,12 +4335,16 @@
           createdAt: new Date().toISOString()
         };
 
-        if (SHEET_API_URL && sheetConnected) {
+        if (SHEET_API_URL) {
+          const txBtn = document.getElementById('btn-submit-fund-tx');
+          txBtn.disabled = true;
           showToast('Đang lưu khoản thu/chi lên Google Sheets...', 'info');
           postToGoogleSheets({ action: 'add_fund_tx', ...newTx, pin: currentTreasurerPin }).then(res => {
+            txBtn.disabled = !isTreasurerUnlocked;
             if (res && res.ok) {
               formFundTx.reset();
-              document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+              syncFundTypeFields();
+              document.getElementById('fund-tx-date').value = todayVN();
               showToast('Đã lưu thu/chi lên Google Sheets!');
               syncFromGoogleSheets(false).then(() => renderFundModalHistory());
             } else {
@@ -4287,7 +4359,8 @@
           appData.fundTransactions.push(newTx);
           saveLocal();
           formFundTx.reset();
-          document.getElementById('fund-tx-date').value = new Date().toISOString().slice(0, 10);
+          syncFundTypeFields();
+          document.getElementById('fund-tx-date').value = todayVN();
           renderFundModalHistory();
           renderAll();
           showToast('Đã lưu cục bộ (đang ngoại tuyến).', 'info');
@@ -4302,7 +4375,7 @@
         if (!btn) return;
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
         const id = btn.dataset.fundDel;
-        if (SHEET_API_URL && sheetConnected) {
+        if (SHEET_API_URL) {
           postToGoogleSheets({ action: 'delete_fund_tx', id, pin: currentTreasurerPin }).then(res => {
             if (res && res.ok) {
               showToast('Đã xóa khoản thu/chi trên Google Sheets.', 'info');
@@ -4393,7 +4466,9 @@
       if (!req || req.status !== 'pending') return;
 
       const decision = action === 'approve' ? 'approve' : 'reject';
-      if (SHEET_API_URL && sheetConnected) {
+      if (SHEET_API_URL) {
+        const payCard = btn.parentElement;
+        payCard.querySelectorAll('button').forEach(b => { b.disabled = true; });
         showToast('Đang cập nhật xác nhận tiền lên Google Sheets...', 'info');
         postToGoogleSheets({ action: 'review_payment', id, decision, pin: currentTreasurerPin }).then(res => {
           if (res && res.ok) {
@@ -4402,6 +4477,7 @@
               : `Đã từ chối xác nhận nộp tiền của ${req.runnerName} trên Google Sheets.`, decision === 'approve' ? 'success' : 'info');
             syncFromGoogleSheets(false);
           } else {
+            payCard.querySelectorAll('button').forEach(b => { b.disabled = false; });
             showToast(`Chưa cập nhật được Google Sheets: ${res?.error || 'Lỗi kết nối'}`, 'error');
           }
         });
@@ -4412,14 +4488,14 @@
             const r = m.runners.find(x => x.id === req.runnerId);
             if (r) {
               r.paid = (Number(r.paid) || 0) + (Number(req.amount) || 0);
-              r.paidAt = req.date || new Date().toISOString().slice(0, 10);
+              r.paidAt = req.date || todayVN();
             }
           }
           appData.fundTransactions = appData.fundTransactions || [];
           appData.fundTransactions.push({
             id: 'ft_' + Date.now(),
             type: 'fine_income',
-            date: req.date || new Date().toISOString().slice(0, 10),
+            date: req.date || todayVN(),
             amount: Number(req.amount) || 0,
             desc: `Nộp phạt thử thách ${req.monthLabel || req.month} - ${req.runnerName}`,
             linkedToRunner: true
@@ -4456,14 +4532,16 @@
 
     const fundTxTypeSel = document.getElementById('fund-tx-type');
     if (fundTxTypeSel) {
-      fundTxTypeSel.addEventListener('change', () => {
+      fundTxTypeSel.addEventListener('change', syncFundTypeFields);
+    }
+    // form.reset() không phát sự kiện change, nên phải gọi lại sau mỗi lần reset
+    function syncFundTypeFields() {
         const isFine = fundTxTypeSel.value === 'fine_income';
         document.getElementById('fund-fine-extra-fields').classList.toggle('hidden', !isFine);
         if (isFine) {
           const mLabel = appData.months[document.getElementById('fund-tx-month').value]?.label || '';
           document.getElementById('fund-tx-desc').value = `Nộp phạt thử thách ${mLabel}`;
         }
-      });
     }
 
     const btnSaveOpening = document.getElementById('btn-save-opening');
@@ -4471,7 +4549,7 @@
       btnSaveOpening.addEventListener('click', () => {
         if (!isTreasurerUnlocked) { showToast('Cần mở khóa PIN Thủ quỹ!', 'error'); return; }
         const newOpening = Number(document.getElementById('fund-opening-input').value) || 0;
-        if (SHEET_API_URL && sheetConnected) {
+        if (SHEET_API_URL) {
           postToGoogleSheets({ action: 'set_opening_balance', amount: newOpening, pin: currentTreasurerPin }).then(res => {
             if (res && res.ok) {
               appData.fundOpeningBalance = newOpening;

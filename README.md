@@ -9,6 +9,14 @@ Website thể thao theo dõi thử thách chạy bộ nhóm 20 người, tích h
 
 ## 2. Quy trình Gửi & Duyệt kết quả hợp lệ
 - **Thành viên:** Bấm **Gửi kết quả** → nhập ngày chạy, km, pace (`mm:ss`), link Strava/ảnh Zalo → hệ thống tự kiểm tra điều lệ (`>= 1km`, `pace 4:00 - 15:00`, ngoài trời có map). Kết quả nằm ở mục **Chờ duyệt**, chưa cộng vào bảng chính thức.
-- **Admin:** Bấm **Duyệt bài** → nhập mã PIN (mặc định: `2027`, đổi được trong nút **Quy định**) → bấm **Duyệt & +KM** hoặc **Từ chối**.
-- **Lưu ý quan trọng về GitHub Pages:** Do GitHub Pages là web tĩnh (không có cơ sở dữ liệu dùng chung), mỗi thay đổi trên trình duyệt chỉ lưu cục bộ. Để **cả 20 máy cùng thấy kết quả mới**, sau khi duyệt hãy bấm **JSON → Tải data.json** và cập nhật đè vào file `data.json` trên GitHub.
-  - Nếu sau này muốn cả 20 người gửi bài trên điện thoại và Admin duyệt trực tiếp thời gian thực mà không cần tải file JSON, nhóm có thể gắn thêm **Google Forms + Google Sheets** hoặc **Firebase/Supabase** (miễn phí).
+- **Admin:** Bấm **Duyệt bài** → nhập PIN Admin → **Duyệt & +KM** hoặc **Từ chối**.
+- **Nộp phạt:** Thành viên quét VietQR → **Gửi xác nhận đã nộp tiền** → Thủ quỹ mở **Duyệt bài → Duyệt nộp tiền**, nhập PIN Thủ quỹ và xác nhận.
+- Dữ liệu dùng chung nằm ở Google Sheet: `ThanhVien` (KM, tiền đã nộp), `HoatDong`, `XacNhanNopTien`, `QuyNhom`, `CauHinh`, `ThuThach`.
+
+## 3. Cập nhật Code.gs trên Google Sheet
+1. Mở Sheet → **Extensions → Apps Script**, dán toàn bộ `Code.gs` vào.
+2. Điền `ADMIN_PIN` và `TREASURER_PIN` ở đầu file. **Chỉ điền trong Apps Script, không đưa PIN thật lên GitHub** (repo công khai).
+3. **Deploy → Manage deployments → Edit → Version: New version → Deploy** (giữ nguyên đường link cũ). Chỉ bấm Lưu thì web vẫn chạy bản cũ.
+
+## 4. Cập nhật web
+Tải lên từng file (`index.html`...), không tải file `.zip`: GitHub không tự giải nén nên web sẽ không thay đổi.
