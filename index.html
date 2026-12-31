@@ -4553,5 +4553,59 @@
     });
     window.addEventListener('DOMContentLoaded', initData);
   </script>
+
+  <!-- Video tổng kết tháng 12: tự chạy khi mở trang, tự ẩn từ 0h ngày 2/1/2027 (giờ Việt Nam) -->
+  <style>
+    #recap { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(0, 28, 26, 0.94); padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+    #recap .recap-bar { display: flex; justify-content: space-between; gap: 10px; width: 100%; max-width: 420px; flex: none; }
+    #recap button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; font: 800 15px Inter, system-ui, sans-serif; cursor: pointer; }
+    #recap .recap-sound { background: #ffc800; color: #00312d; }
+    #recap .recap-close { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    #recap .recap-frame { position: relative; flex: 0 1 auto; min-height: 0; display: flex; justify-content: center; }
+    #recap video { display: block; width: min(100vw - 20px, 420px, (100vh - 84px) * 0.5625); width: min(100vw - 20px, 420px, (100dvh - 84px) * 0.5625); height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #004b45; }
+    #recap .recap-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #ffc800; color: #00312d; font-size: 18px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+    #recap [hidden] { display: none; }
+  </style>
+  <script>
+    (function () {
+      if (Date.now() >= Date.parse('2027-01-02T00:00:00+07:00')) return;
+      const box = document.createElement('div');
+      box.id = 'recap';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', 'Video tổng kết tháng 12');
+      box.innerHTML = '<div class="recap-bar"><button type="button" class="recap-sound">Bật nhạc</button><button type="button" class="recap-close">Vào web ✕</button></div>'
+        + '<div class="recap-frame"><video muted autoplay playsinline preload="auto" width="720" height="1280" poster="./tong-ket-thang-12.jpg" src="./tong-ket-thang-12.mp4"></video>'
+        + '<button type="button" class="recap-play" hidden>▶ Xem video</button></div>';
+      document.body.appendChild(box);
+      const video = box.querySelector('video');
+      const sound = box.querySelector('.recap-sound');
+      const playBtn = box.querySelector('.recap-play');
+      const oldOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const onKey = e => { if (e.key === 'Escape') close(); };
+      function close() {
+        video.pause();
+        box.remove();
+        document.body.style.overflow = oldOverflow;
+        document.removeEventListener('keydown', onKey);
+      }
+      // iPhone đang bật chế độ nguồn điện thấp sẽ chặn tự chạy: hiện nút để bấm
+      const play = () => { const p = video.play(); if (p) p.catch(() => { if (video.paused) playBtn.hidden = false; }); };
+      video.muted = true;
+      video.addEventListener('playing', () => { playBtn.hidden = true; });
+      video.addEventListener('ended', close);
+      video.addEventListener('error', close);
+      playBtn.addEventListener('click', play);
+      sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        sound.textContent = video.muted ? 'Bật nhạc' : 'Tắt nhạc';
+        if (!video.muted) video.currentTime = 0;
+        play();
+      });
+      box.querySelector('.recap-close').addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      play();
+    })();
+  </script>
 </body>
 </html>
